@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dynamics 365 トラブルシューティングのための情報収集ガイド | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの鎌田です。 本記事では、Dynamics 365 に関するお問い合わせの際に必要となる情報の取得手順をご説明します。 適切な情報をご提供いただくことで、問題の早期解決につながります。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Dynamics%20365/">Dynamics 365</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Dynamics 365 トラブルシューティングのための情報収集ガイド</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-01-06T09:00:00.000Z">2026-01-06</time></span></div><meta data-pagefind-meta="date:2026-01-06"><meta data-pagefind-meta="categories:Dynamics 365"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a><a class="tag-chip" href="/blog/tags/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">#トラブルシューティング</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートチームの鎌田です。</p>
+<p>本記事では、Dynamics 365 に関するお問い合わせの際に必要となる情報の取得手順をご説明します。
+適切な情報をご提供いただくことで、問題の早期解決につながります。</p>
+<!-- more -->
+<h2 id="目次">目次</h2>
+<ol>
+<li><a href="#identification-info">識別情報の取得</a>
+<ol>
+<li><a href="#environment-url">環境 URL</a></li>
+<li><a href="#upn">UPN（ユーザー プリンシパル名）</a></li>
+<li><a href="#session-id">セッション ID・バージョン情報</a></li>
+</ol>
+</li>
+<li><a href="#security-role-and-team">セキュリティロールとチームの確認</a></li>
+<li><a href="#solution-layers">ソリューション レイヤーの確認</a></li>
+<li><a href="#import-history">インポート履歴の確認</a></li>
+<li><a href="#web-api-response">Web API レスポンスの取得</a></li>
+<li><a href="#diagnostic-info">診断情報の取得</a>
+<ol>
+<li><a href="#network-trace">ネットワーク トレース（HAR ファイル）</a></li>
+<li><a href="#video-recording">動画の録画</a></li>
+</ol>
+</li>
+</ol>
+<hr>
+<p><a id="identification-info"></a></p>
+<h2 id="1-識別情報の取得">1. 識別情報の取得</h2>
+<p>サーバー側のログ調査に必要な識別情報です。</p>
+<p><a id="environment-url"></a></p>
+<h3 id="1-1-環境-url">1-1. 環境 URL</h3>
+<ol>
+<li>Dynamics 365 にサインインします</li>
+<li>ブラウザのアドレスバーから URL をコピーします
+例: <code>https://contoso.crm7.dynamics.com</code></li>
+</ol>
+<p><a id="upn"></a></p>
+<h3 id="1-2-upnユーザー-プリンシパル名">1-2. UPN（ユーザー プリンシパル名）</h3>
+<p>事象が発生しているユーザーを特定するために必要です。
+例: <code>user@contoso.onmicrosoft.com</code></p>
+<p>Power Platform 管理センターで環境を開き、[設定] > [ユーザーとアクセス許可] > [ユーザー] のユーザー名よりご確認いただけます。
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/upn.png" alt="" loading="lazy"></p>
+<p><a id="session-id"></a></p>
+<h3 id="1-3-セッション-idバージョン情報">1-3. セッション ID・バージョン情報</h3>
+<ol>
+<li>Dynamics 365 アプリの画面右上の歯車アイコンをクリックします</li>
+<li>「情報」をクリックするとダイアログに情報が表示されます
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/sessionid.png" alt="" loading="lazy"></li>
+</ol>
+<hr>
+<p><a id="security-role-and-team"></a></p>
+<h2 id="2-セキュリティロールとチームの確認">2. セキュリティロールとチームの確認</h2>
+<p>アクセス権限に関連する問題の調査に必要です。</p>
+<ol>
+<li>Power Platform 管理センターで環境を開き、[設定] > [ユーザーとアクセス許可] > [ユーザー] を開きます</li>
+<li>対象ユーザーをクリックします</li>
+<li>サイドバーの「直接割り当てられたロール」から、割り当てられたセキュリティ ロールの一覧を確認できます（チーム経由で割り当てられたロールはここには表示されません）</li>
+<li>サイドバーの「チーム」から、所属しているチームの一覧を確認できます
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/user-info.png" alt="" loading="lazy"></li>
+</ol>
+<hr>
+<p><a id="solution-layers"></a></p>
+<h2 id="3-ソリューション-レイヤーの確認">3. ソリューション レイヤーの確認</h2>
+<p>特定のコンポーネント (アプリ、テーブル、フォームなど) がどのソリューション経由でインストール・カスタマイズされたかを確認する方法です。
+コンポーネントの出自や変更履歴の調査に必要となります。</p>
+<ol>
+<li><a href="https://make.powerapps.com/">Power Apps ポータル</a> にサインインし、対象の環境を選択します</li>
+<li>左ナビゲーションから [ソリューション] を選択します</li>
+<li>[既定のソリューション] を開きます
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/solution-list.png" alt="" loading="lazy"></li>
+<li>左ペインのオブジェクト一覧から対象のコンポーネントの種類を選択します（例: モデル駆動型アプリの場合は [アプリ]）</li>
+<li>対象のコンポーネントの [︙] メニューを開き、[詳細] > [ソリューション レイヤーの表示] をクリックします
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/solution-layers-menu.png" alt="" loading="lazy"></li>
+<li>表示されたソリューション レイヤーの画面のスクリーンショットを取得します
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/solution-layers-result.png" alt="" loading="lazy"></li>
+</ol>
+<p>ソリューション レイヤーには、そのコンポーネントに影響を与えたソリューションが上から順（最新が上）に表示されます。最下層の [システム] レイヤーはプラットフォーム既定の定義です。</p>
+<p><strong>参考資料：</strong> <a href="https://learn.microsoft.com/power-apps/maker/data-platform/solution-layers">ソリューション レイヤー</a></p>
+<hr>
+<p><a id="import-history"></a></p>
+<h2 id="4-インポート履歴の確認">4. インポート履歴の確認</h2>
+<p>データ インポートに関する問題の調査では、対象のインポート レコードを特定するための情報が必要です。</p>
+<ol>
+<li>Dynamics 365 アプリの左上のアプリ名をクリックし、アプリ一覧から「Power Platform 環境設定」を選択します
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/import-app-selection.png" alt="" loading="lazy"></li>
+<li>左ナビゲーションの [データ管理] をクリックし、[インポート] を選択します
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/import-data-management.png" alt="" loading="lazy"></li>
+<li>問題が発生しているインポートを特定し、この画面のスクリーンショットを取得します。複数のインポートが表示されている場合は、該当のインポートがどれかわかるように示してください
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/import-history.png" alt="" loading="lazy"></li>
+</ol>
+<p>スクリーンショットでは、以下の情報が確認できるようにしてください：</p>
+<ul>
+<li><strong>インポート名</strong>: 問題が発生しているインポートがどれか特定するために必要です</li>
+<li><strong>ステータス</strong>: 完了、エラーなどの状態</li>
+<li><strong>成功・部分的な失敗・エラーの件数</strong>: 問題の規模を把握するために必要です</li>
+<li><strong>作成日</strong>: インポートが実行された日時</li>
+</ul>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+一覧に表示される日時が日本時間ではない場合は、その旨をサポート担当者にお知らせください。</p>
+</div>
+<hr>
+<p><a id="web-api-response"></a></p>
+<h2 id="5-web-api-レスポンスの取得">5. Web API レスポンスの取得</h2>
+<p>サーバー側のデータや設定を確認するため、Web API のレスポンスを JSON ファイルとして提供いただく場合があります。</p>
+<p><strong>取得手順（Microsoft Edge）：</strong></p>
+<ol>
+<li>ブラウザで調査対象の環境 (<code>https://&#x3C;環境 URL>.dynamics.com</code>) にアクセスし、Dynamics 365 にサインインできることを確認します</li>
+<li>新しいタブを開き、サポート担当者から指定された URL をアドレスバーに入力してアクセスします
+例: <code>https://&#x3C;環境 URL>.dynamics.com/api/data/v9.2/accounts</code></li>
+<li>レスポンスが表示されたら、画面左上の「整形出力」にチェックを入れます</li>
+<li>ページ上で右クリックし、「名前を付けて保存」を選択します
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/web-api-save.png" alt="" loading="lazy"></li>
+<li>ファイルの種類が「JSON ファイル」になっていることを確認し、保存します</li>
+<li>保存した JSON ファイルを、サポート担当者から提供されたファイル アップロード用のリンクからアップロードしてください</li>
+</ol>
+<hr>
+<p><a id="diagnostic-info"></a></p>
+<h2 id="6-診断情報の取得">6. 診断情報の取得</h2>
+<p>問題の詳細な調査に必要な診断情報です。</p>
+<p><a id="network-trace"></a></p>
+<h3 id="6-1-ネットワーク-トレースhar-ファイル">6-1. ネットワーク トレース（HAR ファイル）</h3>
+<p>ブラウザと Dynamics 365 サーバー間の通信を記録します。
+ネットワーク トレースとは、ブラウザーがページを表示するために送受信した通信を時系列で記録したものです。
+問題が発生した操作を記録し HAR ファイルとして共有いただくことで、調査がスムーズになります。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+<strong>事象再現の直前</strong>に取得を開始し、<strong>事象を再現させた直後</strong>に保存してください。不要な通信が増え肝心な要求が埋もれるため、不要なページ遷移はせず最小の再現だけに留めてください。</p>
+</div>
+<p><strong>取得手順（Microsoft Edge）：</strong></p>
+<ol>
+<li>ブラウザで <code>F12</code> キーを押し、開発者ツールを開き、「ネットワーク」タブを選択します</li>
+<li>以下のオプションを有効にします：
+<ul>
+<li>「ログを保持」にチェック</li>
+<li>「キャッシュを無効にする」にチェック</li>
+</ul>
+</li>
+<li>「クリア」ボタンで古いログを消去します
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/trace-start.jpg" alt="" loading="lazy"></li>
+<li>レコーディングが開始された状態で、事象を<strong>最小の手順で 1 回だけ</strong>再現させます</li>
+<li>再現後、レコーディングを停止し、「Export HAR」ボタン（↓アイコン）をクリックして保存します（ファイル名は <code>YYYYMMDD_issue.har</code> のように日付と概要を含めてください）
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/trace-end.jpg" alt="" loading="lazy"></li>
+</ol>
+<p><strong>参考資料：</strong> <a href="https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace">ブラウザー トレースの取得（Azure Portal）</a></p>
+<p><a id="video-recording"></a></p>
+<h3 id="6-2-動画の録画">6-2. 動画の録画</h3>
+<p>事象再現時の動画があると、発生状況をより正確に把握できます。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+事象発生の<strong>事前</strong>に録画を開始し、事象発生を確認した<strong>後</strong>に停止してください。</p>
+</div>
+<h4 id="snipping-tool-での画面録画">Snipping Tool での画面録画</h4>
+<ol>
+<li><code>Windows + Shift + S</code> キーを押して Snipping Tool を起動、または検索から「Snipping Tool」を起動します</li>
+<li>動画ボタン（ビデオカメラアイコン）をクリックします
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/snipping-tool.png" alt="" loading="lazy"></li>
+<li>録画する画面の範囲をドラッグで選択し、「スタート」をクリックして録画を開始します
+<img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/start-recording.png" alt="" loading="lazy"></li>
+<li>事象を再現させます</li>
+<li>録画停止ボタンを押して終了し、ファイルを保存します</li>
+</ol>
+<h4 id="その他の録画方法">その他の録画方法</h4>
+<ul>
+<li><a href="https://support.microsoft.com/ja-jp/office/powerpoint-%E3%81%A7%E7%94%BB%E9%9D%A2%E3%82%92%E8%A8%98%E9%8C%B2%E3%81%99%E3%82%8B-0b4c3f65-534c-4cf1-9c59-402b6e9d79d0">PowerPoint で画面を記録する</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/office/troubleshoot/settings/how-to-use-problem-steps-recorder">問題ステップ レコーダーの使用方法</a></li>
+</ul></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/dynamics365-troubleshooting-info-collection.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dynamics%20365%20%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%8E%E9%9B%86%E3%82%AC%E3%82%A4%E3%83%89" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/for-early-resolution-of-issues/"><span class="related-meta"><time datetime="2022-11-28T09:00:00.000Z">2022-11-28</time><span>· Dynamics 365</span></span><span class="related-title">Dynamics 365 Customer Engagement サポートチームより問題の早期解決に向けたお客様へのお願い</span></a></li><li><a class="related-item" href="/blog/powerplatform/team-members-license/"><span class="related-meta"><time datetime="2026-05-01T12:00:00.000Z">2026-05-01</time><span>· Dynamics 365</span></span><span class="related-title">Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/support-instance-provision/"><span class="related-meta"><time datetime="2025-03-28T17:30:00.000Z">2025-03-29</time><span>· サポートサービスのご利用について</span></span><span class="related-title">サポート インスタンスを作成する際の流れと、お客様にお願いする対応</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-識別情報の取得">1. 識別情報の取得</a></li><li class="depth-3"><a href="#1-1-環境-url">1-1. 環境 URL</a></li><li class="depth-3"><a href="#1-2-upnユーザー-プリンシパル名">1-2. UPN（ユーザー プリンシパル名）</a></li><li class="depth-3"><a href="#1-3-セッション-idバージョン情報">1-3. セッション ID・バージョン情報</a></li><li class="depth-2"><a href="#2-セキュリティロールとチームの確認">2. セキュリティロールとチームの確認</a></li><li class="depth-2"><a href="#3-ソリューション-レイヤーの確認">3. ソリューション レイヤーの確認</a></li><li class="depth-2"><a href="#4-インポート履歴の確認">4. インポート履歴の確認</a></li><li class="depth-2"><a href="#5-web-api-レスポンスの取得">5. Web API レスポンスの取得</a></li><li class="depth-2"><a href="#6-診断情報の取得">6. 診断情報の取得</a></li><li class="depth-3"><a href="#6-1-ネットワーク-トレースhar-ファイル">6-1. ネットワーク トレース（HAR ファイル）</a></li><li class="depth-3"><a href="#6-2-動画の録画">6-2. 動画の録画</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

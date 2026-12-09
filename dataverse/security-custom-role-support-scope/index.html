@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>カスタム セキュリティ ロールの作成に関するサポート範囲について | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="はじめに こんにちは、Power Platform サポート チームの早川です。 本記事では、Dataverse のカスタム セキュリティ ロールの作成に関して、弊社サポートでご案内可能な範囲と、ご案内が難しい範囲について整理してお伝えします。 セキュリティ ロールに関するお問い合わせとして、「特定の操作を行うために必…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Dataverse/">Dataverse</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">カスタム セキュリティ ロールの作成に関するサポート範囲について</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-05-13T05:00:00.000Z">2026-05-13</time></span></div><meta data-pagefind-meta="date:2026-05-13"><meta data-pagefind-meta="categories:Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Model-driven%20Apps/">#Model-driven Apps</a><a class="tag-chip" href="/blog/tags/Information/">#Information</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><h2 id="はじめに">はじめに</h2>
+<p>こんにちは、Power Platform サポート チームの早川です。
+本記事では、Dataverse のカスタム セキュリティ ロールの作成に関して、弊社サポートでご案内可能な範囲と、ご案内が難しい範囲について整理してお伝えします。</p>
+<p>セキュリティ ロールに関するお問い合わせとして、「特定の操作を行うために必要な最小限の権限を持つカスタム セキュリティ ロールの構成を教えてほしい」というご要望をいただくことがあります。
+このようなお問い合わせに対する弊社サポートの対応方針と、お客様側でカスタム セキュリティ ロールを作成する際の推奨アプローチをご案内します。</p>
+<!-- more -->
+<h2 id="セキュリティ-ロールの概要">セキュリティ ロールの概要</h2>
+<p>Dataverse では、ロールベースのセキュリティ モデルを採用しており、ユーザーが環境内で実行できる操作は、割り当てられたセキュリティ ロールによって決定されます。</p>
+<p>セキュリティ ロールは大きく以下の 2 種類に分けられます。</p>
+<h3 id="既定のセキュリティ-ロール-out-of-the-boxoob">既定のセキュリティ ロール (Out-Of-the-Box、OOB)</h3>
+<p>Dataverse 環境に標準で用意されているセキュリティ ロールです。代表的なものとして、以下のロールがあります。</p>
+<ul>
+<li><strong>システム管理者</strong>: 環境におけるすべての操作を実行できるロール</li>
+<li><strong>Basic User</strong>: 環境における一般的なアプリの利用ができるロール</li>
+<li><strong>システム カスタマイザー</strong>: 環境のカスタマイズができるロール</li>
+<li><strong>Environment Maker</strong>: アプリやフローなどの新しいリソースを作成できるロール</li>
+</ul>
+<p>これらの既定のセキュリティ ロールは、一般的なユーザー タスクに対応するよう設計されており、「必要最小限のアクセス権」のベスト プラクティスに基づいて構成されています。</p>
+<h3 id="カスタム-セキュリティ-ロール">カスタム セキュリティ ロール</h3>
+<p>お客様が独自に作成するセキュリティ ロールです。既定のセキュリティ ロールでは要件を満たせない場合に、テーブルごとの特権やアクセス レベルを個別に設定して作成します。</p>
+<h2 id="サポートでご案内可能な範囲">サポートでご案内可能な範囲</h2>
+<p>弊社サポートでは、セキュリティ ロールに関して以下の内容をご案内できます。</p>
+<ul>
+<li><strong>既定のセキュリティ ロールの仕様</strong>: 各既定ロールに含まれる特権やアクセス レベルについての説明</li>
+<li><strong>セキュリティ ロールの概念や仕組み</strong>: 特権、アクセス レベル (ユーザー / 部署 / 親子部署 / 組織)、テーブル権限などの概念の説明</li>
+<li><strong>セキュリティ ロールの作成・編集手順</strong>: Power Platform 管理センターからセキュリティ ロールを作成・編集・コピーする操作手順のご案内</li>
+<li><strong>公式ドキュメントのご案内</strong>: セキュリティ ロールに関連する公式ドキュメントへの誘導</li>
+<li><strong>特定のエラーの調査</strong>: セキュリティ ロールの不足に起因するエラーが発生した場合、そのエラーに必要な特権の特定を支援</li>
+</ul>
+<h2 id="サポートでご案内が難しい範囲">サポートでご案内が難しい範囲</h2>
+<p>一方で、以下のようなご要望については、弊社サポートではご案内が難しい場合があります。</p>
+<p><strong>「操作 X を行うために必要な最小限の権限を持つカスタム セキュリティ ロールを作成してほしい / 構成を教えてほしい」</strong></p>
+<p>このようなご案内が難しい主な理由は以下のとおりです。</p>
+<h3 id="1-環境ごとにカスタマイズが異なるため">1. 環境ごとにカスタマイズが異なるため</h3>
+<p>Dataverse 環境は、お客様ごとにカスタム テーブル、カスタム列、プラグイン、ビジネス ルール、Power Automate フローなどの構成が異なります。ある操作に必要な権限は、これらのカスタマイズの内容によって大きく変わる可能性があり、すべての環境に共通する最小権限の構成を一律にご案内することはできません。</p>
+<h3 id="2-依存関係の網羅的な特定が困難なため">2. 依存関係の網羅的な特定が困難なため</h3>
+<p>一つの操作を完了するためには、直接的に操作するテーブルだけでなく、関連するテーブルやシステム テーブルへのアクセス権が必要になることがあります。これらの依存関係はカスタマイズの内容や運用方法によって異なるため、必要な権限を網羅的に特定し、検証することは非常に困難です。</p>
+<h3 id="3-製品の更新により必要な権限が変化する可能性があるため">3. 製品の更新により必要な権限が変化する可能性があるため</h3>
+<p>Dataverse の更新に伴い、セキュリティ ロールの特権が変更される場合があります。ある時点で動作していたカスタム セキュリティ ロールの構成が、製品の更新後には不十分になる可能性があります。</p>
+<h2 id="カスタム-セキュリティ-ロール作成時の推奨アプローチ">カスタム セキュリティ ロール作成時の推奨アプローチ</h2>
+<p>カスタム セキュリティ ロールを作成する必要がある場合は、以下のアプローチを推奨します。</p>
+<h3 id="1-既定のセキュリティ-ロールをコピーして作成する">1. 既定のセキュリティ ロールをコピーして作成する</h3>
+<p>ゼロからカスタム セキュリティ ロールを作成するのではなく、要件に最も近い既定のセキュリティ ロール (例: Basic User) をコピーし、それをベースに必要な権限を追加・調整することを推奨します。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+システム管理者ロールのコピーは推奨しません。コピーしたロールをユーザーに割り当てると、そのユーザーが他のユーザーをシステム管理者に昇格させられるリスクがあります。また、製品の更新によって追加される新しい特権はコピーしたロールには自動的に反映されません。</p>
+</div>
+<h3 id="2-テスト環境で検証する">2. テスト環境で検証する</h3>
+<p>カスタム セキュリティ ロールの変更は、まずテスト環境や開発環境で十分に検証してから、本番環境に適用してください。</p>
+<h3 id="3-段階的に権限を調整する">3. 段階的に権限を調整する</h3>
+<p>必要な操作をテスト環境で実行し、権限不足のエラーが発生した場合は、エラー メッセージを手がかりに不足している特権を特定し、段階的に権限を追加していく方法が実用的です。</p>
+<h3 id="4-定期的に見直す">4. 定期的に見直す</h3>
+<p>製品の更新に伴いセキュリティ ロールの特権が変更される場合がありますので、カスタム セキュリティ ロールの権限設定は定期的に見直すことを推奨します。</p>
+<h2 id="まとめ">まとめ</h2>
+<p>本記事では、カスタム セキュリティ ロールの作成に関するサポート範囲について以下の内容をご案内しました。</p>
+<ul>
+<li>弊社サポートでは、既定のセキュリティ ロールの仕様説明や、セキュリティ ロールの概念・操作手順のご案内ができます。</li>
+<li>一方、特定の操作に必要な最小限の権限を持つカスタム セキュリティ ロールの構成については、環境固有のカスタマイズや依存関係の複雑さから、ご案内が難しい場合があります。</li>
+<li>カスタム セキュリティ ロールを作成する際は、既定のロールをコピーし、テスト環境で段階的に検証するアプローチを推奨します。</li>
+</ul>
+<h2 id="参考情報">参考情報</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/security-roles-privileges">Dataverse のセキュリティ ロールと特権 - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/database-security-configure">環境のユーザー セキュリティの構成 - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/copy-security-role">セキュリティ ロールをコピーして時間を節約する - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/wp-security-cds">Microsoft Dataverse のセキュリティの概念 - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/prevent-elevation-security-role-privilege">管理ユーザーの作成とセキュリティ ロール特権の昇格の防止 - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/database-security">Dataverse のロールベースのセキュリティ ロール - Microsoft Learn</a></li>
+</ul></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/security-custom-role-support-scope.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%20%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%20%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E4%BD%9C%E6%88%90%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AF%84%E5%9B%B2%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/capacity-basics-and-faq/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse のストレージ容量について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-teams-deprecation-guide/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#セキュリティ-ロールの概要">セキュリティ ロールの概要</a></li><li class="depth-3"><a href="#既定のセキュリティ-ロール-out-of-the-boxoob">既定のセキュリティ ロール (Out-Of-the-Box、OOB)</a></li><li class="depth-3"><a href="#カスタム-セキュリティ-ロール">カスタム セキュリティ ロール</a></li><li class="depth-2"><a href="#サポートでご案内可能な範囲">サポートでご案内可能な範囲</a></li><li class="depth-2"><a href="#サポートでご案内が難しい範囲">サポートでご案内が難しい範囲</a></li><li class="depth-3"><a href="#1-環境ごとにカスタマイズが異なるため">1. 環境ごとにカスタマイズが異なるため</a></li><li class="depth-3"><a href="#2-依存関係の網羅的な特定が困難なため">2. 依存関係の網羅的な特定が困難なため</a></li><li class="depth-3"><a href="#3-製品の更新により必要な権限が変化する可能性があるため">3. 製品の更新により必要な権限が変化する可能性があるため</a></li><li class="depth-2"><a href="#カスタム-セキュリティ-ロール作成時の推奨アプローチ">カスタム セキュリティ ロール作成時の推奨アプローチ</a></li><li class="depth-3"><a href="#1-既定のセキュリティ-ロールをコピーして作成する">1. 既定のセキュリティ ロールをコピーして作成する</a></li><li class="depth-3"><a href="#2-テスト環境で検証する">2. テスト環境で検証する</a></li><li class="depth-3"><a href="#3-段階的に権限を調整する">3. 段階的に権限を調整する</a></li><li class="depth-3"><a href="#4-定期的に見直す">4. 定期的に見直す</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

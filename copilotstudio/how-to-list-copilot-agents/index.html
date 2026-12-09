@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Copilot Studio のエージェントを一覧にする方法 | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの網野です。 Copilot Studio にて作成されたエージェントは Dataverse または Dataverse for Teams に保存されます。本記事では Dataverse / Dataverse for Teams ならびに Power Plat…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Copilot Studio のエージェントを一覧にする方法</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2025-03-03T13:30:00.000Z">2025-03-03</time></span></div><meta data-pagefind-meta="date:2025-03-03"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートチームの網野です。<br>
+Copilot Studio にて作成されたエージェントは Dataverse または Dataverse for Teams に保存されます。本記事では Dataverse / Dataverse for Teams ならびに Power Platform 管理センターのレポートからエージェントの一覧を取得する方法をご案内いたします。</p>
+<!-- more -->
+<h2 id="目次">目次</h2>
+<ul>
+<li><a href="#%E7%9B%AE%E6%AC%A1">目次</a></li>
+<li><a href="#1-%E6%A6%82%E8%A6%81">1. 概要</a></li>
+<li><a href="#2-%E5%89%8D%E6%8F%90">2. 前提</a></li>
+<li><a href="#3-%E7%89%B9%E5%AE%9A%E3%81%AE%E7%92%B0%E5%A2%83%E3%81%AE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95">3. 特定の環境のエージェントを一覧にする方法</a>
+<ul>
+<li><a href="#3-1-%E8%A9%B3%E7%B4%B0%E6%A4%9C%E7%B4%A2%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95-Dataverse-%E3%81%AE%E3%81%BF">3-1. 詳細検索を利用する方法 (Dataverse のみ)</a></li>
+<li><a href="#3-2-Dataverse-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95">3-2. Dataverse コネクタを利用する方法</a></li>
+</ul>
+</li>
+<li><a href="#4-%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%86%85%E3%81%AE%E7%92%B0%E5%A2%83%E3%81%AE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95">4. テナント内の環境のエージェントを一覧にする方法</a>
+<ul>
+<li><a href="#4-1-Power-Platform-%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%A7%E7%94%A8%E6%84%8F%E3%81%95%E3%82%8C%E3%81%9F%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95">4-1. Power Platform 管理センターで用意されたレポートを利用する方法</a></li>
+<li><a href="#4-2-CoE-%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95-Dataverse-%E3%81%AE%E3%81%BF">4-2. CoE を利用する方法 (Dataverse のみ)</a></li>
+<li><a href="#4-3-Dataverse-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95">4-3. Dataverse コネクタを利用する方法</a></li>
+</ul>
+</li>
+<li><a href="#5-%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F">5. よくある質問</a></li>
+</ul>
+<h2 id="1-概要">1. 概要</h2>
+<p>Copilot Studio は 2 つのルートでエージェントを作成することができます。</p>
+<ol>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing-subscriptions#standalone-copilot-studio-subscription">Copilot Studio ポータル</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing-subscriptions#copilot-studio-for-microsoft-teams-plans">Teams アプリの Copilot Studio</a></li>
+</ol>
+<p>Copilot Studio ポータルから作成したエージェントは Dataverse に保存されます。<br>
+Teams アプリの Copilot Studio から作成したエージェントは Dataverse for Teams に保存されます。Dataverse/Dataverse for Teams に格納されているデータは本記事に記載する方法で取得・確認することができます。</p>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新規作成が終了しました。アップグレードされていない既存環境は 2027 年 9 月 15 日に停止、2027 年 10 月 30 日に廃止される予定です。詳細は <a href="https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a> を参照してください。</p>
+</div>
+<p>なお、<a href="https://learn.microsoft.com/ja-jp/microsoft-365-copilot/extensibility/copilot-studio-agent-builder">Agent Builder</a> を利用して作成したエージェントは Cosmos DB に保存されますので、本記事の方法では取得することができません。</p>
+<h2 id="2-前提">2. 前提</h2>
+<p>テナント内のエージェント一覧を取得するためには、取得する環境の Copilots テーブルに対して、組織レベルの読み取り権限が必要となります。</p>
+<h2 id="3-特定の環境のエージェントを一覧にする方法">3. 特定の環境のエージェントを一覧にする方法</h2>
+<h3 id="3-1-詳細検索を利用する方法-dataverse-のみ">3-1. 詳細検索を利用する方法 (Dataverse のみ)</h3>
+<ol>
+<li>
+<p><a href="https://make.powerapps.com/">Power Apps ポータル</a> に接続し、エージェントを取得する環境を選択します。
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/environment-picker.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>右上のギアアイコンより、[詳細設定] を選択します。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/setting.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>表示された Dynamics 365 画面右上のフィルタアイコンを選択します。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/filter.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>「高度な検索」画面が開いたら以下の操作を行います。</p>
+<ul>
+<li>検索対象テーブルに「Copilots/コパイロット」を選択します。</li>
+<li>必要に応じて、「列の編集/Edit Columns」から表示する列を編集します。</li>
+<li>「結果/Results」を押します。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/advanced-search.png" alt="" loading="lazy"></li>
+</ul>
+</li>
+<li>
+<p>エージェント一覧が表示されます。表示された検索結果をExcel にエクスポートが可能です。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/export-excel.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>エクスポートした Excel を開くと、エージェント名 (Name列) と所有者 (Owner) を確認することができます。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/excel-list.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>手順4の画面で所有者のメールアドレスを追加しますと、エクスポート時にメールアドレスを一緒に出力することができます。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/add-owner-email.png" alt="" loading="lazy"></p>
+</li>
+</ol>
+<h3 id="3-2-dataverse-コネクタを利用する方法">3-2. Dataverse コネクタを利用する方法</h3>
+<p>Dataverse コネクタを利用し Copilots(bot) テーブルからエージェント情報を取得します。</p>
+<h4 id="フロー全体図">フロー全体図</h4>
+<p><img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse1.png" alt="" loading="lazy"></p>
+<h4 id="フロー詳細">フロー詳細</h4>
+<ol>
+<li>任意のトリガーを設定します</li>
+<li>Dataverse コネクタ「選択した環境の行を一覧表示する」アクションを設定します。
+<ul>
+<li>環境：（任意）</li>
+<li>テーブル名：Copilots</li>
+<li>列を選択する：（表示したい列をカンマ区切りで記載）<br>
+取得可能な列は <a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/reference/entities/bot">Copilot (bot) table/entity reference</a> を参照してください。</li>
+<li>クエリの展開：（任意）<br>
+サンプルではエージェント作成者＝CreatedBy の姓名とメールアドレスを取得しています。<br>
+値：createdby($select=internalemailaddress,lastname,firstname)<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse2.png" alt="" loading="lazy"></li>
+</ul>
+</li>
+<li>ここで一度フローを実行し、実行履歴から「選択した環境の行を一覧表示する」アクションの body をコピーします。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse6.png" alt="" loading="lazy"></li>
+<li>「JSON の解析」アクションを設定します。
+<ul>
+<li>Content：動的コンテンツ「選択した環境の行を一覧表示する」の本文</li>
+<li>Schema：以下の手順で作成します。
+<ol>
+<li>「サンプルペイロードを使用してスキーマを生成する」を選択します。</li>
+<li>一つ前の手順で取得した実行履歴の body の値を貼り付けます。</li>
+<li>「完了」を押します。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse8.png" alt="" loading="lazy"></li>
+<li>以下のように表示されていることを確認してください。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse3.png" alt="" loading="lazy"></li>
+</ol>
+</li>
+</ul>
+</li>
+<li>「CSV テーブルの作成」アクションを設定します。
+<ul>
+<li>From ：動的コンテンツ「JSON の解析」の Body value</li>
+<li>Columns： カスタム</li>
+<li>Columns Header： （CSV ヘッダーとして使用する任意の文字列）</li>
+<li>Columns Value：（動的コンテンツ「JSON の解析」の任意の項目）<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse4.png" alt="" loading="lazy"></li>
+</ul>
+</li>
+<li>任意のコネクタを利用し CSV ファイルを作成します。<br>
+サンプルでは OneDrive for Business コネクタの「ファイルの作成」アクションを利用して CSV ファイルを作成します。
+<ul>
+<li>フォルダーのパス：（任意）</li>
+<li>ファイル名：（任意）</li>
+<li>ファイルコンテンツ：concat(decodeUriComponent(‘%EF%BB%BF’), body(‘CSV_テーブルの作成’))
+日本語が文字化けしないように、ファイルコンテンツの先頭に BOM=decodeUriComponent(‘%EF%BB%BF’) を追加します。<br>
+※BOM とは文字コードが UTF-8 であることを示すものです。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse5.png" alt="" loading="lazy"></li>
+</ul>
+</li>
+</ol>
+<p>これでフローの作成は完了です。</p>
+<h4 id="フロー実行結果">フロー実行結果</h4>
+<p>フローを実行すると指定したフォルダに CSV が出力されます。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse9.png" alt="" loading="lazy"></p>
+<h2 id="4-テナント内の環境のエージェントを一覧にする方法">4. テナント内の環境のエージェントを一覧にする方法</h2>
+<h3 id="4-1-power-platform-管理センターで用意されたレポートを利用する方法">4-1. Power Platform 管理センターで用意されたレポートを利用する方法</h3>
+<p><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> の [管理] > [Copilot Studio] の画面よりご確認いただくことができます。
+この方法の詳細については、下記の公開情報をご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-platform-inventory">Power Platform インベントリ (プレビュー)</a></p>
+<h3 id="4-2-coe-を利用する方法-dataverse-のみ">4-2. CoE を利用する方法 (Dataverse のみ)</h3>
+<p><a href="https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/starter-kit">CoE Starter kit</a> を環境にインストールすることで、Dataverse に作成されたエージェントの一覧を確認することができます。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/coe.png" alt="" loading="lazy"></p>
+<p>Dataverse for Teams 環境の Copilot につきましては 2025 年 2 月時点で CoE Starter Kit から確認することはサポートされていません。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/coe2.png" alt="" loading="lazy"></p>
+<p>なお、 CoE Starter Kit は有志が作成するツールとなりますのでご不明点等ございましたら、<a href="https://aka.ms/coe-starter-kit-issues">GitHub</a> へお問い合わせください。<br>
+関連リンク：<a href="https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/feedback-support">CoE Starter Kit に関するフィードバックとサポート</a></p>
+<h3 id="4-3-dataverse-コネクタを利用する方法">4-3. Dataverse コネクタを利用する方法</h3>
+<p>上述のDataverse コネクタを利用する方法にて特定環境のエージェント一覧を取得する方法をご案内しました。その方法を全ての環境に対して行うことでテナント内の環境のエージェント一覧を取得することができます。<br>
+具体的には「環境一覧を管理者として作成する」アクションを利用して取得した環境ごとに CSV を出力することで、 Copilot 情報を取得します。</p>
+<h4 id="フロー全体図-1">フロー全体図</h4>
+<p><img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-flow-overview.png" alt="" loading="lazy"></p>
+<h4 id="前作業">前作業</h4>
+<p>全ての環境の Copilots テーブルにアクセスするために、自分自身を環境の管理者として追加します。<br>
+具体的な手順は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-high-privileged-admin-roles#self-elevate-through-powershell">PowerShell による自己昇格</a> を参照してください。</p>
+<h3 id="フロー詳細-1">フロー詳細</h3>
+<ol>
+<li>管理者向け Power Platform コネクタの「環境一覧を管理者として作成する」アクションを追加します。</li>
+<li>「選択した環境の行を一覧表示する」アクションの「環境」を動的コンテンツ「リンクされたメタデータ インスタンス API の URL」に変更します。<br>
+環境：@item()?[‘properties/linkedEnvironmentMetadata/instanceApiUrl’]<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-environment-expression.png" alt="" loading="lazy"></li>
+<li>「選択した環境の行を一覧表示する」アクションが 「For each」 コントロールで囲まれることを確認し、後続のアクションもすべて 「For each」 コントロール内に追加します。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-for-each.png" alt="" loading="lazy"></li>
+<li>「ファイルの作成」アクションのファイル名に動的コンテンツ「リンクされたメタデータ フレンドリ名」を追加します。　　
+サンプルでは、フレンドリ名（＝環境名）を追加することで、環境ごとにファイルを作成し、他の環境のデータが上書きされる事を防ぎます。運用に合わせて任意の項目を設定してください。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-friendly-name.png" alt="" loading="lazy"></li>
+</ol>
+<h4 id="フロー実行結果-1">フロー実行結果</h4>
+<p>フローを実行すると指定したフォルダに環境ごとの CSV が出力されます。<br>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-csv-output.png" alt="" loading="lazy"></p>
+<h2 id="5-よくある質問">5. よくある質問</h2>
+<h3 id="microsoft-365-copilot-を拡張した-copilot-の情報が取得できますか">Microsoft 365 Copilot を拡張した Copilot の情報が取得できますか</h3>
+<p>はい、取得できます。<br>
+Copilot Studio から Copilot for Microsoft 365 を選択して作成した Copilot は Dataverse に保存されます。そのため、本手順でご案内した方法で取得することができます。</p></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/copilotstudio/how-to-list-copilot-agents.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Copilot%20Studio%20%E3%81%AE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-trial-license/"><span class="related-meta"><time datetime="2026-08-12T10:00:00.000Z">2026-08-12</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">Copilot Studio 試用版ライセンスについて</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-credit-management/"><span class="related-meta"><time datetime="2026-07-15T00:00:00.000Z">2026-07-15</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-teams/"><span class="related-meta"><time datetime="2025-04-22T16:00:00.000Z">2025-04-23</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio のエージェントを Teams に公開する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-前提">2. 前提</a></li><li class="depth-2"><a href="#3-特定の環境のエージェントを一覧にする方法">3. 特定の環境のエージェントを一覧にする方法</a></li><li class="depth-3"><a href="#3-1-詳細検索を利用する方法-dataverse-のみ">3-1. 詳細検索を利用する方法 (Dataverse のみ)</a></li><li class="depth-3"><a href="#3-2-dataverse-コネクタを利用する方法">3-2. Dataverse コネクタを利用する方法</a></li><li class="depth-2"><a href="#4-テナント内の環境のエージェントを一覧にする方法">4. テナント内の環境のエージェントを一覧にする方法</a></li><li class="depth-3"><a href="#4-1-power-platform-管理センターで用意されたレポートを利用する方法">4-1. Power Platform 管理センターで用意されたレポートを利用する方法</a></li><li class="depth-3"><a href="#4-2-coe-を利用する方法-dataverse-のみ">4-2. CoE を利用する方法 (Dataverse のみ)</a></li><li class="depth-3"><a href="#4-3-dataverse-コネクタを利用する方法">4-3. Dataverse コネクタを利用する方法</a></li><li class="depth-3"><a href="#フロー詳細-1">フロー詳細</a></li><li class="depth-2"><a href="#5-よくある質問">5. よくある質問</a></li><li class="depth-3"><a href="#microsoft-365-copilot-を拡張した-copilot-の情報が取得できますか">Microsoft 365 Copilot を拡張した Copilot の情報が取得できますか</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

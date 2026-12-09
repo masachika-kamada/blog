@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>クラウド フローとオンプレミス環境間でデータ連携する方法 | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートの林です。 本記事では クラウド フローとオンプレミス環境間でデータ連携する方法と、一例としてローカル ファイルをクラウド フローで扱う方法についてもご紹介します。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Power%20Automate/">Power Automate</a><span>/</span><a href="/blog/categories/Power%20Automate/Cloud%20flow/">Cloud flow</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">クラウド フローとオンプレミス環境間でデータ連携する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2023-05-08T03:00:00.000Z">2023-05-08</time></span></div><meta data-pagefind-meta="date:2023-05-08"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9%20%E3%83%87%E3%83%BC%E3%82%BF%20%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4/">#オンプレミス データ ゲートウェイ</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートの林です。<br>
+本記事では クラウド フローとオンプレミス環境間でデータ連携する方法と、一例としてローカル ファイルをクラウド フローで扱う方法についてもご紹介します。</p>
+<!-- more -->
+<h2 id="はじめに">はじめに</h2>
+<p>クラウド フローはクラウド サービスの自動化を実現するイメージをお持ちの方が多いのですが、オンプレミス環境と通信することもできます。クラウド フローとの通信を実現するには、オンプレミス環境のローカル マシンにオンプレミス データ ゲートウェイ (以下、ゲートウェイ) をインストールします。</p>
+<p>これによりローカル ファイルが格納されたことをトリガーにクラウド フローを実行することや、クラウド フローで扱ったファイルをローカル マシンに保存することができます。その他、ローカル マシンから接続できるデータソース (SQL Server や Oracleなど) のデータ操作もできるようになります。</p>
+<p>今回はローカル マシンにファイルが格納されたことをトリガーにクラウド フローで SharePoint のドキュメント ライブラリにファイルを格納する方法をご紹介させていただきます。</p>
+<ol>
+<li><a href="#install">ゲートウェイのインストール方法</a></li>
+<li><a href="#filesystem">利用例) ファイルシステムコネクタを利用したフローの構築</a></li>
+<li><a href="#trouble-shooting">よくあるトラブル</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ol>
+<hr>
+<p><a id="install"></a></p>
+<h2 id="ゲートウェイのインストール方法">ゲートウェイのインストール方法</h2>
+<h3 id="1-前提">1. 前提</h3>
+<ol>
+<li>
+<p>要件<br>
+Windows 8 以降、Windows Server 2012 R2 以降の端末にインストールできます。詳細は以下の公開情報をご確認いただき、要件を満たしているかご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-install#requirements">オンプレミス データ ゲートウェイをインストールする | Microsoft Learn</a></p>
+</li>
+<li>
+<p>必要なエンド ポイント<br>
+ゲートウェイは送信ポートのみを利用してクラウドサービスと通信します。<br>
+以下の公開情報をご確認いただき、送信ポートから全てのエンド ポイントに接続できる状態となっているかご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-communication#ports">オンプレミス データ ゲートウェイの通信設定を調整する | Microsoft Learn</a></p>
+</li>
+<li>
+<p>有償ライセンス<br>
+ゲートウェイのインストール自体にライセンス要件はありません。ただし、ゲートウェイを Power Automate、Power Apps で利用するには、Microsoft 365 のライセンスでは利用できず、Power Platform の有償ライセンスが必要となります。<br>
+有償ライセンスについては以下をご確認ください。<br>
+・<a href="https://powerautomate.microsoft.com/ja-jp/pricing/">Power Automate の有償ライセンス</a><br>
+・<a href="https://powerapps.microsoft.com/ja-jp/pricing/">Power Apps の有償ライセンス</a></p>
+</li>
+</ol>
+<h3 id="2-ゲートウェイをインストールする">2. ゲートウェイをインストールする</h3>
+<p>ゲートウェイをダウンロードしインストールします。手順については、以下の公開情報をご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-install#download-and-install-a-standard-gateway">オンプレミス データ ゲートウェイをインストールする | Microsoft Learn</a></p>
+<h5 id="補足事項">補足事項</h5>
+<ul>
+<li>
+<p>設定時にメール アドレスを入力しますが、入力したアドレスのユーザーが管理者となります。管理者はゲートウェイの利用者の追加、複数のゲートウェイをクラスター化する権限を有します。<br>
+<img src="/blog/powerautomate/gateway-install/address.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>ゲートウェイの登録情報はクラウド上に記録されます。テナントが日本の場合、登録先リージョン(以下、赤枠) が Japan East と表示されているかご確認ください。仮に、Power Platform のリージョンと異なっている場合、ゲートウェイが認識されず利用できないため、ご注意ください。<br>
+<img src="/blog/powerautomate/gateway-install/region.png" alt="" loading="lazy"></p>
+</li>
+</ul>
+<h3 id="3-プロキシ設定をする">3. プロキシ設定をする</h3>
+<p>プロキシ サーバー経由でネットワーク通信をする必要がある場合、インストールされた設定ファイルを修正します。修正対象、修正内容は以下の公開情報をご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-proxy">オンプレミス データ ゲートウェイのプロキシ設定を構成する | Microsoft Learn</a></p>
+<hr>
+<p><a id="filesystem"></a></p>
+<h2 id="利用例-ファイルシステムコネクタを利用したフローの構築">利用例) ファイルシステムコネクタを利用したフローの構築</h2>
+<p>サンプルとして、以下のフォルダに追加されたファイルを SharePoint のドキュメント ライブラリに格納します。<br>
+<img src="/blog/powerautomate/gateway-install/folder.png" alt="" loading="lazy"></p>
+<h3 id="1-ファイルシステムコネクタの接続作成">1. ファイルシステムコネクタの接続作成</h3>
+<p>Power Automate ポータルの接続メニューからファイル システム コネクタの接続を作成します。<br>
+<img src="/blog/powerautomate/gateway-install/connection.png" alt="" loading="lazy"></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>パラメータ名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Root folder</td>
+<td>連携したいファイルの親フォルダを指定します。アクションにてサブフォルダを指定することができます。</td>
+</tr>
+<tr>
+<td>Authentication Type</td>
+<td>Windows 固定</td>
+</tr>
+<tr>
+<td>Username</td>
+<td>Windowsにログインする際のドメイン名とユーザー名を「ドメイン名\ユーザー名」の形式でご指定ください。<br>端末にログオンしているユーザーのドメインとユーザーの名は whoami コマンドから確認いただけます。<br>※ Power Automate のログインアカウントではございませんので、ご注意ください。<br>※ ドメイン名とユーザー名の間は \ (バックスラッシュ)です。/ (スラッシュ) ではない点ご注意ください。</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>上記で指定したユーザーのパスワードをご指定ください。</td>
+</tr>
+<tr>
+<td>ゲートウェイの選択</td>
+<td>インストールしたゲートウェイを選択ください。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-クラウド-フローの作成">2. クラウド フローの作成</h3>
+<h5 id="全体図">全体図</h5>
+<p>クラウド フローの全体図です。<br>
+<img src="/blog/powerautomate/gateway-install/overview.png" alt="" loading="lazy"></p>
+<h4 id="1-ファイルが作成されたことをトリガーに起動">(1) ファイルが作成されたことをトリガーに起動</h4>
+<p>ファイル システム コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/filesystem/#%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%8C%E4%BD%9C%E6%88%90%E3%81%95%E3%82%8C%E3%81%9F%E3%81%A8%E3%81%8D-(%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%81%AE%E3%81%BF)">ファイルが作成されたとき (プロパティのみ)</a>」トリガーを使用します。<br>
+<img src="/blog/powerautomate/gateway-install/trigger.png" alt="" loading="lazy"></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>パラメータ名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フォルダー</td>
+<td>接続で指定した Root folder 配下のトリガー対象のフォルダを指定します。<br>対象フォルダのサブフォルダ内にファイルが追加された場合はトリガーしないので注意してください。</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="2-ファイルコンテンツの取得">(2) ファイルコンテンツの取得</h4>
+<p>ファイル システム コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/filesystem/#%E3%83%91%E3%82%B9%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%A6%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%82%92%E5%8F%96%E5%BE%97">パスを使用してファイル コンテンツを取得</a>」アクションを使用します。<br>
+<img src="/blog/powerautomate/gateway-install/filecontents.png" alt="" loading="lazy"></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>パラメータ名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ファイルパス</td>
+<td>追加したファイルのファイル コンテンツを取得します。ファイル パスにはトリガーで取得した “Path” を指定します。</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="3-sharepoint-のドキュメント-ライブラリにファイルを格納">(3) SharePoint のドキュメント ライブラリにファイルを格納</h4>
+<p>SharePoint コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/sharepointonline/#%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%BD%9C%E6%88%90">ファイルの作成</a>」アクションを使用します。<br>
+<img src="/blog/powerautomate/gateway-install/filecreate.png" alt="" loading="lazy"></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>パラメータ名</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>サイトのアドレス</td>
+<td>任意のサイトを指定してください。</td>
+</tr>
+<tr>
+<td>フォルダーのパス</td>
+<td>格納先のパスを指定してください。</td>
+</tr>
+<tr>
+<td>ファイル名</td>
+<td>トリガーで取得した “Name” を指定します。</td>
+</tr>
+<tr>
+<td>ファイル コンテンツ</td>
+<td>「パスによるファイル コンテンツ」で取得した”ファイル コンテンツ”を指定します。</td>
+</tr>
+</tbody>
+</table></div>
+<p>フローの各アクションの設定は以上です。</p>
+<hr>
+<p><a id="trouble-shooting"></a></p>
+<h2 id="よくあるトラブル">よくあるトラブル</h2>
+<h3 id="q-ゲートウェイがオフラインのままで利用できない">Q. ゲートウェイがオフラインのままで利用できない</h3>
+<p>ゲートウェイがオフラインとなる原因はいくつかあります。よくある原因としては、以下の通りです。また最新バージョンのご利用や、再インストールを実施いただくことでも解消することがございますので、ぜひお試しください。</p>
+<ol>
+<li>
+<p>ネットワーク要件を満たしていない<br>
+以下の公開情報をご確認いただき、送信ポートから全てのエンドポイントに接続できる状態となっているかご確認ください。その際、マシンからのネットワークとして、プロキシ サーバーをご利用の場合はプロキシ サーバーにて通信可能となっているかも併せてご確認下さい。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-communication#ports">オンプレミス データ ゲートウェイの通信設定を調整する | Microsoft Learn</a></p>
+</li>
+<li>
+<p>プロキシの設定がされていない<br>
+プロキシ サーバー経由でネットワーク通信をする必要がある場合、インストールされた設定ファイルを修正します。修正対象、修正内容は以下の公開情報をご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-proxy">オンプレミス データ ゲートウェイのプロキシ設定を構成する | Microsoft Learn</a></p>
+</li>
+<li>
+<p>ゲートウェイのサービスが起動していない<br>
+以下の On-premises data gateway service サービスが起動しているかご確認いただき、起動していない場合は起動します。<br>
+<img src="/blog/powerautomate/gateway-install/service.png" alt="" loading="lazy"></p>
+</li>
+</ol>
+<h3 id="q-ゲートウェイをインストールしたにもかかわらず接続作成時に表示されない">Q. ゲートウェイをインストールしたにもかかわらず、接続作成時に表示されない</h3>
+<ol>
+<li>
+<p>ゲートウェイの登録先リージョンが異なっている<br>
+ゲートウェイはインストールすることでクラウド側に登録されますが、Power Platform のリージョンと同じリージョンに存在していないと表示されません。リージョンの確認方法と対応方法については以下の公開情報をご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/troubleshoot/power-platform/power-automate/check-if-gateway-is-the-right-region">ゲートウェイが適切なリージョンにあるかどうかを確認する - Power Automate | Microsoft Learn</a></p>
+</li>
+<li>
+<p>ゲートウェイが共有されていない<br>
+ゲートウェイは管理者以外でも共有することでご利用できます。ゲートウェイの共有は Power Platform 管理センターから実施可能です。ゲートウェイの共有方法は以下の公開情報をご確認下さい。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/onpremises-data-gateway-management#manage-users">オンプレミスのデータ ゲートウェイの表示と管理 (プレビュー) - Power Platform | Microsoft Learn</a><br>
+<br>現在、ユーザーへの共有時に指定できるカテゴリは以下の通りです。</p>
+</li>
+</ol>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>カテゴリ</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接続作成機能</td>
+<td>データ ソースの接続作成時に当該ゲートウェイを指定することができます。</td>
+</tr>
+<tr>
+<td>再共有による接続作成機能</td>
+<td>接続作成機能に加え、ゲートウェイを共有することができます。</td>
+</tr>
+<tr>
+<td>管理者</td>
+<td>ゲートウェイの作成、削除、利用を含めたフルコントロール権限を有することができます。カスタムコネクタをゲートウェイ経由でご利用する場合は、管理者のカテゴリを指定して共有する必要があるのでご注意ください。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="q-ゲートウェイでデータ-ソース間の通信が失敗する様になった">Q. ゲートウェイでデータ ソース間の通信が失敗する様になった</h3>
+<p>ゲートウェイ経由でのデータ ソースとの通信が失敗となる原因はいくつかあります。よくある原因としては、以下の通りです。エラー メッセージにも出ていることが多いので、ご確認をお願いします。</p>
+<ol>
+<li>ゲートウェイがオフラインとなっている</li>
+<li>データ ソースが起動していない</li>
+<li>データ ソース側の認証情報が変わった</li>
+</ol>
+<h3 id="上記以外のトラブルについては以下の公開情報もご参照ください">上記以外のトラブルについては以下の公開情報もご参照ください</h3>
+<p><a href="https://learn.microsoft.com/ja-jp/data-integration/gateway/service-gateway-tshoot">オンプレミス データ ゲートウェイのトラブルシューティング | Microsoft Learn</a></p>
+<hr>
+<p><a id="faq"></a></p>
+<h2 id="faq">FAQ</h2>
+<h3 id="q-ゲートウェイは自動でバージョンアップされますか">Q. ゲートウェイは自動でバージョンアップされますか</h3>
+<p>自動ではバージョンアップされません。Microsoft は最新の 6 リリースのみを積極的にサポートしています。月に一度程度バージョン アップされるため、定期的なバージョン アップをお勧めいたします。</p>
+<h3 id="q-ゲートウェイ利用時はアプリの起動が必要ですか">Q. ゲートウェイ利用時はアプリの起動が必要ですか</h3>
+<p>不要です。マシン起動と同時に必要なサービスが立ち上がるため、インストール後はゲートウェイを利用するための操作は不要です。</p>
+<h3 id="q-ゲートウェイを利用して接続できるデータ-ソースは何ですか">Q. ゲートウェイを利用して接続できるデータ ソースは何ですか</h3>
+<p>2023/5/8 現時点では以下のデータ ソースがご利用いただけます。また、カスタム コネクタについてもゲートウェイ経由で利用できます。</p>
+<ul>
+<li>Apache Impala</li>
+<li>BizTalk Server</li>
+<li>ファイル システム</li>
+<li>HTTP with Azure AD</li>
+<li>IBM DB2</li>
+<li>IBM Informix</li>
+<li>IBM MQ</li>
+<li>MySQL</li>
+<li>Oracle データベース</li>
+<li>PostgreSQL</li>
+<li>SAP</li>
+<li>SharePoint Server</li>
+<li>SQL Server</li>
+<li>Teradata</li>
+</ul>
+<p><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-gateway-connection?WT.mc_id=Portal-Microsoft_Azure_EMA">オンプレミス データ ソースに接続する - Azure Logic Apps | Microsoft Learn</a></p>
+<h3 id="q-利用可能なデータ-ソースを制限することはできますか">Q. 利用可能なデータ ソースを制限することはできますか</h3>
+<p>ゲートウェイ共有時に、利用可能なデータ ソースのみ指定することができます。<br>
+<img src="/blog/powerautomate/gateway-install/restrictdatasource.png" alt="" loading="lazy"></p>
+<h3 id="上記以外の-faq-については以下の公開情報もご参照ください">上記以外の FAQ については以下の公開情報もご参照ください</h3>
+<p><a href="https://learn.microsoft.com/ja-jp/power-bi/connect-data/service-gateway-power-bi-faq">オンプレミス データ ゲートウェイに関するよく寄せられる質問 (FAQ) - Power BI | Microsoft Learn</a></p>
+<hr></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/gateway-install.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A8%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9%E7%92%B0%E5%A2%83%E9%96%93%E3%81%A7%E3%83%87%E3%83%BC%E3%82%BF%E9%80%A3%E6%90%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-15T15:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T08:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerautomate/Graph-API/"><span class="related-meta"><time datetime="2024-06-24T14:00:00.000Z">2024-06-24</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#ゲートウェイのインストール方法">ゲートウェイのインストール方法</a></li><li class="depth-3"><a href="#1-前提">1. 前提</a></li><li class="depth-3"><a href="#2-ゲートウェイをインストールする">2. ゲートウェイをインストールする</a></li><li class="depth-3"><a href="#3-プロキシ設定をする">3. プロキシ設定をする</a></li><li class="depth-2"><a href="#利用例-ファイルシステムコネクタを利用したフローの構築">利用例) ファイルシステムコネクタを利用したフローの構築</a></li><li class="depth-3"><a href="#1-ファイルシステムコネクタの接続作成">1. ファイルシステムコネクタの接続作成</a></li><li class="depth-3"><a href="#2-クラウド-フローの作成">2. クラウド フローの作成</a></li><li class="depth-2"><a href="#よくあるトラブル">よくあるトラブル</a></li><li class="depth-3"><a href="#q-ゲートウェイがオフラインのままで利用できない">Q. ゲートウェイがオフラインのままで利用できない</a></li><li class="depth-3"><a href="#q-ゲートウェイをインストールしたにもかかわらず接続作成時に表示されない">Q. ゲートウェイをインストールしたにもかかわらず、接続作成時に表示されない</a></li><li class="depth-3"><a href="#q-ゲートウェイでデータ-ソース間の通信が失敗する様になった">Q. ゲートウェイでデータ ソース間の通信が失敗する様になった</a></li><li class="depth-3"><a href="#上記以外のトラブルについては以下の公開情報もご参照ください">上記以外のトラブルについては以下の公開情報もご参照ください</a></li><li class="depth-2"><a href="#faq">FAQ</a></li><li class="depth-3"><a href="#q-ゲートウェイは自動でバージョンアップされますか">Q. ゲートウェイは自動でバージョンアップされますか</a></li><li class="depth-3"><a href="#q-ゲートウェイ利用時はアプリの起動が必要ですか">Q. ゲートウェイ利用時はアプリの起動が必要ですか</a></li><li class="depth-3"><a href="#q-ゲートウェイを利用して接続できるデータ-ソースは何ですか">Q. ゲートウェイを利用して接続できるデータ ソースは何ですか</a></li><li class="depth-3"><a href="#q-利用可能なデータ-ソースを制限することはできますか">Q. 利用可能なデータ ソースを制限することはできますか</a></li><li class="depth-3"><a href="#上記以外の-faq-については以下の公開情報もご参照ください">上記以外の FAQ については以下の公開情報もご参照ください</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

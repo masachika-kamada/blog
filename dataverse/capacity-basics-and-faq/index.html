@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse のストレージ容量について | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポート チームの鎌田です。 今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Dataverse/">Dataverse</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Dataverse のストレージ容量について</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time></span></div><meta data-pagefind-meta="date:2026-12-04"><meta data-pagefind-meta="categories:Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Dataverse%20%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/">#Dataverse ストレージ</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
+<p>今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。</p>
+<!-- more -->
+<h2 id="目次">目次</h2>
+<ol>
+<li><a href="#anchor-about-storage">Dataverse ストレージの概要</a></li>
+<li><a href="#anchor-license-entitlement">ライセンスによる容量付与の考え方</a></li>
+<li><a href="#anchor-QA">よくあるご質問</a></li>
+<li><a href="#anchor-related-guides">関連する容量管理ガイド</a></li>
+<li><a href="#anchor-finish">おわりに</a></li>
+<li><a href="#anchor-reference">参考情報</a></li>
+</ol>
+<p><a id="anchor-about-storage"></a></p>
+<h2 id="1-dataverse-ストレージの概要">1. Dataverse ストレージの概要</h2>
+<h3 id="保存されるデータと容量の種類について">保存されるデータと容量の種類について</h3>
+<p>Power Platform では、各 Dataverse 環境に格納された Dataverse のデータを「Dataverse ストレージ容量」としてテナントごとに計上します。
+Dataverse のデータはその特性に応じて以下の 3 種類の領域に格納されます。</p>
+<ul>
+<li><strong>データベース容量</strong>: 通常の業務データなど、リレーショナル データベースでの保存に適したデータが格納されます。</li>
+<li><strong>ファイル容量</strong>: 添付ファイルや画像など、BLOB 形式での保存に適したデータが格納されます。</li>
+<li><strong>ログ容量</strong>: 監査ログやプラグイン トレース ログなど、長期保存される履歴データが格納されます。</li>
+</ul>
+<h3 id="テナントごとの容量割り当てについて">テナントごとの容量割り当てについて</h3>
+<p>Power Platform のクラウド リソースを適切に利用するため、契約しているライセンスに応じてテナントごとに容量上限が割り当てられます。
+容量上限を超過した場合でも、直ちに実稼働環境での通常業務 (データ登録など) が停止されるわけではありませんが、環境の新規作成やコピーなど一部の環境管理操作が制限されます。
+具体的な挙動や容量削減の方法は、後述の <a href="#anchor-QA">よくあるご質問</a> をご覧ください。</p>
+<p>詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage">Dataverse 容量に基づくストレージの詳細</a> をご覧ください。</p>
+<p><a id="anchor-license-entitlement"></a></p>
+<h2 id="2-ライセンスによる容量付与の考え方">2. ライセンスによる容量付与の考え方</h2>
+<p>従量課金制 (Pay-as-you-go) を利用していない場合、テナントに付与される Dataverse ストレージ容量は、次の合算で決まります。</p>
+<p><strong>テナントの「既定の容量」 + ライセンス購入数に応じた「追加容量」 + 容量アドオン (1 GB 単位) = テナントに付与される容量</strong></p>
+<h3 id="既定の容量">既定の容量</h3>
+<p>Power Apps、Power Automate、Copilot Studio、Power Pages、Dynamics 365 などの対象ライセンスを契約すると、テナントごとに 1 回分の「既定の容量」が付与されます。
+<strong>複数種類の対象ライセンスを契約しても既定の容量は合算されず、1 テナントにつき 1 回分のみ適用されます。</strong></p>
+<h3 id="ライセンスごとの追加容量とアドオン">ライセンスごとの追加容量とアドオン</h3>
+<ul>
+<li><strong>ユーザー ライセンスなどによる追加容量</strong>: 対象のライセンスを購入した数に応じて、データベース・ファイルなどの容量がテナントに自動で加算されます (ライセンスの種類によっては追加容量が付与されないものもあります)。</li>
+<li><strong>キャパシティ アドオン</strong>: 容量が不足する場合は、「データベース」「ファイル」「ログ」それぞれ 1 GB 単位でアドオンを追加購入できます。</li>
+</ul>
+<p>※ 従量課金制プランをリンクした環境では、環境ごとに個別の容量枠が用意され、テナントのプリペイド容量とは別に管理されます。詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-meters?tabs=image#dataverse-capacity-meter">Dataverse 容量メーター</a> をご覧ください。</p>
+<h3 id="付与容量の確認方法">付与容量の確認方法</h3>
+<p>ライセンスごとの具体的な付与サイズはライセンス ガイドの改定で変更されることがあります。最新の内訳は、以下からご確認ください。</p>
+<ul>
+<li><strong>実際のテナント付与容量</strong>: Power Platform 管理センターで [ライセンス] > [キャパシティ アドオン] > [概要] タブの [ソースごとのストレージ容量]、または [ライセンス] > [Dataverse] のライセンス別内訳で確認できます。</li>
+<li><strong>ライセンス別の付与条件</strong>: <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pricing-billing-skus">Microsoft Power Platform のライセンスの概要</a> および各製品のライセンス ガイドをご覧ください。</li>
+</ul>
+<p><a id="anchor-QA"></a></p>
+<h2 id="3-よくあるご質問">3. よくあるご質問</h2>
+<p><a id="anchor-reduce-storage"></a></p>
+<h3 id="容量が不足した場合の対処法はありますか">容量が不足した場合の対処法はありますか？</h3>
+<ol>
+<li>
+<p>不要なデータや、システムにより蓄積された内部的な履歴データなどを削除して容量を確保します。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/free-storage-space">ストレージの空きを増やす</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/cleanup-asyncoperationbase-table">AsyncOperationBase テーブルと WorkflowLogBase テーブルからレコードをクリーンアップする</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-reduce-with-bulk-delete/">Dataverse 容量不足を解消！一括削除機能の使い方と注意点まとめ</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-search-storage-breakdown/">Dataverse Search のストレージ内訳と削減の考え方 (Q&#x26;A ガイド)</a></li>
+</ul>
+</li>
+<li>
+<p>使用していない環境を削除して容量を確保します。検証用などで一時的に作成し、現在使用していない環境がある場合は削除をご検討ください。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/delete-environment">環境を削除する</a></li>
+</ul>
+</li>
+<li>
+<p>ライセンスやアドオンの購入、または従量課金制の導入により容量を追加します。データベース・ファイル・ログの各キャパシティ アドオンは 1 GB 単位で購入できます。</p>
+<ul>
+<li><a href="https://go.microsoft.com/fwlink/?LinkId=866544&#x26;clcid=0x411">Dynamics 365 ライセンス ガイド</a> > キャパシティ ライセンス (※ PDF がダウンロードされる場合があります)</li>
+<li><a href="https://go.microsoft.com/fwlink/?LinkId=2085130&#x26;clcid=0x411">Power Apps および Power Automate ライセンス ガイド</a> > キャパシティ アドオン (※ PDF がダウンロードされる場合があります)</li>
+</ul>
+<p>テナントに割り当てられている容量の詳細は、Power Platform 管理センターの [ライセンス] > [キャパシティ アドオン] > [概要] タブ > [ソースごとのストレージ容量] から確認できます。</p>
+</li>
+</ol>
+<h3 id="容量を超過するとどうなりますか">容量を超過するとどうなりますか？</h3>
+<p>テナントの容量上限を超過した場合、以下の環境管理操作が制限されます。</p>
+<ul>
+<li>新しい環境の作成 (1 GB 以上の空き容量が必要)</li>
+<li>環境のコピー (1 GB 以上の空き容量が必要)</li>
+<li>環境の復元 (1 GB 以上の空き容量が必要)</li>
+<li>試用環境を有料環境に変換 (1 GB 以上の空き容量が必要)</li>
+<li>環境の回復 (1 GB 以上の空き容量が必要)</li>
+<li>Dataverse データベースを環境に追加</li>
+</ul>
+<p>なお、今後の Dataverse ストレージ検証のロールアウト後は、容量超過状態が長期にわたって解消されない場合、従量課金制が有効でないサンドボックス環境に対して段階的なアクセス制限 (30 日後に管理モード、90 日後に無効化) が適用される予定です (実稼働環境は対象外)。
+詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#changes-for-exceeding-storage-capacity-entitlements">記憶域容量の権利を超えるための変更</a> をご覧ください。</p>
+<h3 id="特定のストレージ領域のみ容量が超過した場合もテナント全体の容量上限を超過しますか">特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？</h3>
+<p>Dataverse では、各データの特性にあわせて保存コストの異なる領域にデータを格納しています。
+上位のストレージ領域 (データベース、ログ、ファイルの順) に十分な空き容量がある場合は、上位ストレージの空き容量で下位ストレージの不足分が補完されます。補完を適用した後も不足が残る場合にのみ、テナント全体の容量を超過した状態とみなされます。</p>
+<ol>
+<li><strong>データベース容量</strong>: 補完されません。</li>
+<li><strong>ログ容量</strong>: データベース領域で補完されます。</li>
+<li><strong>ファイル容量</strong>: データベースおよびログ領域で補完されます。</li>
+</ol>
+<p>補完の計算例は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#example-storage-capacity-scenarios-and-impact">ストレージ容量のシナリオと影響の例</a> および <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#how-storage-overages-are-calculated">ストレージ超過の計算方法</a> をご覧ください。</p>
+<h3 id="環境の作成時にはどのようにストレージが消費されますか">環境の作成時には、どのようにストレージが消費されますか？</h3>
+<p>環境を作成するには、環境の種類や構成にかかわらず、テナントに 1 GB 以上の空き容量が必要です。空き容量が 1 GB 未満の場合は環境を作成できません。</p>
+<p>実際の消費容量は環境の構成によって異なります。
+Dataverse なしの環境では内部処理でデータベース容量が 1 GB 消費されます。Dataverse ありの環境では選択した言語やアプリなどの構成要素によって消費容量が変わり、1 GB 未満または 1 GB 超となることがありますが、作成時の目安として 1 GB の空き容量制限が設けられています。</p>
+<h3 id="環境の作成後にはどのようにストレージが消費されますか">環境の作成後には、どのようにストレージが消費されますか？</h3>
+<ul>
+<li><strong>Dataverse なしの場合</strong>: 環境作成時に消費される 1 GB のデータベース容量以外は消費されません。</li>
+<li><strong>Dataverse ありの場合</strong>: 環境に追加した業務データなどが容量として消費されます。</li>
+</ul>
+<p>また、業務データ以外の要因でも容量が増加する場合があります。</p>
+<ol>
+<li>週次アップデートなどの製品改善に伴う、データ構造や内部プログラム ファイルの変更</li>
+<li>検索性能向上のためのインデックス最適化 (詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#do-indexes-affect-database-storage-usage">インデックスはデータベース ストレージの使用に影響しますか</a> をご覧ください)</li>
+<li>Excel インポートなどの非同期処理で蓄積されるジョブの実行履歴データ (詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/cleanup-asyncoperationbase-table">AsyncOperationBase テーブルと WorkflowLogBase テーブルからレコードをクリーンアップする</a> をご覧ください)</li>
+</ol>
+<p>上記 1 や 2 のように削除できない領域もありますが、3 の履歴データなどは削除できます。容量がひっ迫した場合は <a href="#anchor-reduce-storage">容量が不足した場合の対処法はありますか？</a> をご覧ください。</p>
+<h3 id="既定環境や-teams-環境など実稼働サンドボックス以外の環境を利用していますテナントの容量について考慮すべき点はありますか">既定環境や Teams 環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？</h3>
+<p>以下の環境は、小規模利用や検証を想定していることから、テナントの割り当て容量を消費しません (容量レポート上は 0 GB と表示されます)。</p>
+<ul>
+<li><strong>試用版</strong></li>
+<li><strong>開発者</strong> (アンマネージド開発者環境は非推奨・2026 年 12 月 15 日から利用停止予定、マネージド環境の開発者環境は対象外。詳細は <a href="https://jpdynamicscrm.github.io/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a> をご覧ください)</li>
+<li><strong>Dataverse for Teams</strong> (非推奨・新規作成終了。既存環境は 2027 年 9 月 15 日停止・10 月 30 日廃止予定。詳細は <a href="https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a> をご覧ください)</li>
+<li><strong>サポート</strong> (Microsoft サポートの調査用に作成するサポート インスタンス。詳細は <a href="https://jpdynamicscrm.github.io/blog/powerplatform/support-instance-provision/">サポート インスタンスを作成する際の流れと、お客様にお願いする対応</a> をご覧ください)</li>
+<li><strong>プレビュー</strong> (プレビュー機能検証用の特殊な環境)</li>
+</ul>
+<p>また、<strong>既定環境</strong> には個別の付属容量 (データベース 3 GB、ファイル 3 GB、ログ 1 GB) が割り当てられており、この付属容量を超過した分のみがテナント側の容量として計上されます。
+詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#dataverse-tab">Dataverse タブ (Microsoft Learn)</a> をご覧ください。</p>
+<h3 id="テナントの-dataverse-容量について通知する機能はありますか">テナントの Dataverse 容量について通知する機能はありますか？</h3>
+<p>テナントの Dataverse 容量がひっ迫すると、以下のタイミングで通知メールおよびバナーが表示されます (上位ストレージからの補完を適用した後の実効使用率で判定されます)。</p>
+<ul>
+<li>空き容量が全体の 15% 未満となった場合</li>
+<li>空き容量が全体の 5% 未満となった場合</li>
+<li>容量が上限を超過した場合</li>
+</ul>
+<p>なお、通知の配信停止や送信対象・閾値を変更する機能はありません。管理者役割を持たないユーザーに通知を共有したい場合は、通知メールを転送する運用をご検討ください。
+詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#dataverse-capacity-banner-and-email-notifications">Dataverse 容量バナーとメール通知</a> をご覧ください。</p>
+<h3 id="どのアプリやフローを作成した際に容量を使用しますか">どのアプリやフローを作成した際に、容量を使用しますか？</h3>
+<p>モデル駆動型アプリや Dynamics 365 のアプリケーションを作成すると、ストレージ容量 (データベース・ファイル・ログ) を消費します。
+キャンバス アプリやクラウド フローは基本的にはストレージ容量を消費しませんが、以下の場合は消費します。</p>
+<ul>
+<li>アプリやフローがソリューション内に含まれている場合</li>
+<li>デスクトップ フロー</li>
+</ul>
+<p><a id="anchor-related-guides"></a></p>
+<h2 id="4-関連する容量管理ガイド">4. 関連する容量管理ガイド</h2>
+<p>具体的な容量削減や環境ごとの割り当て制限については、以下の記事もあわせてご覧ください。</p>
+<ul>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-environment-allocation-soft-limit/">Dataverse 環境の容量割り当てはソフトリミット ― 0 MB に設定しても消費は止まらない点にご注意ください</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-reduce-with-bulk-delete/">Dataverse 容量不足を解消！一括削除機能の使い方と注意点まとめ</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-search-storage-breakdown/">Dataverse Search のストレージ内訳と削減の考え方 (Q&#x26;A ガイド)</a></li>
+</ul>
+<p><a id="anchor-finish"></a></p>
+<h2 id="5-おわりに">5. おわりに</h2>
+<p>本記事が、Dataverse ストレージ容量の管理にお役立ていただければ幸いです。
+ご不明な点や容量削減でお困りのことがある場合は、弊社サポートまでお問い合わせください。</p>
+<p><a id="anchor-reference"></a></p>
+<h2 id="6-参考情報">6. 参考情報</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage">Dataverse 容量に基づくストレージの詳細</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/add-storage#purchase-dataverse-capacity-add-on">テナントに Microsoft Dataverse 容量を追加</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/view-self-service-capacity">セルフサービス ストレージ容量の表示</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming">Power Platform で予定されている重要な変更 (非推奨)</a></li>
+</ul></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/capacity-basics-and-faq.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20%E3%81%AE%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E5%AE%B9%E9%87%8F%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-teams-deprecation-guide/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</span></a></li><li><a class="related-item" href="/blog/dataverse/synapse-link-sync-delay/"><span class="related-meta"><time datetime="2026-05-19T17:00:00.000Z">2026-05-20</time><span>· Dataverse</span></span><span class="related-title">Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-dataverse-ストレージの概要">1. Dataverse ストレージの概要</a></li><li class="depth-3"><a href="#保存されるデータと容量の種類について">保存されるデータと容量の種類について</a></li><li class="depth-3"><a href="#テナントごとの容量割り当てについて">テナントごとの容量割り当てについて</a></li><li class="depth-2"><a href="#2-ライセンスによる容量付与の考え方">2. ライセンスによる容量付与の考え方</a></li><li class="depth-3"><a href="#既定の容量">既定の容量</a></li><li class="depth-3"><a href="#ライセンスごとの追加容量とアドオン">ライセンスごとの追加容量とアドオン</a></li><li class="depth-3"><a href="#付与容量の確認方法">付与容量の確認方法</a></li><li class="depth-2"><a href="#3-よくあるご質問">3. よくあるご質問</a></li><li class="depth-3"><a href="#容量が不足した場合の対処法はありますか">容量が不足した場合の対処法はありますか？</a></li><li class="depth-3"><a href="#容量を超過するとどうなりますか">容量を超過するとどうなりますか？</a></li><li class="depth-3"><a href="#特定のストレージ領域のみ容量が超過した場合もテナント全体の容量上限を超過しますか">特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？</a></li><li class="depth-3"><a href="#環境の作成時にはどのようにストレージが消費されますか">環境の作成時には、どのようにストレージが消費されますか？</a></li><li class="depth-3"><a href="#環境の作成後にはどのようにストレージが消費されますか">環境の作成後には、どのようにストレージが消費されますか？</a></li><li class="depth-3"><a href="#既定環境や-teams-環境など実稼働サンドボックス以外の環境を利用していますテナントの容量について考慮すべき点はありますか">既定環境や Teams 環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？</a></li><li class="depth-3"><a href="#テナントの-dataverse-容量について通知する機能はありますか">テナントの Dataverse 容量について通知する機能はありますか？</a></li><li class="depth-3"><a href="#どのアプリやフローを作成した際に容量を使用しますか">どのアプリやフローを作成した際に、容量を使用しますか？</a></li><li class="depth-2"><a href="#4-関連する容量管理ガイド">4. 関連する容量管理ガイド</a></li><li class="depth-2"><a href="#5-おわりに">5. おわりに</a></li><li class="depth-2"><a href="#6-参考情報">6. 参考情報</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

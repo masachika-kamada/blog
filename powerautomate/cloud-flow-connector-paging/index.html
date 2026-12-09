@@ -1,0 +1,802 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Automate のクラウド フローでコネクタの nextLink を使用して続きのデータを取得する方法 | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの早坂です。 本記事では、Power Automate のクラウド フローからコネクタの一覧取得アクションを実行したときに、データが存在するのに一部のレコードしか取得できない という事象について、その理由と対処方法をご紹介します。アクションの 改ページ 設定を使用…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Power%20Automate/">Power Automate</a><span>/</span><a href="/blog/categories/Power%20Automate/Cloud%20flow/">Cloud flow</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Power Automate のクラウド フローでコネクタの nextLink を使用して続きのデータを取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-08-03T22:00:00.000Z">2026-08-04</time></span></div><meta data-pagefind-meta="date:2026-08-04"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Connector/">#Connector</a><a class="tag-chip" href="/blog/tags/Paging/">#Paging</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートチームの早坂です。<br></p>
+<p>本記事では、Power Automate のクラウド フローからコネクタの一覧取得アクションを実行したときに、<strong>データが存在するのに一部のレコードしか取得できない</strong> という事象について、その理由と対処方法をご紹介します。アクションの <strong>改ページ</strong> 設定を使用する方法と、フローで応答の <code>nextLink</code> をたどる方法の 2 つを、実機での確認結果とあわせて整理しています。</p>
+<!-- more -->
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+本記事では、Power Platform for Admins コネクタの「環境一覧を管理者として作成する」(<code>Get-AdminEnvironment</code>) アクションを例にご説明します。ページングの対応有無、パラメーター名、1 ページあたりの既定件数はコネクタとアクションによって異なるため、実際にご利用になるアクションのコネクタ リファレンスをあわせてご確認ください。</p>
+<p>本記事のスクリーンショットは日本語表示の環境で取得しています。アクション名やパラメーター名の表示は、環境の言語設定によって異なる場合があります。</p>
+</div>
+<h2 id="目次">目次</h2>
+<ul>
+<li><a href="#1-%E4%B8%80%E5%BA%A6%E3%81%AE%E5%91%BC%E3%81%B3%E5%87%BA%E3%81%97%E3%81%A7%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%8F%96%E5%BE%97%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E7%90%86%E7%94%B1">1. 一度の呼び出しですべてのデータを取得できない理由</a></li>
+<li><a href="#2-%E5%AF%BE%E5%BF%9C%E6%96%B9%E6%B3%95-1-%E6%94%B9%E3%83%9A%E3%83%BC%E3%82%B8%E8%A8%AD%E5%AE%9A%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B">2. 対応方法 1: 改ページ設定を使用する</a>
+<ul>
+<li><a href="#2-1-%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86">2-1. 設定手順</a></li>
+<li><a href="#2-2-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">2-2. 動作確認</a></li>
+</ul>
+</li>
+<li><a href="#3-%E5%AF%BE%E5%BF%9C%E6%96%B9%E6%B3%95-2-%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%20nextLink%20%E3%82%92%E3%81%9F%E3%81%A9%E3%82%8B">3. 対応方法 2: フローで nextLink をたどる</a>
+<ul>
+<li><a href="#3-1-nextLink%20%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">3-1. nextLink の使用方法を確認する</a></li>
+<li><a href="#3-2-$skiptoken%20%E3%82%92%E5%8F%96%E3%82%8A%E5%87%BA%E3%81%97%E3%81%A6%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B">3-2. $skiptoken を取り出して使用する</a></li>
+<li><a href="#3-3-nextLink%20%E3%81%AE%20URL%20%E3%82%92%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B">3-3. nextLink の URL をそのまま使用する</a></li>
+</ul>
+</li>
+<li><a href="#4-2%20%E3%81%A4%E3%81%AE%E6%96%B9%E6%B3%95%E3%81%AE%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91">4. 2 つの方法の使い分け</a></li>
+<li><a href="#5-%E8%A8%AD%E8%A8%88%E6%99%82%E3%81%AB%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%A6%E3%81%8A%E3%81%8D%E3%81%9F%E3%81%84%E6%B3%A8%E6%84%8F%E7%82%B9">5. 設計時に確認しておきたい注意点</a></li>
+<li><a href="#6-%E3%81%BE%E3%81%A8%E3%82%81">6. まとめ</a></li>
+<li><a href="#%E5%8F%82%E8%80%83%E6%83%85%E5%A0%B1">参考情報</a></li>
+</ul>
+<p><a id="1-一度の呼び出しですべてのデータを取得できない理由"></a></p>
+<h2 id="1-一度の呼び出しですべてのデータを取得できない理由">1. 一度の呼び出しですべてのデータを取得できない理由</h2>
+<p>クラウド フローから一覧を取得するコネクタ アクションを実行すると、対象のデータが存在していても、<strong>一部のレコードしか返らない</strong> ことがあります。コネクタの一覧取得アクションには、応答サイズやサービス側の処理負荷を抑えるため、結果を一定件数ごとのページに分けて返すものがあります。</p>
+<p>「環境一覧を管理者として作成する」アクションでは、詳細パラメーターとして次を指定できます。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>パラメーター</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ページ サイズ (<code>$top</code>)</td>
+<td>1 ページに含める件数</td>
+</tr>
+<tr>
+<td>トークンをスキップする (<code>$skiptoken</code>)</td>
+<td>続きのページを取得するためのトークン</td>
+</tr>
+<tr>
+<td>プロパティを展開する (<code>$expand</code>)</td>
+<td>応答に展開するプロパティ</td>
+</tr>
+</tbody>
+</table></div>
+<p>また、応答には主に次の値が含まれます。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>プロパティ</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>現在のページに含まれるデータ</td>
+</tr>
+<tr>
+<td><code>nextLink</code></td>
+<td>次のページを取得するための URL。最終ページでは返りません</td>
+</tr>
+</tbody>
+</table></div>
+<p>改ページ設定がオフ (既定) の状態では、アクションは 1 ページ分の応答をそのまま返します。次の画像は、環境が 3 つ存在するテナントでページ サイズに <code>1</code> を指定して実行した結果です。結果を確認しやすくするため、アクションの後に <strong>作成</strong> を置き、配列の件数を数える <code>length()</code> 関数で取得件数を出力しています。取得できたのは 1 件です。</p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/01-pagination-off-run.png" alt="改ページがオフのときの実行結果。取得できた件数が 1 で nextLink が返っている" loading="lazy"></p>
+<p>アクションの未加工出力を確認すると、1 ページ目のデータを含む <code>value</code> に加えて、次のページを示す <code>nextLink</code> が返っています。</p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/05-pagination-off-raw-output.png" alt="環境一覧を管理者として作成するアクションの未加工出力に nextLink が含まれている" loading="lazy"></p>
+<p><code>nextLink</code> は、<code>$skiptoken</code> を含むクエリ文字列付きの URL として返されます。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>https://&#x3C;host>/apim/powerplatformforadmins/&#x3C;connection>/environments?api-version=2018-10-01&#x26;%24top=1&#x26;%24skiptoken=&#x3C;トークン>&#x26;%24paginationId=&#x3C;ID></span></span></code></pre>
+<p><a id="2-対応方法-1-改ページ設定を使用する"></a></p>
+<h2 id="2-対応方法-1-改ページ設定を使用する">2. 対応方法 1: 改ページ設定を使用する</h2>
+<p>アクションの設定に <strong>改ページ</strong> が用意されている場合は、この設定を使用するのが最も簡潔です。指定したしきい値に達するまで、Power Automate が <code>nextLink</code> を自動的にたどり、結果を 1 つの応答にまとめて返します。</p>
+<p><a id="2-1-設定手順"></a></p>
+<h3 id="2-1-設定手順">2-1. 設定手順</h3>
+<ol>
+<li>デザイナーで対象のアクションを選択します。</li>
+<li><strong>設定</strong> タブを開きます。</li>
+<li><strong>ネットワーキング</strong> の <strong>改ページ</strong> をオンにします。</li>
+<li><strong>しきい値</strong> に、取得したい件数を入力します。</li>
+</ol>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/02-pagination-on-setting.png" alt="アクションの設定タブで改ページをオンにし、しきい値を入力した画面" loading="lazy"></p>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+しきい値は取得件数の上限ではないため、指定した件数を超えるレコードが返る場合があります。詳細は「<a href="#2-2-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">2-2. 動作確認</a>」の補足をご覧ください。<br>
+改ページはすべてのアクションで使用できるわけではありません。設定タブに <strong>改ページ</strong> の項目が表示されないアクションは、この方法を使用できません。その場合は「<a href="#3-%E5%AF%BE%E5%BF%9C%E6%96%B9%E6%B3%95-2-%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%20nextLink%20%E3%82%92%E3%81%9F%E3%81%A9%E3%82%8B">3. 対応方法 2: フローで nextLink をたどる</a>」をご覧ください。<br>
+また、設定タブに <strong>改ページ</strong> があっても、アクションが応答に継続トークンを返さない場合は効果がありません。詳細は「<a href="#5-1-%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E8%87%AA%E4%BD%93%E3%81%AE%E5%88%B6%E9%99%90%E3%81%8C%E3%81%AA%E3%81%84%E3%81%8B%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">5-1. アクション自体の制限がないかを確認する</a>」をご覧ください。</p>
+</div>
+<p><a id="2-2-動作確認"></a></p>
+<h3 id="2-2-動作確認">2-2. 動作確認</h3>
+<p>環境が 3 つ存在するテナントで、ページ サイズを <code>1</code> にして動作を確認しました。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>確認日</td>
+<td>2026 年 8 月 3 日</td>
+</tr>
+<tr>
+<td>使用コネクタ</td>
+<td>Power Platform for Admins (「環境一覧を管理者として作成する」)</td>
+</tr>
+<tr>
+<td>権限</td>
+<td>Power Platform 管理者</td>
+</tr>
+<tr>
+<td>対象テナントの環境数</td>
+<td>3</td>
+</tr>
+<tr>
+<td>確認方法</td>
+<td>フローの実行履歴と actions API から取得した応答を確認</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>改ページ</th>
+<th>ページ サイズ</th>
+<th>しきい値</th>
+<th>取得件数</th>
+<th>nextLink</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オフ (既定)</td>
+<td>1</td>
+<td>-</td>
+<td>1</td>
+<td>あり</td>
+</tr>
+<tr>
+<td>オン</td>
+<td>1</td>
+<td>100</td>
+<td>3</td>
+<td>なし</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/03-pagination-on-run.png" alt="改ページをオンにしたときの実行結果。取得できた件数が 3 で nextLink が返っていない" loading="lazy"></p>
+<p>改ページがオフの場合は 1 件だけでしたが、改ページをオンにすると、環境数と同じ 3 件が 1 つの応答として返りました。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+改ページのしきい値は、取得件数の上限ではなく「少なくともこの件数に達するまでページを取得する」という指定です。実際の取得件数はページ単位で決まります。たとえば、1 ページが 300 件、しきい値が 500 件の場合、1 ページ目の 300 件ではしきい値に達しないため、2 ページ目も取得し、最大 600 件が返る場合があります。取得件数の上限を厳密に制御したい場合は、返された配列から必要な件数だけを取り出すなど、フロー側で調整してください。</p>
+</div>
+<p><a id="3-対応方法-2-フローで nextLink をたどる"></a></p>
+<h2 id="3-対応方法-2-フローで-nextlink-をたどる">3. 対応方法 2: フローで nextLink をたどる</h2>
+<p>設定タブに <strong>改ページ</strong> が表示されないアクションでは、応答に <code>nextLink</code> などの継続情報があり、次のページを呼び出せる場合に、フロー側で続きを取得できます。</p>
+<p>たとえば、HTTP with Microsoft Entra ID コネクタのアクションには、改ページの項目自体がありません。</p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/07-http-action-no-pagination-setting.png" alt="HTTP with Microsoft Entra ID のアクション設定。ネットワーキングに改ページの項目がない" loading="lazy"></p>
+<p><a id="3-1-nextLink の使用方法を確認する"></a></p>
+<h3 id="3-1-nextlink-の使用方法を確認する">3-1. nextLink の使用方法を確認する</h3>
+<p><code>nextLink</code> の使用方法は、次のページを取得するアクションの入力形式によって異なります。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>アクションの入力形式</th>
+<th>nextLink の使用方法</th>
+<th>本記事の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$skiptoken</code> など、継続トークンを入力する項目がある</td>
+<td><code>nextLink</code> からトークンだけを取り出す</td>
+<td>Power Platform for Admins</td>
+</tr>
+<tr>
+<td>要求 URL を入力できる</td>
+<td><code>nextLink</code> の URL 全体を次の要求に使用する</td>
+<td>HTTP with Microsoft Entra ID</td>
+</tr>
+</tbody>
+</table></div>
+<p>どちらの場合も、<code>Do until</code> などを使用して <code>nextLink</code> が返らなくなるまでページの取得を繰り返します。対象の API やコネクタの仕様を確認し、入力形式に合う方法を使用してください。</p>
+<p><a id="3-2-$skiptoken を取り出して使用する"></a></p>
+<h3 id="3-2-skiptoken-を取り出して使用する">3-2. $skiptoken を取り出して使用する</h3>
+<p>「環境一覧を管理者として作成する」アクションには、次のページ用の URL を入力する項目はなく、<code>$skiptoken</code> を入力する項目があります。このため、<code>nextLink</code> から <code>$skiptoken</code> の値だけを取り出します。<code>skiptoken=</code> で分割して後半を取得し、さらに <code>&#x26;</code> で分割して先頭を取得します。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+取り出した値は URL エンコードされています。トークン末尾の <code>=</code> が <code>%3d</code> のままの状態で <code>$skiptoken</code> へ渡すと、次のエラーになります。<br>
+<strong>要求 URI の継続トークンが無効です。継続トークン - ‘&#x3C;トークン>%3d’</strong><br>
+<code>decodeUriComponent()</code> でデコードしてから渡してください。</p>
+</div>
+<p>デコードを含めた式は次のとおりです。<code>環境一覧を管理者として作成する</code> の部分は、ご利用のアクション名に読み替えてください。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>if(</span></span>
+<span class="line"><span>  empty(coalesce(body('環境一覧を管理者として作成する')?['nextLink'], '')),</span></span>
+<span class="line"><span>  '',</span></span>
+<span class="line"><span>  decodeUriComponent(</span></span>
+<span class="line"><span>    first(</span></span>
+<span class="line"><span>      split(</span></span>
+<span class="line"><span>        last(</span></span>
+<span class="line"><span>          split(body('環境一覧を管理者として作成する')?['nextLink'], 'skiptoken=')</span></span>
+<span class="line"><span>        ),</span></span>
+<span class="line"><span>        '&#x26;'</span></span>
+<span class="line"><span>      )</span></span>
+<span class="line"><span>    )</span></span>
+<span class="line"><span>  )</span></span>
+<span class="line"><span>)</span></span></code></pre>
+<p>フローの構成は次のとおりです。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>順序</th>
+<th>アクション</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>変数を初期化する</td>
+<td>名前 <code>varSkipToken</code> / 種類 文字列 / 値 空</td>
+</tr>
+<tr>
+<td>2</td>
+<td>変数を初期化する</td>
+<td>名前 <code>varEnvNames</code> / 種類 アレイ / 値 空</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Do until</td>
+<td>条件 <code>varSkipToken</code> が次の値に等しい (空)</td>
+</tr>
+<tr>
+<td>3-1</td>
+<td>環境一覧を管理者として作成する</td>
+<td>ページ サイズ <code>1</code> / トークンをスキップする <code>varSkipToken</code></td>
+</tr>
+<tr>
+<td>3-2</td>
+<td>配列変数に追加</td>
+<td>取得したデータを <code>varEnvNames</code> へ追加</td>
+</tr>
+<tr>
+<td>3-3</td>
+<td>変数を設定する</td>
+<td><code>varSkipToken</code> に 3-2 の式を設定</td>
+</tr>
+<tr>
+<td>4</td>
+<td>作成</td>
+<td>取得件数と結果を出力</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/04-dountil-designer.png" alt="Do until で nextLink をたどるフローのデザイナー画面" loading="lazy"></p>
+<p><code>Do until</code> は本体を実行してから条件を評価します。<code>varSkipToken</code> は初期値が空のため、1 周目は <code>$skiptoken</code> を指定しない状態で 1 ページ目を取得し、2 周目以降は前の周回で取り出したトークンを使用します。最終ページでは <code>nextLink</code> が返らないため <code>varSkipToken</code> が空になり、繰り返しが終了します。</p>
+<div class="markdown-alert markdown-alert-warning" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
+<p>
+<code>Do until</code> には繰り返しの上限 (既定 60 回) とタイムアウト (既定 1 時間) があります。上限に達すると、途中までのデータしか取得できていない状態で <code>Do until</code> が終了します。想定するページ数に対して十分な上限を設定し、上限に達した場合を検知する処理をあわせて実装してください。</p>
+</div>
+<p>上記の構成で実行したところ、3 ページに分けて 3 件すべてを重複なく取得できました。</p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/06-dountil-decoded-success.png" alt="Do until で 3 ページ分を取得した実行結果" loading="lazy"></p>
+<p><a id="3-3-nextLink の URL をそのまま使用する"></a></p>
+<h3 id="3-3-nextlink-の-url-をそのまま使用する">3-3. nextLink の URL をそのまま使用する</h3>
+<p>HTTP with Microsoft Entra ID コネクタでは、要求 URL を入力できます。このため、<code>nextLink</code> からトークンを取り出さず、URL 全体を次の要求に使用します。</p>
+<p>最初に呼び出す URL を <code>varNextLink</code> へ設定します。次の例では、Flow Management API の一覧取得 URL を使用しています。<code>&#x3C;環境 ID></code> は取得対象の環境 ID に置き換えてください。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments/&#x3C;環境 ID>/flows?api-version=2016-11-01&#x26;$top=50</span></span></code></pre>
+<p><code>Do until</code> 内の HTTP アクションは、メソッドを <code>GET</code>、要求の URL を <code>variables('varNextLink')</code> にします。</p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/11-http-request-nextlink.png" alt="HTTP アクションの要求 URL に varNextLink を指定した画面" loading="lazy"></p>
+<p>HTTP アクションの実行後、<code>varNextLink</code> を次の式で更新します。最終ページでは <code>nextLink</code> が返らないため、空文字を設定してループを終了します。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>coalesce(body('HTTP_Get_Flows')?['nextLink'], '')</span></span></code></pre>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/12-set-nextlink.png" alt="HTTP 応答の nextLink で varNextLink を更新する画面" loading="lazy"></p>
+<p>この構成で、実行時に <code>nextLink</code> が返らなくなるまで取得したところ、2 ページ、合計 100 件を取得できました。</p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/08-http-dountil-success.png" alt="HTTP アクションと Do until で 2 ページ 100 件を取得した実行結果" loading="lazy"></p>
+<p><a id="4-2 つの方法の使い分け"></a></p>
+<h2 id="4-2-つの方法の使い分け">4. 2 つの方法の使い分け</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>使用できる条件</th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改ページ設定 (2 章)</td>
+<td>設定タブに <strong>改ページ</strong> がある</td>
+<td>設定するだけで済み、フローが単純になる</td>
+</tr>
+<tr>
+<td><code>Do until</code> + <code>nextLink</code> (3 章)</td>
+<td>応答に継続情報があり、次のページを呼び出せる</td>
+<td>実装量は増えるが、途中経過の記録や独自の停止条件を作り込める</td>
+</tr>
+</tbody>
+</table></div>
+<p>改ページ設定が使用できる場合は、そちらをご検討ください。</p>
+<p><a id="5-設計時に確認しておきたい注意点"></a></p>
+<h2 id="5-設計時に確認しておきたい注意点">5. 設計時に確認しておきたい注意点</h2>
+<p><a id="5-1-アクション自体の制限がないかを確認する"></a></p>
+<h3 id="5-1-アクション自体の制限がないかを確認する">5-1. アクション自体の制限がないかを確認する</h3>
+<p>一覧が全件返らない原因が改ページではなく、<strong>アクションそのものの制限</strong> である場合があります。この場合は、改ページ設定を有効にしても <code>Do until</code> で <code>nextLink</code> をたどっても解消しません。</p>
+<p>たとえば、2026 年 8 月 4 日 15 時 (日本時間) に Power Platform 管理センターで確認した既知の問題 6057285 では、Power Automate Management コネクタの <strong>List My Flows</strong> アクションは、環境内に 50 個以上のフローがある場合にすべてを返さないことがあると案内されていました。回避策は <strong>List Flows as Admin (V2)</strong> アクションの使用です。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>アクション</th>
+<th>改ページ</th>
+<th>取得件数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自分のフローの一覧表示 (<code>List My Flows</code>)</td>
+<td>オフ (既定)</td>
+<td><strong>51</strong></td>
+</tr>
+<tr>
+<td>自分のフローの一覧表示 (<code>List My Flows</code>)</td>
+<td>オン (しきい値 5000)</td>
+<td><strong>51</strong></td>
+</tr>
+<tr>
+<td>管理者としてフローの一覧を取得 (V2) (<code>List Flows as Admin (V2)</code>)</td>
+<td>オフ (既定)</td>
+<td><strong>106</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/09-listmyflows-vs-admin-run.png" alt="3 つのアクションの取得件数を出力した作成アクションの実行結果" loading="lazy"></p>
+<p>この検証では、<strong>List My Flows</strong> の改ページをオンにし、しきい値を <code>5000</code> に設定しても、取得件数は 51 件のままでした。応答に <code>nextLink</code> がなかったため、改ページ設定では続きを取得できませんでした。一方、<strong>List Flows as Admin (V2)</strong> では 106 件が返りました。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+既知の問題は一時的な情報であり、状態や回避策が変更される場合があります。期待した件数が返らないときは、対象アクションの応答に <code>nextLink</code> などの継続情報があるかを確認するとともに、Power Platform 管理センターの <strong>ヘルプとサポート</strong> > <strong>既知の問題</strong> とコネクタ リファレンスで最新情報をご確認ください。</p>
+</div>
+<ul>
+<li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6057285">既知の問題 6057285 - Power Platform 管理センター</a></li>
+<li><a href="https://learn.microsoft.com/connectors/flowmanagement/#list-my-flows">List My Flows - Power Automate Management コネクタ - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/connectors/flowmanagement/#list-flows-as-admin-(v2)">List Flows as Admin (V2) - Power Automate Management コネクタ - Microsoft Learn</a></li>
+</ul>
+<h3 id="5-2-本当に全件が必要かを確認する">5-2. 本当に全件が必要かを確認する</h3>
+<p>全件取得は、実行時間、コネクタの呼び出し回数、フローが扱うデータ量をいずれも増加させます。フィルターで対象を絞れないかをあわせてご検討ください。</p>
+<h3 id="5-3-フィルターを指定した場合も改ページを確認する">5-3. フィルターを指定した場合も改ページを確認する</h3>
+<p>フィルターで取得対象を絞っていても、改ページが必要な場合があります。SharePoint コネクタの <strong>複数の項目の取得</strong> アクションには、5,000 件を超えるリストでフィルター クエリを使用した場合、最初の 5,000 件に一致する項目がないと、結果が返らないことがあるという制限が公開されています。</p>
+<p>たとえば、7,000 件のリストで条件に一致する 5 件が 5,001 件目以降にある場合、取得予定件数が 5 件でも、改ページがオフだと 0 件になる可能性があります。このような場合は、アクションの改ページをオンにして、続きのページも検索対象にします。</p>
+<h3 id="5-4-最終ページを判定する">5-4. 最終ページを判定する</h3>
+<p>最終ページでは <code>nextLink</code> が返りません。空の値を <code>$skiptoken</code> に渡して再実行すると 1 ページ目が返るため、判定を省略すると同じデータを重複して取得します。<code>empty()</code> などで必ず確認してください。</p>
+<h3 id="5-5-コネクタの呼び出し回数の制限を確認する">5-5. コネクタの呼び出し回数の制限を確認する</h3>
+<p>ページングを実装すると、ページ数の分だけコネクタの呼び出し回数が増えます。Power Platform for Admins コネクタには、接続ごとに 60 秒あたり 100 回の API 呼び出し制限があります。利用者数と実行頻度を含めて、制限に到達しないかをご確認ください。</p>
+<h3 id="5-6-エラー処理を追加する">5-6. エラー処理を追加する</h3>
+<p>途中のページ取得に失敗した場合、結果には一部のデータだけが残る可能性があります。「全件取得できた」と誤解しないよう、実運用では <code>Do until</code> の終了条件と実行結果を確認し、失敗を検知する処理をあわせて実装してください。</p>
+<p><a id="6-まとめ"></a></p>
+<h2 id="6-まとめ">6. まとめ</h2>
+<p>コネクタの応答に <code>nextLink</code> が含まれる場合、データは次のページへ続いています。改ページ設定がオフのアクションでは、通常はフロー側で続きを取得するための対応が必要です。</p>
+<ul>
+<li>アクションの設定に <strong>改ページ</strong> があれば、オンにしてしきい値を指定する</li>
+<li>改ページがないアクションでは、<code>Do until</code> で <code>nextLink</code> をたどる</li>
+<li><code>$skiptoken</code> を自分で組み立てる場合は、<code>decodeUriComponent()</code> で URL エンコードを戻す</li>
+<li><code>nextLink</code> が返らなくなったことを判定して繰り返しを止める</li>
+</ul>
+<p>なお、一覧が全件返らない原因がページングではなく、アクション自体の制限であることもあります。実装に着手する前に、対象アクションのリファレンスと既知の問題をあわせてご確認ください (5-1 参照)。</p>
+<p>あわせて、<code>Do until</code> の繰り返し上限、コネクタの呼び出し回数の制限、エラー処理の実装もご確認いただけますと幸いです。</p>
+<p><a id="参考情報"></a></p>
+<h2 id="参考情報">参考情報</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/connectors/powerplatformforadmins/">Power Platform for Admins コネクタ - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/connectors/flowmanagement/">Power Automate Management コネクタ - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-exceed-default-page-size-with-pagination">改ページ位置の自動修正で既定のページ サイズを超える結果を取得する - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/sharepoint/dev/business-apps/power-automate/guidance/working-with-get-items-and-get-files">Power Automate で SharePoint の「複数の項目の取得」と「複数のファイルの取得」を使用する - Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-control-flow-loops#until-loop">ループを使用してデータを繰り返し処理する - Azure Logic Apps | Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-create-variables-store-values">変数を使用して値を保存および管理する - Azure Logic Apps | Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference">ワークフロー式関数のリファレンス ガイド - Azure Logic Apps | Microsoft Learn</a></li>
+</ul>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+本記事に記載した数式は実装例です。エラー処理や各環境固有の条件をすべて含むものではありません。ご利用の際は、検証環境で十分に動作をご確認ください。</p>
+</div>
+<p>※本記事の執筆には生成 AI を使用しています。<a href="https://learn.microsoft.com/ja-jp/principles-for-ai-generated-content">参考</a></p></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/cloud-flow-connector-paging.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%AE%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%81%AE%20nextLink%20%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%A6%E7%B6%9A%E3%81%8D%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-15T15:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T08:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-一度の呼び出しですべてのデータを取得できない理由">1. 一度の呼び出しですべてのデータを取得できない理由</a></li><li class="depth-2"><a href="#2-対応方法-1-改ページ設定を使用する">2. 対応方法 1: 改ページ設定を使用する</a></li><li class="depth-3"><a href="#2-1-設定手順">2-1. 設定手順</a></li><li class="depth-3"><a href="#2-2-動作確認">2-2. 動作確認</a></li><li class="depth-2"><a href="#3-対応方法-2-フローで-nextlink-をたどる">3. 対応方法 2: フローで nextLink をたどる</a></li><li class="depth-3"><a href="#3-1-nextlink-の使用方法を確認する">3-1. nextLink の使用方法を確認する</a></li><li class="depth-3"><a href="#3-2-skiptoken-を取り出して使用する">3-2. $skiptoken を取り出して使用する</a></li><li class="depth-3"><a href="#3-3-nextlink-の-url-をそのまま使用する">3-3. nextLink の URL をそのまま使用する</a></li><li class="depth-2"><a href="#4-2-つの方法の使い分け">4. 2 つの方法の使い分け</a></li><li class="depth-2"><a href="#5-設計時に確認しておきたい注意点">5. 設計時に確認しておきたい注意点</a></li><li class="depth-3"><a href="#5-1-アクション自体の制限がないかを確認する">5-1. アクション自体の制限がないかを確認する</a></li><li class="depth-3"><a href="#5-2-本当に全件が必要かを確認する">5-2. 本当に全件が必要かを確認する</a></li><li class="depth-3"><a href="#5-3-フィルターを指定した場合も改ページを確認する">5-3. フィルターを指定した場合も改ページを確認する</a></li><li class="depth-3"><a href="#5-4-最終ページを判定する">5-4. 最終ページを判定する</a></li><li class="depth-3"><a href="#5-5-コネクタの呼び出し回数の制限を確認する">5-5. コネクタの呼び出し回数の制限を確認する</a></li><li class="depth-3"><a href="#5-6-エラー処理を追加する">5-6. エラー処理を追加する</a></li><li class="depth-2"><a href="#6-まとめ">6. まとめ</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>外部アプリから Dataverse の TDS endpoint に接続できないときの確認ポイント | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポート チームの王です。 Power BI Desktop、SQL Server Management Studio (SSMS)、Excel などの外部アプリケーションから Dataverse に接続しようとした際に、次のようなエラーや症状が発生することがあります。 ・A…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Dataverse/">Dataverse</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">外部アプリから Dataverse の TDS endpoint に接続できないときの確認ポイント</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-03-16T18:00:00.000Z">2026-03-17</time></span></div><meta data-pagefind-meta="date:2026-03-17"><meta data-pagefind-meta="categories:Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Power%20BI/">#Power BI</a><a class="tag-chip" href="/blog/tags/TDS%20endpoint/">#TDS endpoint</a><a class="tag-chip" href="/blog/tags/Network/">#Network</a><a class="tag-chip" href="/blog/tags/Troubleshooting/">#Troubleshooting</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポート チームの王です。</p>
+<p>Power BI Desktop、SQL Server Management Studio (SSMS)、Excel などの外部アプリケーションから Dataverse に接続しようとした際に、次のようなエラーや症状が発生することがあります。</p>
+<ul>
+<li>A connection was successfully established with the server, but an error occurred during the handshake before you sign in</li>
+<li>Unable to connect (provider Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)</li>
+<li>クラウド サービス側 (Power BI Service など) では利用できるが、クライアント アプリからは接続できない</li>
+<li>環境一覧は表示されるが、テーブル一覧を展開すると authentication error や missing privilege error になる</li>
+</ul>
+<p>これらの事象は認証だけでなく、Dataverse の TDS endpoint の設定やネットワーク経路が関係している場合があります。
+本記事では、公開情報をもとに、よく見られる原因と確認ポイントを順を追ってご紹介します。</p>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+特に Power BI Desktop からの接続に関するお問い合わせが多いため、本記事では Power BI Desktop を主な例として記載していますが、TDS endpoint を利用する他のアプリケーション (SSMS、Excel、Azure Data Factory など) にも共通する内容です。</p>
+</div>
+<!-- more -->
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+通信要件や IP アドレスは変更される可能性があります。実際の設定にあたっては、記事末尾の公式ドキュメントもあわせてご確認ください。</p>
+</div>
+<p><a id="anchor-key-points"></a></p>
+<h2 id="まず押さえたいポイント">まず押さえたいポイント</h2>
+<p>Dataverse の TDS endpoint は、Power BI Desktop、SSMS、Excel などの外部アプリケーションが SQL ベースのクエリで Dataverse のデータにアクセスするためのインターフェイスです。
+これらの接続は HTTPS 443 だけでなく TDS プロトコル (TCP 1433 / 5558) を使用するため、Web ブラウザーで Dataverse にアクセスできることと、外部アプリから TDS endpoint で接続できることは、必ずしも同じ意味ではありません。</p>
+<p>特に確認しておきたい点は次のとおりです。</p>
+<ul>
+<li>TDS endpoint への接続には TCP 1433 または 5558 が必要です。</li>
+<li>1433 が使えない場合は 5558 を利用できますが、接続先 URL に ,5558 を付与する必要があります。<br>
+※ Power BI Desktop で 5558 を使う場合は、Power Query M で、環境 URL に <code>,5558</code> を付けたソースを作成する必要があります。</li>
+<li>多くのプロキシ サーバーは TDS プロトコルを適切に処理できません。</li>
+<li>TDS 通信では 1433/5558 から 443 へのポート リダイレクトが発生し、SSL inspection が干渉することがあります。</li>
+<li>TDS endpoint のユーザー レベル制御が有効な場合、権限不足で authentication error や missing privilege error になることがあります。</li>
+</ul>
+<p><a id="anchor-checks"></a></p>
+<h2 id="確認ポイントと切り分け">確認ポイントと切り分け</h2>
+<h3 id="確認-1-接続先-url-と接続方法を見直す">確認 1. 接続先 URL と接続方法を見直す</h3>
+<p>手動で URL を入力する場合は、環境 URL の書式に少し注意が必要です。</p>
+<ul>
+<li><code>https://</code> は付けません。</li>
+<li>末尾の <code>/</code> は付けません。</li>
+<li>5558 を使う場合は末尾に <code>,5558</code> を付けます。</li>
+</ul>
+<p>例:</p>
+<ul>
+<li>正しい例: <code>orgname.crm7.dynamics.com</code></li>
+<li>5558 を使う例: <code>orgname.crm7.dynamics.com,5558</code></li>
+<li>避けたい例: <code>https://orgname.crm7.dynamics.com/</code></li>
+</ul>
+<h3 id="確認-2-tds-endpoint-設定を確認する">確認 2. TDS endpoint 設定を確認する</h3>
+<p>Power Platform 管理センターで、対象環境の TDS endpoint 設定をご確認ください。</p>
+<ol>
+<li>Power Platform 管理センターを開きます。</li>
+<li>対象環境を選択します。</li>
+<li>「設定」>「製品」>「機能」を開きます。</li>
+<li>次の項目を確認します。</li>
+</ol>
+<ul>
+<li>Enable TDS endpoint</li>
+<li>Enable user level access control for TDS endpoint</li>
+</ul>
+<p>既定では、Enable TDS endpoint はオン、Enable user level access control for TDS endpoint はオフです。</p>
+<p>ユーザー レベル制御をオンにしている場合は、対象ユーザーに Allow user to access TDS endpoint 権限を持つセキュリティ ロールが必要になります。
+この設定が不足していると、Power BI Desktop のテーブル展開時や SSMS での接続時に authentication error や missing privilege error が発生することがあります。</p>
+<h3 id="確認-3-サインイン-アカウントと資格情報キャッシュを確認する">確認 3. サインイン アカウントと資格情報キャッシュを確認する</h3>
+<p>Dataverse の TDS endpoint へのアクセスには、Microsoft Entra ID (旧 Azure AD) による認証が前提となります。
+Power Apps や Dataverse に接続しているものと同じ組織アカウントでサインインしているかどうか、一度ご確認ください。</p>
+<p>また、アプリに古い資格情報が残っていると、誤ったテナントやアカウントで接続を試みて失敗することがあります。</p>
+<ul>
+<li>Power BI Desktop の場合: File > Options and settings > Data source settings から資格情報をクリアして再サインイン</li>
+<li>SSMS の場合: Microsoft Entra ID 認証を選択し、正しいアカウントで接続</li>
+</ul>
+<h3 id="確認-4-tcp-1433--5558-の疎通を確認する">確認 4. TCP 1433 / 5558 の疎通を確認する</h3>
+<p>クライアント端末から TDS endpoint へ TCP 接続できるかどうかを、Windows PowerShell を使って確認します。</p>
+<h4 id="手順-1-powershell-を開く">手順 1. PowerShell を開く</h4>
+<p>Windows のスタート メニューから「PowerShell」と検索し、<strong>Windows PowerShell</strong> を開きます。</p>
+<h4 id="手順-2-ポートの疎通を確認する">手順 2. ポートの疎通を確認する</h4>
+<p>以下のコマンドを実行します。<code>&#x3C;environment></code> の部分は、お使いの Dataverse 環境の名前に置き換えてください。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Test-NetConnection</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">ComputerName </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">environment</span><span style="color:#F97583">></span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">crm7.dynamics.com</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Port </span><span style="color:#79B8FF">1433</span></span>
+<span class="line"><span style="color:#79B8FF">Test-NetConnection</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">ComputerName </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">environment</span><span style="color:#F97583">></span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">crm7.dynamics.com</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Port </span><span style="color:#79B8FF">5558</span></span></code></pre>
+<p>実行結果に表示される <strong>TcpTestSucceeded</strong> の値を確認します。</p>
+<ul>
+<li><strong>True</strong> の場合: TCP レベルでの疎通は問題ありません。</li>
+<li><strong>False</strong> の場合: クライアント端末からそのポートへの通信がブロックされている可能性があります。</li>
+</ul>
+<h4 id="手順-3-名前解決と-ip-アドレス直接指定での接続を確認する">手順 3. 名前解決と IP アドレス直接指定での接続を確認する</h4>
+<p>あわせて、DNS の名前解決結果と、解決された IP アドレスへの直接接続もご確認いただくと、切り分けがしやすくなります。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#6A737D"># DNS の名前解決 (IPv4 / IPv6)</span></span>
+<span class="line"><span style="color:#79B8FF">Resolve-DnsName</span><span style="color:#F97583"> &#x3C;</span><span style="color:#E1E4E8">environment</span><span style="color:#F97583">></span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">crm7.dynamics.com</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Type A</span></span>
+<span class="line"><span style="color:#79B8FF">Resolve-DnsName</span><span style="color:#F97583"> &#x3C;</span><span style="color:#E1E4E8">environment</span><span style="color:#F97583">></span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">crm7.dynamics.com</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Type AAAA</span></span></code></pre>
+<p>上記で表示された IP アドレスを <code>&#x3C;RemoteAddress></code> に置き換えて、以下を実行します。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#6A737D"># IP アドレス直接指定での疎通確認</span></span>
+<span class="line"><span style="color:#79B8FF">Test-NetConnection</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">ComputerName </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">RemoteAddress</span><span style="color:#F97583">></span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Port </span><span style="color:#79B8FF">1433</span></span>
+<span class="line"><span style="color:#79B8FF">Test-NetConnection</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">ComputerName </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">RemoteAddress</span><span style="color:#F97583">></span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Port </span><span style="color:#79B8FF">5558</span></span></code></pre>
+<p>FQDN では False だが IP アドレス直接指定では True になる場合 (またはその逆) は、DNS や名前解決に関連する問題の可能性があります。</p>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+<code>Test-NetConnection</code> で成功しても、TDS プロトコル全体の通信が最後まで成功するとは限りません。
+後述する SSL inspection やプロキシの影響で、TCP 接続はできてもアプリからの接続がうまくいかない場合があります。</p>
+</div>
+<h3 id="確認-5-プロキシや-ssl-inspection-の影響を切り分ける">確認 5. プロキシや SSL inspection の影響を切り分ける</h3>
+<p>公開情報では、Dataverse の TDS endpoint で利用する TDS プロトコルについて、次の点が案内されています。</p>
+<ul>
+<li>多くのプロキシ サーバーは TDS プロトコルを処理できません。</li>
+<li>1433/5558 から 443 へのポート リダイレクトが発生します。</li>
+<li>SSL inspection がこのリダイレクトをブロックすることがあります。</li>
+<li>ホスト名ベースの許可だけでは不十分で、IP ベースの許可が必要になることがあります。</li>
+</ul>
+<p>そのため、社内ネットワーク配下でのみ再現する場合は、次の点をご確認いただくと切り分けに役立ちます。</p>
+<ol>
+<li>モバイル テザリングなど、社内プロキシを経由しない経路で再現するか確認します。</li>
+<li>ネットワーク担当者に、Dataverse 向け TDS 通信が SSL inspection でブロックされていないか確認します。</li>
+<li>FQDN の許可だけでなく、Power Platform / Dynamics 365 用の IP 許可が必要か確認します。</li>
+</ol>
+<p>ネットワーク担当者へ依頼される際は、少なくとも次の観点を共有いただくと整理しやすくなります。</p>
+<ul>
+<li><code>*.crm#.dynamics.com</code> 向けの TCP 1433 / 5558 / 443</li>
+<li>AzureCloud サービス タグの対象リージョン</li>
+<li>端末やネットワークが IPv6 を優先する場合は IPv6 側の許可</li>
+</ul>
+<h3 id="確認-6-ipv6-を利用するネットワークか確認する">確認 6. IPv6 を利用するネットワークか確認する</h3>
+<p>Power Platform と Dynamics 365 では IPv6 サポートが進んでおり、環境によっては A レコードだけでなく AAAA レコードにも解決されます。
+お使いの端末やネットワークが IPv6 を優先する場合、IPv4 側が許可されていても IPv6 側の通信がブロックされると、外部アプリからの TDS 接続に影響することがあります。</p>
+<p>そのため、A レコードと AAAA レコードの両方をご確認いただき、必要に応じて IPv4 / IPv6 を分けて疎通をお確かめください。</p>
+<h3 id="確認-7-azure-sql-へ接続できても-dataverse-の確認にはならない">確認 7. Azure SQL へ接続できても Dataverse の確認にはならない</h3>
+<p>「Azure SQL Database へは接続できたので、Dataverse 側も問題ないはず」とお考えになることもあるかと思いますが、必ずしもそうとは限りません。</p>
+<p>Azure SQL Database は <code>*.database.windows.net</code>、Dataverse の TDS endpoint は <code>*.crm#.dynamics.com</code> であり、接続先も前提となる通信経路も異なります。
+そのため、Azure SQL への接続成功は Dataverse TDS endpoint の到達性を直接示すものではありません。</p>
+<p><a id="anchor-past-cases"></a></p>
+<h2 id="過去の事例で多く見られた原因">過去の事例で多く見られた原因</h2>
+<p>弊社サポートにお問い合わせいただいた複数の事例では、共通して <strong>TDS プロトコルの通信経路がネットワーク機器によって阻害されていた</strong> ことが原因でした。
+以下に代表的なパターンをご紹介します。</p>
+<h3 id="ssl-inspection-による-tds-ポート-リダイレクトのブロック">SSL inspection による TDS ポート リダイレクトのブロック</h3>
+<p>最も多く確認された原因です。</p>
+<p>TDS endpoint への接続では、初回の TCP 接続 (1433/5558) が成功した後、サーバー側から 443 へのポート リダイレクトが発生します。
+SSL inspection (TLS インターセプト) がこのリダイレクトを「非 SSL ポートから SSL ポートへの不正なリダイレクト」と判断し、ブロックすることがあります。</p>
+<p>この場合、<code>Test-NetConnection</code> では TCP 1433/5558 に到達できるにもかかわらず、Power BI Desktop などのアプリからは <strong>handshake before you sign in</strong> エラーとなります。
+Dataverse 側のログにも TDS セッションが一切記録されないため、リクエストがサーバーに到達していないことが確認できます。</p>
+<p><strong>対処方法</strong>: Dataverse TDS 通信 (<code>*.crm#.dynamics.com</code> のポート 1433/5558/443) を SSL inspection の除外対象に設定してください。</p>
+<h3 id="クラウド-プロキシによる-tds-プロトコルのブロック">クラウド プロキシによる TDS プロトコルのブロック</h3>
+<p>Zscaler、Netskope などのクラウド プロキシを経由する環境で確認された原因です。</p>
+<p>TDS プロトコルは HTTP とは異なるアプリケーション レベルのプロトコルであるため、多くの Web プロキシでは正しく処理できません。
+Azure Virtual Desktop やシンクライアントからクラウド プロキシ経由でインターネットに接続する構成では、TDS トラフィックがプロキシでインターセプトされ、接続に失敗することがあります。</p>
+<p><strong>対処方法</strong>: PAC ファイルまたはクラウド プロキシの管理画面で、Power Platform 関連の FQDN (<code>*.dynamics.com</code>、<code>*.crm#.dynamics.com</code> など) をプロキシ バイパスに設定してください。</p>
+<h3 id="ipv6-経路でのポート-ブロック">IPv6 経路でのポート ブロック</h3>
+<p>端末やネットワークが IPv6 を優先する環境で確認された原因です。</p>
+<p>DNS 解決で A レコード (IPv4) と AAAA レコード (IPv6) の両方が返される場合、IPv6 が優先されることがあります。
+ファイアウォールで IPv4 側のポート 1433 は許可されていても、IPv6 側が許可されていないと、TDS endpoint への接続がタイムアウトとなります。</p>
+<p>ある事例では、IPv4 アドレスへの TCP 1433 は成功、IPv6 アドレスへの TCP 1433 は失敗しており、IPv6 の ACL 設定不足が原因でした。</p>
+<p><strong>対処方法</strong>: A レコードと AAAA レコードの両方について、ポート 1433/5558/443 の疎通をご確認ください。IPv6 側がブロックされている場合は、ネットワーク担当者に IPv6 向けの ACL 追加をご依頼ください。</p>
+<h3 id="fqdn-ベースの許可だけでは不十分な場合">FQDN ベースの許可だけでは不十分な場合</h3>
+<p>ファイアウォールで <code>*.crm#.dynamics.com</code> を許可していても、TDS のポート リダイレクト後に接続する先が Power Platform インフラの IP アドレスとなる場合があります。
+この IP アドレスには逆引き DNS レコード (PTR) が存在しないため、FQDN ベースのフィルタリングでは許可対象と認識されず、ブロックされることがあります。</p>
+<p>ある事例では、<code>*.crm#.dynamics.com</code> は許可済みにもかかわらず、リダイレクト先の IP (<code>20.18.7.0/28</code>、<code>172.207.69.128/26</code> などの PowerPlatformInfra サービス タグに含まれる IP) がファイアウォールでブロックされていました。</p>
+<p><strong>対処方法</strong>: FQDN ベースの許可に加えて、Azure サービス タグ (特に <code>PowerPlatformInfra</code> および <code>AzureCloud</code> の対象リージョン) に含まれる IP アドレス範囲をファイアウォールで許可してください。Azure IP Ranges and Service Tags の一覧は <a href="https://www.microsoft.com/download/details.aspx?id=56519">Microsoft ダウンロード センター</a> から入手できます。</p>
+<div class="markdown-alert markdown-alert-tip" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>TIP</p>
+<p>
+いずれの事例でも、<strong>モバイル テザリングなど社内ネットワークを経由しない経路で接続を試す</strong> ことで、ネットワーク機器が原因かどうかを効率的に切り分けることができました。</p>
+</div>
+<p><a id="anchor-support-info"></a></p>
+<h2 id="それでも解決しない場合に整理したい情報">それでも解決しない場合に整理したい情報</h2>
+<p>サポートへお問い合わせいただく際は、次の情報をお寄せいただけますと切り分けがスムーズに進みます。</p>
+<ul>
+<li>表示されるエラー メッセージ全文</li>
+<li>使用しているアプリケーションとバージョン (Power BI Desktop、SSMS、Excel など)</li>
+<li>接続先の Dataverse 環境 URL</li>
+<li>クラウド サービス側 (Power BI Service など) では接続できるか</li>
+<li><code>Test-NetConnection</code> の結果</li>
+<li>別ネットワークで再現するか</li>
+<li>TDS endpoint の設定値</li>
+<li>TDS endpoint のユーザー レベル制御を利用しているか</li>
+</ul>
+<p><a id="anchor-summary"></a></p>
+<h2 id="まとめ">まとめ</h2>
+<p>外部アプリから Dataverse に接続できない場合、特に handshake before you sign in のようなエラーは、認証そのものより前段の TDS endpoint 接続で失敗しているケースがあります。</p>
+<p>その場合は、次の順番でご確認いただくと切り分けがしやすくなります。</p>
+<ol>
+<li>接続先 URL の書式</li>
+<li>TDS endpoint の有効化</li>
+<li>TDS endpoint のユーザー レベル制御と権限</li>
+<li>TCP 1433 / 5558 の疎通</li>
+<li>プロキシ、SSL inspection、IPv6 を含むネットワーク経路</li>
+<li>アプリの資格情報キャッシュ</li>
+</ol>
+<p>特に、クラウド サービス側 (Power BI Service など) では問題なく接続できるのに、クライアント アプリのみ失敗する場合は、クライアント端末から Dataverse までのネットワーク経路を重点的にご確認いただければと思います。</p>
+<p><a id="anchor-references"></a></p>
+<h2 id="参考情報">参考情報</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/power-query/connectors/dataverse">Dataverse connector - Power Query</a></li>
+<li><a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-powerbi-connector">Create a Power BI report using data from Dataverse</a></li>
+<li><a href="https://learn.microsoft.com/power-apps/developer/data-platform/dataverse-sql-query">Use SQL to query data</a></li>
+<li><a href="https://learn.microsoft.com/power-platform/admin/control-tds-settings">Control access of the TDS endpoint</a></li>
+<li><a href="https://learn.microsoft.com/power-platform/guidance/coe/setup-powerbi#troubleshooting">Set up the Power BI dashboard - Troubleshooting</a></li>
+<li><a href="https://learn.microsoft.com/power-platform/admin/online-requirements">Power Platform URLs and IP address ranges</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-query/connectors/dataverse">Power Query Dataverse コネクタ</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/data-platform-powerbi-connector">Microsoft Dataverse コネクタを使用して Power BI レポートを作成する</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/dataverse-sql-query">SQL を使用してデータのクエリを実行する (Microsoft Dataverse)</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/control-tds-settings">TDS エンドポイントのアクセスを制御する</a></li>
+</ul></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/tds-endpoint-connection-troubleshooting.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E5%A4%96%E9%83%A8%E3%82%A2%E3%83%97%E3%83%AA%E3%81%8B%E3%82%89%20Dataverse%20%E3%81%AE%20TDS%20endpoint%20%E3%81%AB%E6%8E%A5%E7%B6%9A%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/capacity-basics-and-faq/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse のストレージ容量について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-teams-deprecation-guide/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#まず押さえたいポイント">まず押さえたいポイント</a></li><li class="depth-2"><a href="#確認ポイントと切り分け">確認ポイントと切り分け</a></li><li class="depth-3"><a href="#確認-1-接続先-url-と接続方法を見直す">確認 1. 接続先 URL と接続方法を見直す</a></li><li class="depth-3"><a href="#確認-2-tds-endpoint-設定を確認する">確認 2. TDS endpoint 設定を確認する</a></li><li class="depth-3"><a href="#確認-3-サインイン-アカウントと資格情報キャッシュを確認する">確認 3. サインイン アカウントと資格情報キャッシュを確認する</a></li><li class="depth-3"><a href="#確認-4-tcp-1433--5558-の疎通を確認する">確認 4. TCP 1433 / 5558 の疎通を確認する</a></li><li class="depth-3"><a href="#確認-5-プロキシや-ssl-inspection-の影響を切り分ける">確認 5. プロキシや SSL inspection の影響を切り分ける</a></li><li class="depth-3"><a href="#確認-6-ipv6-を利用するネットワークか確認する">確認 6. IPv6 を利用するネットワークか確認する</a></li><li class="depth-3"><a href="#確認-7-azure-sql-へ接続できても-dataverse-の確認にはならない">確認 7. Azure SQL へ接続できても Dataverse の確認にはならない</a></li><li class="depth-2"><a href="#過去の事例で多く見られた原因">過去の事例で多く見られた原因</a></li><li class="depth-3"><a href="#ssl-inspection-による-tds-ポート-リダイレクトのブロック">SSL inspection による TDS ポート リダイレクトのブロック</a></li><li class="depth-3"><a href="#クラウド-プロキシによる-tds-プロトコルのブロック">クラウド プロキシによる TDS プロトコルのブロック</a></li><li class="depth-3"><a href="#ipv6-経路でのポート-ブロック">IPv6 経路でのポート ブロック</a></li><li class="depth-3"><a href="#fqdn-ベースの許可だけでは不十分な場合">FQDN ベースの許可だけでは不十分な場合</a></li><li class="depth-2"><a href="#それでも解決しない場合に整理したい情報">それでも解決しない場合に整理したい情報</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

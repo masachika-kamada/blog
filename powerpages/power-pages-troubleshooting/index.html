@@ -1,0 +1,867 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Pages トラブルシューティング ガイド | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Power%20Pages/">Power Pages</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Power Pages トラブルシューティング ガイド</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-04-20T00:00:00.000Z">2026-04-20</time></span></div><meta data-pagefind-meta="date:2026-04-20"><meta data-pagefind-meta="categories:Power Pages"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Pages/">#Power Pages</a><a class="tag-chip" href="/blog/tags/Administration/">#Administration</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><!-- more -->
+<h2 id="はじめに">はじめに</h2>
+<p>こんにちは、Power Platformサポートチームの吉永です。
+本記事では Power Pages の一般的なトラブルシューティングと、弊社サポートにお問い合わせいただく場合にご提供いただきたい情報についてご紹介させて頂きます。</p>
+<p>このため、ご利用いただいている Power Pages サイトや、Power Pages サイトの作成において問題が発生した場合にはこちらで紹介させて頂いている手順についてご参考にしていただき、問題が解消しない場合については、弊社サポートへのお問い合わせをご検討いただけますと幸いです。</p>
+<p>なお、本記事では以下の 2 つの項目に分けてご紹介を行わせて頂きます。</p>
+<ul>
+<li><strong>第 1 部</strong>: お客様ご自身で実施できる一般的なトラブルシューティング手順</li>
+<li><strong>第 2 部</strong>: それでも解決しない場合にサポートへお問い合わせいただく際に、ご用意いただきたい情報</li>
+</ul>
+<hr>
+<h1 id="第-1-部-一般的なトラブルシューティング">第 1 部: 一般的なトラブルシューティング</h1>
+<h2 id="1-まず試すこと--診断ツールの活用">1. まず試すこと — 診断ツールの活用</h2>
+<p>問題に遭遇したら、まず以下の診断ツールを活用してください。多くの場合、原因の特定と解決策の提示まで自動的に行われます。</p>
+<h3 id="11-サイト-チェッカー-を実行する">1.1 サイト チェッカー を実行する</h3>
+<p><strong>サイト チェッカー</strong> は、サイトの構成上の問題を自動検出するセルフサービス診断ツールです。結果は <strong>エラー</strong>・<strong>警告</strong>・<strong>合格</strong> の 3 段階で表示され、修正手順も提示されます。</p>
+<p><strong>実行方法:</strong></p>
+<ol>
+<li><a href="https://aka.ms/ppac">Power Platform 管理センター</a> を開く</li>
+<li><strong>管理</strong> > <strong>Power Pages</strong> > <strong>対象の Power Pages サイト</strong> を選択</li>
+<li><strong>サイトの正常性</strong> パネルで <strong>スキャンの実行</strong> をクリック</li>
+</ol>
+<p><strong>参照</strong>: <a href="https://learn.microsoft.com/power-pages/admin/site-checker">サイト チェッカーの実行</a></p>
+<h3 id="12-power-pages-devtools-拡張機能でエラーを確認する">1.2 Power Pages DevTools 拡張機能でエラーを確認する</h3>
+<p>Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイドのエラーメッセージや Liquid のカスタムログを確認できます。</p>
+<p><strong>セットアップ手順:</strong></p>
+<ol>
+<li><a href="https://go.microsoft.com/fwlink/?linkid=2270261">Microsoft Power Pages extension for Edge</a> をインストール</li>
+<li>Portal Management App で Site Setting <code>UserTrace/Debug</code> を <code>true</code> に設定（Private サイトはデフォルトで有効）</li>
+<li>問題を再現し、Edge の DevTools (F12)  の <strong>Power Pages</strong> タブでエラーメッセージを確認</li>
+</ol>
+<p><img src="/blog/powerpages/power-pages-troubleshooting/power-pages-debug.png" alt="" loading="lazy"></p>
+<p><strong>参照</strong>: <a href="https://learn.microsoft.com/power-pages/configure/devtools-addon">Power Pages DevTools 拡張機能</a></p>
+<h3 id="13-キャッシュをクリアする">1.3 キャッシュをクリアする</h3>
+<p>設定変更が反映されない場合は、サーバーサイドキャッシュが原因の可能性があります。
+この場合、以下のいずれかの方法を実施することで、キャッシュのクリアが行われます。</p>
+<ul>
+<li><strong>方法 1</strong>: Design Studio の<strong>プレビュー</strong>ボタンをクリック</li>
+<li><strong>方法 2</strong>: サイト URL に <code>/_services/about</code> を付加してアクセスし、<strong>Clear Cache</strong> をクリック（管理者権限で Web サイトにサインインが必要）</li>
+<li><strong>方法 3</strong>: Power Platform 管理センターからサイトを<strong>再起動</strong></li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>: キャッシュの反映 SLA は<strong>最大 15 分</strong>です。設定変更後、すぐに反映されない場合は 15 分待ってから確認してください。Clear Cache は全キャッシュをクリアするため、高負荷サイトでは<strong>非ピーク時</strong>に実行してください。</p>
+</blockquote>
+<p><strong>参照</strong>: <a href="https://learn.microsoft.com/power-pages/admin/clear-server-side-cache">Power Pages でのサーバー側キャッシュの動作</a></p>
+<h3 id="14-既知の問題-known-issues-を確認する">1.4 既知の問題 (Known Issues) を確認する</h3>
+<p>お客様が遭遇している問題が既知の問題である可能性があります。以下のページで最新の情報をご確認ください。</p>
+<p><strong>参照</strong>: <a href="https://learn.microsoft.com/power-pages/known-issues">Power Pages 既知の問題</a></p>
+<hr>
+<h2 id="2-よくある問題と解決方法">2. よくある問題と解決方法</h2>
+<p>発生している症状ごとに、考えられる原因と対処が記載された公式ドキュメントをまとめました。</p>
+<h3 id="サイトにアクセスできない--サーバーエラーが表示される">サイトにアクセスできない / サーバーエラーが表示される</h3>
+<p>まず、Power Platform 管理センターからサイトの<strong>再起動</strong>をお試しください。キャッシュの不整合や一時的な接続の問題であれば、再起動だけで解消する場合があります。また、<code>/_services/about</code> ページから <strong>Clear Cache</strong> を実行することも有効です。</p>
+<p>再起動やキャッシュクリアで改善しない場合は、以下のドキュメントを順に確認してください。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-startup-issue#url-of-the-connected-microsoft-dataverse-environment-has-changed">Dataverse 環境 URL が変更されている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-startup-issue#microsoft-dataverse-environment-connected-to-your-website-is-in-administration-mode">Dataverse 環境が管理モードになっている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-startup-issue#authentication-connection-between-dataverse-environment-and-website-is-broken">環境復元により認証接続が切断されている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-startup-issue#request-to-microsoft-dataverse-environment-has-timed-out">Dataverse へのリクエストがタイムアウトしている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-startup-issue#website-binding-not-found">Website Binding が見つからない</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/manage-auth-key">認証キーの有効期限が切れている</a></li>
+</ul>
+<h3 id="サイトの作成プロビジョニングに失敗する">サイトの作成・プロビジョニングに失敗する</h3>
+<p>サイトの新規作成やプロビジョニング中に問題が発生する場合は、以下を確認してください。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/known-issues#site-creation">サイト作成時の権限エラー (Azure Entra アプリ登録権限がない)</a> — Power Pages Core パッケージを最新に更新することで解消する場合があります</li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-provisioning-issues">プロビジョニングの問題 - Profile フォームが存在しない</a> — 「Getting set up」画面のまま進まない場合はこちらを確認</li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/known-issues#site-creation">サイト作成に関する既知の問題</a> — 古い環境では Entra アプリ登録権限が必要な場合があります</li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/faq">削除したサイトの URL を再利用する場合</a> — リソースのパージに 30 分〜1 時間かかるため、待機が必要です</li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/faq">サイト作成全般に関する FAQ</a></li>
+</ul>
+<h3 id="データを更新したがサイトに反映されない">データを更新したがサイトに反映されない</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/clear-server-side-cache">サーバーサイドキャッシュの仕組み</a> — 反映 SLA は最大 15 分</li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-cache-invalidation#tables-not-enabled-for-cache-invalidation">テーブルの Change Tracking が無効になっている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-cache-invalidation#organization-not-enabled-for-change-tracking">組織の Change Tracking が無効になっている</a></li>
+</ul>
+<h3 id="page-not-foundエラーが表示される">「Page Not Found」エラーが表示される</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-cache-invalidation#im-getting-a-page-not-found-error-and-the-page-content-is-different-from-the-default-page-not-found-site-marker-or-web-page">Page Not Found サイトマーカーの設定不備</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#page-not-found-site-marker-configuration">構成の問題 - Page Not Found サイトマーカー</a></li>
+</ul>
+<h3 id="特定のページが表示されない--空白になる">特定のページが表示されない / 空白になる</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#webpages">Web ページの構成に問題がある</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#parent-page-of-an-active-webpage-is-inactive">親ページが非アクティブになっている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#home-site-marker-configuration">Home サイトマーカーの設定不備</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#profile-site-marker-configuration">Profile サイトマーカーの設定不備</a></li>
+</ul>
+<h3 id="サイトの読み込みが遅い">サイトの読み込みが遅い</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance">パフォーマンスの問題（全般）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#loading-static-resources-cssjs-asynchronously">CSS/JS が同期的に読み込まれている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance#basic-form-lookup-configuration">ルックアップがドロップダウン表示になっている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance#large-number-of-web-file-records">Web ファイル数が多すぎる (500 件超)</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance#header-output-cache-is-disabled">ヘッダー / フッターの出力キャッシュが無効になっている</a></li>
+</ul>
+<h3 id="ログインしていないユーザーにデータが表示されてしまう">ログインしていないユーザーにデータが表示されてしまう</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#anonymous-access-to-basic-forms-lists-and-multistep-form-steps">Basic Form / List の Table Permission が無効になっている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#anonymous-access-available-to-odata-feed">OData フィードが匿名公開されている</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#anonymous-access-to-dataverse-tables">Dataverse テーブルへの匿名アクセスが許可されている</a></li>
+</ul>
+<h3 id="セキュリティ設定を強化したい">セキュリティ設定を強化したい</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#web-application-firewall-enabled">Web Application Firewall (WAF) の有効化</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#http-headers">HTTP セキュリティヘッダーの設定</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#web-template-validation">Web Template Validation の有効化</a></li>
+</ul>
+<blockquote>
+<p><strong>その他の参考ドキュメント:</strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/authentication/">認証の概要</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/security/authentication/saml2-faqs">SAML 2.0 FAQ</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/faq">Power Pages FAQ</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-pages/known-issues">Known Issues</a></li>
+</ul>
+</blockquote>
+<hr>
+<h1 id="第-2-部-サポートへのお問い合わせ時にご用意いただきたい情報">第 2 部: サポートへのお問い合わせ時にご用意いただきたい情報</h1>
+<p>上記のトラブルシューティングで解決しない場合は、Microsoft サポートへのお問い合わせをご検討ください。以下の情報を事前にご準備いただくことで、調査を迅速に進めることができます。</p>
+<p>なお、後述させて頂く情報については、あらかじめすべての情報をご用意いただく必要があるわけではございませんので、採取可能な情報をあらかじめご用意いただけますと幸いです。</p>
+<p>また、本ページにてご紹介させて頂いている情報以外の提供をサポートにて依頼させて頂く場合がございますので、予めご了承いただけますと幸いです。</p>
+<h2 id="3-全般的に必要な情報">3. 全般的に必要な情報</h2>
+<p>すべてのお問い合わせで以下の情報をご用意ください。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>項目</th>
+<th>確認方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>サイト URL</strong></td>
+<td>例: <code>https://contoso.powerappsportals.com</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>環境 ID</strong></td>
+<td><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/determine-org-id-name">環境の組織 ID と名前を確認する方法</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>問題の発生日時</strong> (UTC)</td>
+<td>タイムゾーンを明記。可能な限り正確に</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>問題の再現手順</strong></td>
+<td>具体的な操作手順を番号付きで記載。画面録画も有効です — <a href="https://support.microsoft.com/ja-jp/windows/snipping-tool-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3-%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%E3%82%92%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%81%99%E3%82%8B-00246869-1843-655f-f220-97299b865f6b">Snipping Tool を使って画面を録画する方法</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>期待される動作と実際の動作</strong></td>
+<td>何が起きるべきで、何が起きたか</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>影響範囲</strong></td>
+<td>全ユーザーか特定ユーザーか / 全ページか特定ページか</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>スクリーンショット / エラーメッセージ</strong></td>
+<td>エラー画面のスクリーンショット、Activity ID があれば記載</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>最近の変更内容</strong></td>
+<td>問題発生前に行った設定変更・カスタマイズ・ソリューションインポート等</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>データモデルの種類</strong></td>
+<td><strong>拡張データモデル (Enhanced)</strong> か <strong>標準データモデル (Standard)</strong> か — <a href="https://learn.microsoft.com/ja-jp/power-pages/admin/enhanced-data-model">Enhanced data model の確認方法</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-問題カテゴリ別の追加情報">4. 問題カテゴリ別の追加情報</h2>
+<h3 id="41-サイトが起動しない--サーバーエラー">4.1 サイトが起動しない / サーバーエラー</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>追加情報</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>エラー画面のスクリーンショット</strong></td>
+<td>エラーページ全体のキャプチャ（Activity ID やエラーメッセージが含まれるようにしてください）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>環境に対する最近の操作</strong></td>
+<td>URL 変更、バックアップ復元、管理モードの有効/無効化 等</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>HAR ファイル</strong></td>
+<td>エラー発生時の HAR ファイル（取得手順はセクション 5 を参照）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-認証ログインの問題">4.2 認証・ログインの問題</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>追加情報</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>エラー画面のスクリーンショット</strong></td>
+<td>ブラウザに表示されるエラーページ全体のキャプチャ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>使用している認証プロバイダー</strong></td>
+<td>Microsoft Entra ID / Azure AD B2C / SAML 2.0 / ローカル認証 等</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>HAR ファイル</strong></td>
+<td>ブラウザの開発者ツール > Network タブで問題を再現し、HAR ファイルとして保存</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>影響を受けるユーザーの情報</strong></td>
+<td>全ユーザーか特定ユーザーか。特定の場合は Contact レコードの GUID</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>IDP 側の設定情報</strong></td>
+<td>Reply URL、Issuer URL、Client ID（秘密情報は含めないでください）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>HAR ファイルの取得方法</strong>: ブラウザで F12 > <strong>Network</strong> タブを開く > <strong>Preserve log</strong> にチェック > 問題を再現 > <strong>Export HAR</strong> で保存</p>
+</blockquote>
+<h3 id="43-フォームリストliquid-の問題">4.3 フォーム・リスト・Liquid の問題</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>追加情報</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>エラー画面のスクリーンショット</strong></td>
+<td>問題が発生しているページ全体のキャプチャ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>問題が発生するページの URL</strong></td>
+<td>具体的なページ URL</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Basic Form / List の名前と対象テーブル</strong></td>
+<td>Portal Management App で確認できるフォーム/リストの名前、および対象の Dataverse テーブル名 (論理名)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>HAR ファイル</strong></td>
+<td>問題のページにアクセスした際の HAR ファイル</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>DevTools 拡張機能のエラーログ</strong></td>
+<td>Power Pages タブに表示されるエラーメッセージ</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>カスタム Liquid コード</strong></td>
+<td>問題に関連する Web Template / Content Snippet のコード（該当する場合）</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>ブラウザコンソールのログ</strong></td>
+<td>F12 > <strong>Console</strong> タブ > コンソール領域内を右クリック > <strong>Save as…</strong> で <code>.log</code> ファイルとして保存</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="44-パフォーマンスの問題">4.4 パフォーマンスの問題</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>追加情報</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>遅いページの URL</strong></td>
+<td>特定のページか全体か</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>問題が発生する時間帯</strong></td>
+<td>常時か特定の時間帯か</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>HAR ファイル</strong></td>
+<td>遅いページにアクセスした際の HAR ファイル</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>ブラウザの Performance プロファイル</strong></td>
+<td>F12 > <strong>Performance</strong> タブ > 記録ボタン (●) をクリック > 問題を再現 > 停止 > 左上の <strong>↓</strong> (Export) アイコンで <code>.json</code> ファイルとして保存</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>CDN / WAF の設定状況</strong></td>
+<td>有効/無効、外部 CDN (Azure Front Door 等) の利用有無</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>同期プラグインの有無</strong></td>
+<td>対象テーブルに登録されているプラグインの種類と実行タイミング</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="45-design-studio--管理画面の問題">4.5 Design Studio / 管理画面の問題</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>追加情報</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>エラー画面のスクリーンショット</strong></td>
+<td>Design Studio で表示されるエラー画面全体のキャプチャ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>ブラウザの種類とバージョン</strong></td>
+<td>Edge / Chrome 等、バージョン番号</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>操作しているユーザーの権限</strong></td>
+<td>システム管理者 / Maker 等</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>HAR ファイル</strong></td>
+<td>Design Studio で問題を再現した際の HAR ファイル</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>ブラウザコンソールのログ</strong></td>
+<td>F12 > <strong>Console</strong> タブ > コンソール領域内を右クリック > <strong>Save as…</strong> で <code>.log</code> ファイルとして保存</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="5-har-ファイルの取得手順">5. HAR ファイルの取得手順</h2>
+<p>多くのお問い合わせで <strong>HAR ファイル</strong> の提供をお願いしています。以下の手順で取得してください。</p>
+<h3 id="microsoft-edge--google-chrome-の場合">Microsoft Edge / Google Chrome の場合</h3>
+<ol>
+<li>問題が発生するページを開く</li>
+<li><strong>F12</strong> キーを押して開発者ツールを開く</li>
+<li><strong>Network</strong> タブを選択</li>
+<li><strong>Preserve log</strong> (ログを保持) にチェックを入れる</li>
+<li>ページを更新して<strong>問題を再現</strong></li>
+<li>Network タブ内を右クリック > <strong>Save all as HAR with content</strong> を選択</li>
+<li>ファイルを保存</li>
+</ol>
+<p><strong>参照</strong>: <a href="https://jpdynamicscrm.github.io/blog/powerplatform/dynamics365-troubleshooting-info-collection/#4-1-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF-%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B9%EF%BC%88HAR-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%EF%BC%89">Dynamics 365 トラブルシューティングのための情報収集ガイド</a></p>
+<blockquote>
+<p><strong>注意</strong>: HAR ファイルにはセッション情報や Cookie が含まれる場合があります。サポートチケットの添付ファイルとして安全にご送付ください。</p>
+</blockquote>
+<h2 id="6-サポートインスタンスのご提供">6. サポートインスタンスのご提供</h2>
+<p>事前にご用意いただく情報ではございませんが、Power Pages 関連のお問い合わせではサポートインスタンスのご提供を依頼させて頂く場合がございます。</p>
+<p>Power Pages に関する設定はレコードとして保存されているため、お客様環境において「どのようなカスタマイズを実装いただいているか」をまとめて確認させて頂く場合については、サポートインスタンスのご提供をお願いさせて頂く場合がございます。</p>
+<p><strong>参照</strong>: <a href="https://jpdynamicscrm.github.io/blog/powerplatform/support-instance-provision/">サポート インスタンスを作成する際の流れと、お客様にお願いする対応</a></p>
+<hr>
+<h2 id="まとめ">まとめ</h2>
+<h3 id="トラブルシューティングのフローチャート">トラブルシューティングのフローチャート</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>問題発生</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>├─ 1. Site Checker を実行</span></span>
+<span class="line"><span>│     → 問題が検出されたら提示された手順で修正</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>├─ 2. DevTools 拡張機能でサーバーエラーを確認</span></span>
+<span class="line"><span>│     → エラーメッセージから原因を特定</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>├─ 3. キャッシュクリア（15分待機 or /_services/about）</span></span>
+<span class="line"><span>│     → 設定変更が反映されない場合に有効</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>├─ 4. Known Issues ページを確認</span></span>
+<span class="line"><span>│     → 既知の問題と回避策がないか確認</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>└─ 5. 上記で解決しない場合 → サポートへお問い合わせ</span></span>
+<span class="line"><span>       → 第 2 部の情報をご準備ください</span></span></code></pre>
+<h2 id="参考リンク">参考リンク</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>リソース</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Pages 公式ドキュメント</td>
+<td><a href="https://learn.microsoft.com/power-pages/">https://learn.microsoft.com/power-pages/</a></td>
+</tr>
+<tr>
+<td>Known Issues</td>
+<td><a href="https://learn.microsoft.com/power-pages/known-issues">https://learn.microsoft.com/power-pages/known-issues</a></td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td><a href="https://learn.microsoft.com/power-pages/faq">https://learn.microsoft.com/power-pages/faq</a></td>
+</tr>
+<tr>
+<td>Site Checker</td>
+<td><a href="https://learn.microsoft.com/power-pages/admin/site-checker">https://learn.microsoft.com/power-pages/admin/site-checker</a></td>
+</tr>
+<tr>
+<td>DevTools 拡張機能</td>
+<td><a href="https://learn.microsoft.com/power-pages/configure/devtools-addon">https://learn.microsoft.com/power-pages/configure/devtools-addon</a></td>
+</tr>
+<tr>
+<td>サーバーサイドキャッシュ</td>
+<td><a href="https://learn.microsoft.com/power-pages/admin/clear-server-side-cache">https://learn.microsoft.com/power-pages/admin/clear-server-side-cache</a></td>
+</tr>
+<tr>
+<td>認証の概要</td>
+<td><a href="https://learn.microsoft.com/power-pages/security/authentication/">https://learn.microsoft.com/power-pages/security/authentication/</a></td>
+</tr>
+<tr>
+<td>Power Pages ブログ</td>
+<td><a href="https://powerpages.microsoft.com/en-us/blog/">https://powerpages.microsoft.com/en-us/blog/</a></td>
+</tr>
+<tr>
+<td>コミュニティ</td>
+<td><a href="https://powerusers.microsoft.com/t5/Microsoft-Power-Pages-Community/ct-p/MPPCommunity">https://powerusers.microsoft.com/t5/Microsoft-Power-Pages-Community/ct-p/MPPCommunity</a></td>
+</tr>
+</tbody>
+</table></div></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerpages/power-pages-troubleshooting.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Pages%20%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%20%E3%82%AC%E3%82%A4%E3%83%89" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerpages/power-pages-auth-key/"><span class="related-meta"><time datetime="2026-02-16T00:00:00.000Z">2026-02-16</time><span>· Power Pages</span></span><span class="related-title">Power Pages 認証キーの更新ガイド</span></a></li><li><a class="related-item" href="/blog/powerpages/power-pages-external-idp-claims/"><span class="related-meta"><time datetime="2026-07-16T00:00:00.000Z">2026-07-16</time><span>· Power Pages</span></span><span class="related-title">Power Pages で外部 ID プロバイダー連携時にクレームが取引先担当者に反映されない場合の考慮事項</span></a></li><li><a class="related-item" href="/blog/powerpages/power-pages-licensing-guide/"><span class="related-meta"><time datetime="2025-09-16T10:30:00.000Z">2025-09-16</time><span>· Power Pages</span></span><span class="related-title">Power Pages ライセンスについて</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#1-まず試すこと--診断ツールの活用">1. まず試すこと — 診断ツールの活用</a></li><li class="depth-3"><a href="#11-サイト-チェッカー-を実行する">1.1 サイト チェッカー を実行する</a></li><li class="depth-3"><a href="#12-power-pages-devtools-拡張機能でエラーを確認する">1.2 Power Pages DevTools 拡張機能でエラーを確認する</a></li><li class="depth-3"><a href="#13-キャッシュをクリアする">1.3 キャッシュをクリアする</a></li><li class="depth-3"><a href="#14-既知の問題-known-issues-を確認する">1.4 既知の問題 (Known Issues) を確認する</a></li><li class="depth-2"><a href="#2-よくある問題と解決方法">2. よくある問題と解決方法</a></li><li class="depth-3"><a href="#サイトにアクセスできない--サーバーエラーが表示される">サイトにアクセスできない / サーバーエラーが表示される</a></li><li class="depth-3"><a href="#サイトの作成プロビジョニングに失敗する">サイトの作成・プロビジョニングに失敗する</a></li><li class="depth-3"><a href="#データを更新したがサイトに反映されない">データを更新したがサイトに反映されない</a></li><li class="depth-3"><a href="#page-not-foundエラーが表示される">「Page Not Found」エラーが表示される</a></li><li class="depth-3"><a href="#特定のページが表示されない--空白になる">特定のページが表示されない / 空白になる</a></li><li class="depth-3"><a href="#サイトの読み込みが遅い">サイトの読み込みが遅い</a></li><li class="depth-3"><a href="#ログインしていないユーザーにデータが表示されてしまう">ログインしていないユーザーにデータが表示されてしまう</a></li><li class="depth-3"><a href="#セキュリティ設定を強化したい">セキュリティ設定を強化したい</a></li><li class="depth-2"><a href="#3-全般的に必要な情報">3. 全般的に必要な情報</a></li><li class="depth-2"><a href="#4-問題カテゴリ別の追加情報">4. 問題カテゴリ別の追加情報</a></li><li class="depth-3"><a href="#41-サイトが起動しない--サーバーエラー">4.1 サイトが起動しない / サーバーエラー</a></li><li class="depth-3"><a href="#42-認証ログインの問題">4.2 認証・ログインの問題</a></li><li class="depth-3"><a href="#43-フォームリストliquid-の問題">4.3 フォーム・リスト・Liquid の問題</a></li><li class="depth-3"><a href="#44-パフォーマンスの問題">4.4 パフォーマンスの問題</a></li><li class="depth-3"><a href="#45-design-studio--管理画面の問題">4.5 Design Studio / 管理画面の問題</a></li><li class="depth-2"><a href="#5-har-ファイルの取得手順">5. HAR ファイルの取得手順</a></li><li class="depth-3"><a href="#microsoft-edge--google-chrome-の場合">Microsoft Edge / Google Chrome の場合</a></li><li class="depth-2"><a href="#6-サポートインスタンスのご提供">6. サポートインスタンスのご提供</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-3"><a href="#トラブルシューティングのフローチャート">トラブルシューティングのフローチャート</a></li><li class="depth-2"><a href="#参考リンク">参考リンク</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

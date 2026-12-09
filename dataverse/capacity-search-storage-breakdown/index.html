@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse Search のストレージ内訳と削減の考え方（Q&amp;Aガイド） | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの鈴木です。 本記事では Dataverse Search のストレージ内訳について、以下の Q1～Q5 の質問に回答する形でご説明します。 ・Q1: Power Platform 管理センター (PPAC) の「Dataverse Search」ストレージは何の…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Dataverse/">Dataverse</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Dataverse Search のストレージ内訳と削減の考え方（Q&amp;Aガイド）</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-01-19T00:00:00.000Z">2026-01-19</time></span></div><meta data-pagefind-meta="date:2026-01-19"><meta data-pagefind-meta="categories:Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/%E6%A4%9C%E7%B4%A2/">#検索</a><a class="tag-chip" href="/blog/tags/%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/">#ストレージ</a><a class="tag-chip" href="/blog/tags/Copilot/">#Copilot</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートチームの鈴木です。</p>
+<p>本記事では Dataverse Search のストレージ内訳について、以下の Q1～Q5 の質問に回答する形でご説明します。</p>
+<ul>
+<li><a href="#q1">Q1: Power Platform 管理センター (PPAC) の「Dataverse Search」ストレージは何の合算値ですか？</a></li>
+<li><a href="#q2">Q2: 検索インデックス（Search）の中身と削減のコツは？</a></li>
+<li><a href="#q3">Q3: 構造化インデックス（Structured）の中身と削減のコツは？</a></li>
+<li><a href="#q4">Q4: テキストデータインデックス（TextData）の中身と削減のコツは？</a></li>
+<li><a href="#q5">Q5: 画面で見えない内訳をどう管理すればよいですか？</a></li>
+</ul>
+<!-- more -->
+<h3 id="この記事でわかること">この記事でわかること</h3>
+<ul>
+<li>PPAC に表示される Dataverse Search ストレージの意味</li>
+<li>3 種類のインデックス（Search / Structured / TextData）の役割</li>
+<li>それぞれの容量が増える主因と削減アプローチ</li>
+<li>Copilot / エージェントとインデックスの関係</li>
+<li>PPAC で直接は見えない内訳の考え方と運用ポイント</li>
+</ul>
+<p><a id="q1"></a></p>
+<h2 id="ppac-のdataverse-searchストレージは何の合算値ですか-q1">PPAC の「Dataverse Search」ストレージは何の合算値ですか？ (Q1)</h2>
+<p>【結論】PPAC に表示される Dataverse Search ストレージは、「検索インデックス（Relevance / Search）」「構造化インデックス（Structured）」「非構造化（テキスト）インデックス（Unstructured / TextData）」の合算です。</p>
+<p>【補足】インデックスは、グローバル検索や Copilot のためにデータを探しやすくする仕組みです。
+Power Platform 管理センターのテーブル容量画面では合計のみが表示され、各内訳の使用量は直接は見えません。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/user/relevance-search-benefits">Dataverse 検索とは（インデックスの種類）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/configure-relevance-search-organization#how-much-will-dataverse-search-cost">Dataverse 検索の構成（費用・容量に関する記載）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/release-plan/2025wave1/data-platform/enhance-ai-powered-experiences-dataverse-search">Dataverse 検索による AI 搭載エクスペリエンスの強化 (Release Plan)</a></li>
+</ul>
+<p><a id="q2"></a></p>
+<h2 id="検索インデックスsearchの中身と削減のコツは-q2">検索インデックス（Search）の中身と削減のコツは？ (Q2)</h2>
+<p>【結論】検索インデックスは、モデル駆動型アプリのグローバル検索用に、対象テーブルの「検索対象列」とレコードを素早く探すための情報を保持します。対象テーブル数・検索対象列数・レコード数が多いほど容量が増えます。</p>
+<p>【補足】不要なテーブルや列を検索対象から外すことで容量を抑えられます。
+必要に応じて、環境設定の Dataverse 検索を「既定（Default）」または「オフ（Off）」にすることで、容量を抑えられます。(モデル駆動型アプリのグローバル検索用の検索ボックスは表示されなくなります。)
+ただし、「オフ」にすると、12 時間以内にインデックスが削除され、Copilot や Copilot Studio のエージェントなど、Dataverse 検索のデータを使うエクスペリエンスも制限されます。再度有効にする場合は完全同期が必要になるため、影響を確認したうえで設定してください。</p>
+<p>【容量削減のためのポイント】</p>
+<ol>
+<li>検索対象テーブルの見直し（業務で検索しない履歴テーブルなどは対象外）</li>
+<li>検索対象列の削減（フリーテキストに不要な列は対象外）</li>
+<li>必要な場合のみ環境で検索機能を「既定」や「オフ」に設定 (「オフ」にする場合は、上記の影響にご注意ください)</li>
+</ol>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/user/relevance-search#understand-search-results">テーブルと行を Dataverse 検索で検索する（対象列の種類の説明）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/configure-relevance-search-organization#select-tables-for-dataverse-searchs-global-search">Dataverse 検索の構成（対象テーブル・列の設定手順）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/configure-relevance-search-organization#managing-dataverse-search">Dataverse 検索の構成（Dataverse 検索の管理・オフにした場合の影響）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/user/relevance-search-benefits#what-actions-can-makers-or-admins-take-to-manage-dataverse-search-efficiently">Dataverse 検索の効率的な管理（テーブル/列の外し方）</a></li>
+</ul>
+<p><a id="q3"></a></p>
+<h2 id="構造化インデックスstructuredの中身と削減のコツは-q3">構造化インデックス（Structured）の中身と削減のコツは？ (Q3)</h2>
+<p>【結論】構造化インデックスは、Copilot や AI エージェントが Dataverse のテーブル データを理解し、関係性をたどって推論するための索引です。
+App Copilot や Copilot Studio のエージェント、Dynamics 365 の一部 Copilot が利用します。</p>
+<p>【補足】不要なアプリでの App Copilot 無効化、未使用エージェントやナレッジソースの削除で容量を抑えられます。
+一部のファーストパーティ Copilot は専用の管理画面で無効化が必要です。</p>
+<p>【容量削減のためのポイント】</p>
+<ol>
+<li>アプリ単位で App Copilot を無効化</li>
+<li>環境設定で Copilot をオフ</li>
+<li>Copilot Studio の未使用エージェントや Dataverse ナレッジソースの削除</li>
+<li>営業ハブや Customer Service における Copilot をオフ</li>
+</ol>
+<p>【補足】Dynamics 365 Sales Close Agent（SCA）機能において、Product（製品）エンティティ向けのセマンティック検索（Semantic Search）が有効化されたことで、構造化インデックス（Structured）の容量が増加する場合があります。
+無効化により当該インデックスが削除され、容量が削減される見込みです。利用されない場合は、以下の方法で当該機能の無効化を行えます。</p>
+<ol>
+<li>対象環境のモデル駆動型アプリへ管理者権限でアクセスします。</li>
+<li>F12 で開発者ツールを開き、コンソールタブを表示します。</li>
+<li>次の JavaScript を実行して該当の検索スキルレコードを無効化します。</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#E1E4E8">Xrm.WebApi.</span><span style="color:#B392F0">retrieveMultipleRecords</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#9ECBFF">	"dvtablesearch"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">	"?$filter=name eq 'Product_UkrWydE7w4YL3rT7pU6s3'"</span></span>
+<span class="line"><span style="color:#E1E4E8">).</span><span style="color:#B392F0">then</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">function</span><span style="color:#E1E4E8"> (</span><span style="color:#FFAB70">result</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">	if</span><span style="color:#E1E4E8"> (result.entities.</span><span style="color:#79B8FF">length</span><span style="color:#F97583"> ></span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">		var</span><span style="color:#E1E4E8"> dvtablesearchId </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> result.entities[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">].dvtablesearchid;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">		Xrm.WebApi.</span><span style="color:#B392F0">updateRecord</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"dvtablesearch"</span><span style="color:#E1E4E8">, dvtablesearchId, {</span></span>
+<span class="line"><span style="color:#9ECBFF">			"statecode"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span></span>
+<span class="line"><span style="color:#E1E4E8">		}).</span><span style="color:#B392F0">then</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#F97583">			function</span><span style="color:#B392F0"> success</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">res</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">				console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"dvtablesearch has been updated successfully:"</span><span style="color:#E1E4E8">, res);</span></span>
+<span class="line"><span style="color:#E1E4E8">			},</span></span>
+<span class="line"><span style="color:#F97583">			function</span><span style="color:#E1E4E8"> (</span><span style="color:#FFAB70">error</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">				console.</span><span style="color:#B392F0">error</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"Update failed, please retry:"</span><span style="color:#E1E4E8">, error.message);</span></span>
+<span class="line"><span style="color:#E1E4E8">			}</span></span>
+<span class="line"><span style="color:#E1E4E8">		);</span></span>
+<span class="line"><span style="color:#E1E4E8">	} </span><span style="color:#F97583">else</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">		console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"No record found with name = Product_UkrWydE7w4YL3rT7pU6s3."</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">	}</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<p>【補足】無効化状態の確認は次の API で行えます。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>&#x3C;環境URL>/api/data/v9.0/dvtablesearchs?$filter=(name%20eq%20%27Product_UkrWydE7w4YL3rT7pU6s3%27)</span></span></code></pre>
+<p>【補足】<code>statecode</code> が 1 の場合は、当該機能がオフになっていると判断できます。</p>
+<p>【リスク軽減】本操作は環境に影響しますので、検証環境での事前確認や変更管理の手続きを行ったうえで実施してください。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-ai-copilot#disable-copilot-chat-for-a-model-driven-app">モデル駆動型アプリの Copilot チャット の有効/無効化</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-ai-copilot#enable-copilot-for-model-driven-apps-in-your-environment">環境内のモデル駆動型アプリの Copilot の有効/無効化</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/knowledge-add-dataverse">MCS（Microsoft Copilot Studio）で Knowledge Source の追加</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/sales/enable-setup-copilot#turn-copilot-features-on-or-off-in-sales-hub">営業ハブ における Copilot の機能</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/customer-service/administer/configure-copilot-features#opt-out-of-copilot-features">Customer Service における Copilot の機能</a>
+Copilot Service 管理センター アプリにアクセスし、以下から確認できる各機能を利用いただいていない場合には、無効化できます。
+<ul>
+<li>サポートエクスペリエンス > 生産性 > 質問やメールに使用する Copilot</li>
+<li>サポートエクスペリエンス > 生産性 > 要約
+※画面下部に「この機能のオプトアウト」の設定があります。</li>
+</ul>
+</li>
+</ul>
+<p><a id="q4"></a></p>
+<h2 id="テキストデータインデックスtextdataの中身と削減のコツは-q4">テキストデータインデックス（TextData）の中身と削減のコツは？ (Q4)</h2>
+<p>【結論】テキストデータインデックスは、Copilot / エージェントが参照する非構造化データ（PDF や Word、OneDrive / SharePoint の文書など）を検索・要約するための索引です。
+アップロードや連携したファイルが多いほど容量が増えます。</p>
+<p>【補足】未使用ファイルの削除、不要な OneDrive / SharePoint の連携解除で容量を抑えられます。</p>
+<p>【容量削減のためのポイント】</p>
+<ol>
+<li>エージェント内の未使用ファイルを削除</li>
+<li>参照しない OneDrive / SharePoint の接続を解除</li>
+<li>必要なファイルやフォルダーのみを選ぶ（深いフォルダーを丸ごと選ばない）</li>
+</ol>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/knowledge-add-file-upload">Copilot Studio: ファイルをナレッジソースに追加</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/knowledge-add-sharepoint">Copilot Studio: SharePoint をナレッジソースに追加</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/knowledge-unstructured-data">Copilot Studio: 非構造化データの追加</a></li>
+</ul>
+<p><a id="q5"></a></p>
+<h2 id="画面で見えない内訳をどう管理すればよいですか-q5">画面で見えない内訳をどう管理すればよいですか？ (Q5)</h2>
+<p>【結論】Power Platform 管理センターでは合計のみの表示ですので、アプリ・エージェント単位で「どの機能がどのインデックスを使っているか」を整理し、不要な対象を段階的に外すのが有効です。また、環境の Dataverse Search を「既定」にするとグローバル検索のインデックス生成を抑えられます。</p>
+<p>【補足】Copilot などの生成 AI は構造化/非構造化インデックスを使います。方針に合わせて機能を無効化・対象縮小すると容量が削減されます。</p>
+<p>【よくある誤解】</p>
+<ul>
+<li>誤解: Dataverse Search を「既定」にするとすべてのインデックスが止まる。
+<ul>
+<li>→ 正しくは: グローバル検索用は抑制されますが、Copilot など他機能向けの索引は個別設定により維持される場合があります。</li>
+</ul>
+</li>
+<li>誤解: アプリで Copilot をオフにすると環境全体の索引が消える。
+<ul>
+<li>→ 正しくは: アプリ単位の影響に限定されます。環境や他アプリ・エージェントの設定は別途管理が必要です。</li>
+</ul>
+</li>
+</ul>
+<p><a id="summary"></a></p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>
+<p>Power Platform 管理センターの Dataverse Search ストレージは検索・構造化・テキストの 3 インデックスの合算です。</p>
+</li>
+<li>
+<p>検索インデックスは、グローバル検索対象のテーブル/列/レコード数の見直しで削減できます。</p>
+</li>
+<li>
+<p>構造化インデックスは Copilot / エージェントの無効化・対象縮小で抑えられます。</p>
+</li>
+<li>
+<p>テキストデータインデックスは未使用ファイル削除・連携解除で減らせます。</p>
+</li>
+</ul></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/capacity-search-storage-breakdown.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20Search%20%E3%81%AE%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E5%86%85%E8%A8%B3%E3%81%A8%E5%89%8A%E6%B8%9B%E3%81%AE%E8%80%83%E3%81%88%E6%96%B9%EF%BC%88Q%26A%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%89" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/capacity-basics-and-faq/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse のストレージ容量について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-teams-deprecation-guide/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-3"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#ppac-のdataverse-searchストレージは何の合算値ですか-q1">PPAC の「Dataverse Search」ストレージは何の合算値ですか？ (Q1)</a></li><li class="depth-2"><a href="#検索インデックスsearchの中身と削減のコツは-q2">検索インデックス（Search）の中身と削減のコツは？ (Q2)</a></li><li class="depth-2"><a href="#構造化インデックスstructuredの中身と削減のコツは-q3">構造化インデックス（Structured）の中身と削減のコツは？ (Q3)</a></li><li class="depth-2"><a href="#テキストデータインデックスtextdataの中身と削減のコツは-q4">テキストデータインデックス（TextData）の中身と削減のコツは？ (Q4)</a></li><li class="depth-2"><a href="#画面で見えない内訳をどう管理すればよいですか-q5">画面で見えない内訳をどう管理すればよいですか？ (Q5)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

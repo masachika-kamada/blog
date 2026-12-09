@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Apps 開発者環境の廃止予定と必要な対応ガイド | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの粟野です。 本記事では Power Apps 開発者環境の廃止予定について、以下の Q1〜Q6 の質問に回答する形でご説明します。 ・Q1: Power Apps の開発者環境は、すべて廃止されるのですか？ ・Q2: いつから作成や利用ができなくなりますか？ ・…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Power%20Apps/">Power Apps</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-10-31T15:00:00.000Z">2026-11-01</time></span></div><meta data-pagefind-meta="date:2026-11-01"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/">#開発者環境</a><a class="tag-chip" href="/blog/tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/">#マネージド環境</a><a class="tag-chip" href="/blog/tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/">#非推奨</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートチームの粟野です。</p>
+<p>本記事では Power Apps 開発者環境の廃止予定について、以下の Q1〜Q6 の質問に回答する形でご説明します。</p>
+<ul>
+<li><a href="#q1">Q1: Power Apps の開発者環境は、すべて廃止されるのですか？</a></li>
+<li><a href="#q2">Q2: いつから作成や利用ができなくなりますか？</a></li>
+<li><a href="#q3">Q3: 利用中の環境が対象か、どのように確認できますか？</a></li>
+<li><a href="#q4">Q4: アプリやデータを残すには、何をすればよいですか？</a></li>
+<li><a href="#q5">Q5: マネージド環境に変更すると、ライセンスは必要ですか？</a></li>
+<li><a href="#q6">Q6: 今後、開発や学習を続けるにはどうすればよいですか？</a></li>
+</ul>
+<!-- more -->
+<h2 id="この記事でわかること">この記事でわかること</h2>
+<ul>
+<li>廃止対象となる開発者環境の条件</li>
+<li>新規作成終了、利用停止、削除の開始日</li>
+<li>管理センターで対象の環境を確認する方法</li>
+<li>アプリやデータを残すための対応の選択肢</li>
+<li>マネージド環境への変更に必要なライセンスの考え方</li>
+<li>今後も開発や学習を続けるための選択肢</li>
+</ul>
+<p><a id="q1"></a></p>
+<h2 id="すべての開発者環境が廃止されるわけではありません-q1">すべての開発者環境が廃止されるわけではありません (Q1)</h2>
+<p>【結論】廃止対象は、マネージド環境になっていない開発者環境です。
+すでにマネージド環境になっている開発者環境は、今回の廃止対象ではありません。</p>
+<p>開発者環境は、アプリなどを作成して試すための場所です。
+マネージド環境は、管理者が利用状況や共有範囲などを管理する機能を有効にした環境です。
+マネージド環境になっていない開発者環境を「アンマネージド開発者環境」と呼びます。
+無料の Power Apps 開発者プランへの登録時に作成された環境も、マネージド環境になっていなければ対象です。</p>
+<p>開発者環境という種類自体は、今後も残ります。
+ただし、今後はマネージド開発者環境のみとなります。
+マネージド環境へ移行すると、管理者が開発用の環境の利用状況や共有範囲を管理できます。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：アンマネージド開発者環境と Power Apps 開発者プランの廃止</a></li>
+</ul>
+<p><a id="q2"></a></p>
+<h2 id="新規作成終了利用停止削除の予定-q2">新規作成終了・利用停止・削除の予定 (Q2)</h2>
+<p>【結論】変更は 3 段階で行われます。
+既存の対象環境を引き続き利用する場合は、2026 年 12 月 15 日より前に対応してください。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>日付</th>
+<th>変更内容</th>
+<th>利用への影響</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 年 11 月 15 日</td>
+<td>新規作成終了</td>
+<td>マネージド環境ではない開発者環境を新しく作成できなくなります。開発者プランに登録しても、開発者環境は作成されなくなります。</td>
+</tr>
+<tr>
+<td>2026 年 12 月 15 日から</td>
+<td>利用停止開始</td>
+<td>既存の対象環境のアプリ、フロー、エージェント、Power Pages 開発者サイト、データを利用できなくなります。</td>
+</tr>
+<tr>
+<td>2027 年 1 月 15 日から</td>
+<td>削除開始</td>
+<td>停止された対象環境が削除されます。</td>
+</tr>
+</tbody>
+</table></div>
+<p>新規作成終了は、Power Apps や管理センターだけでなく、PowerShell や Power Platform CLI からの作成にも適用されます。
+これらは、コマンドを入力して環境などを操作するためのツールです。</p>
+<p>【補足】削除開始日まで利用できるわけではありません。
+作業を続けるための対応期限は、利用停止が始まる 2026 年 12 月 15 日より前です。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：開発者環境の廃止スケジュール</a></li>
+</ul>
+<p><a id="q3"></a></p>
+<h2 id="対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</h2>
+<p>【結論】管理者に、環境の種類とマネージド環境の設定の確認をご依頼ください。
+種類が開発者で、マネージド環境が有効になっていない環境が対象です。</p>
+<p>管理者は、次の手順で対象の環境をご確認ください。</p>
+<ol>
+<li>Power Platform 管理センターで [管理] > [環境] を開きます。</li>
+<li>[タイプ] が [開発者]、[管理] が [いいえ] の環境に絞り込みます。</li>
+<li>[最後のアクティビティ] 列で、現在も利用している環境を確認します。</li>
+</ol>
+<p>今回の廃止対象と対象外を整理すると、次のとおりです。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>環境</th>
+<th>今回の廃止対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>マネージド環境ではない開発者環境</td>
+<td>対象です。</td>
+</tr>
+<tr>
+<td>マネージド環境になっている開発者環境</td>
+<td>対象外です。</td>
+</tr>
+<tr>
+<td>環境ルーティングで作成された開発者環境</td>
+<td>既定でマネージド環境のため、対象外です。</td>
+</tr>
+<tr>
+<td>本番、サンドボックス、試用、既定の環境</td>
+<td>対象外です。</td>
+</tr>
+</tbody>
+</table></div>
+<p>環境ルーティングは、作成者を個人用の開発者環境へ自動的に案内する仕組みです。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：影響を受ける環境と管理者の確認方法</a></li>
+</ul>
+<p><a id="q4"></a></p>
+<h2 id="アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</h2>
+<p>【結論】必要なライセンスがある場合は、既存の環境でマネージド環境を有効にして、引き続き利用できます。
+もう 1 つの選択肢は、ソリューションを別の対応環境へ移す方法です。
+どちらも、2026 年 12 月 15 日より前に対応してください。</p>
+<p>ソリューションは、アプリやフロー、テーブルの設定などをまとめて別の環境へ移すための仕組みです。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>対応内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>既存の環境をマネージド環境に変更する</td>
+<td>必要なライセンスを保有している場合、管理者が既存の開発者環境でマネージド環境を有効にします。</td>
+</tr>
+<tr>
+<td>別の環境へ移す</td>
+<td>ソリューションをエクスポートし、組織が提供するサンドボックスなどへインポートします。</td>
+</tr>
+</tbody>
+</table></div>
+<p>既存の環境をマネージド環境に変更した場合、アプリ、フロー、エージェント、データは保持されます。
+環境の種類も、開発者環境のままです。
+Power Pages 開発者サイトを残す場合も、停止前に環境をマネージド環境に変更してください。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：必要な対応と移行に関する FAQ</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/solutions-overview">Power Apps のソリューションの概要</a></li>
+</ul>
+<p><a id="q5"></a></p>
+<h2 id="ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</h2>
+<p>【結論】Power Apps 開発者プランには、マネージド環境の使用権は含まれていません。
+マネージド開発者環境でアプリやフローを実行するには、適切な Premium ライセンスなどが必要です。</p>
+<p>たとえば、Power Apps Premium や Power Automate Premium が対象となります。
+このほか、Copilot Studio、Power Pages、Dynamics 365 の対象ライセンスなどにも使用権が含まれます。
+対象のライセンスや利用条件は、実行するアプリやフローなどによって異なります。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：マネージド開発者環境のライセンス</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/managed-environment-licensing">マネージド環境のライセンス要件</a></li>
+</ul>
+<p><a id="q6"></a></p>
+<h2 id="今後の開発学習の選択肢-q6">今後の開発・学習の選択肢 (Q6)</h2>
+<p>【結論】開発やテストは、マネージド開発者環境や、組織が提供する別の環境で続けられます。
+Premium 機能を試す場合は、標準の試用環境も引き続き利用できます。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>開発・学習を続ける方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>既存の開発者環境を継続して利用する</td>
+<td>必要なライセンスを確認し、停止前にマネージド環境に変更します。</td>
+</tr>
+<tr>
+<td>個人用の開発者環境を用意する</td>
+<td>管理者に環境ルーティングの有効化を相談します。</td>
+</tr>
+<tr>
+<td>継続して開発やテストを行う</td>
+<td>ソリューションを、組織が提供するサンドボックスなどへ移します。</td>
+</tr>
+<tr>
+<td>Premium 機能を一時的に試す</td>
+<td>標準の試用環境を利用します。</td>
+</tr>
+</tbody>
+</table></div>
+<p>2026 年 11 月 15 日以降、新しく作成できるマネージド開発者環境は、ユーザーごとに 1 つまでです。
+すでに複数のマネージド開発者環境がある場合、今回の変更でそれらが変更されることはありません。
+試用環境で作業を残したい場合は、試用期間が終わる前にソリューションをエクスポートしてください。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：今後の開発者環境と試用環境の選択肢</a></li>
+</ul>
+<p><a id="summary"></a></p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
+<li>廃止対象は、マネージド環境になっていない開発者環境です。</li>
+<li>新規作成は 2026 年 11 月 15 日に終了し、利用停止は 12 月 15 日から始まります。</li>
+<li>必要な環境は、停止前にマネージド環境への変更か別の環境への移行を行ってください。</li>
+<li>Power Apps 開発者プランだけでは、マネージド環境の使用権は含まれません。</li>
+<li>開発者環境という種類自体は、マネージド開発者環境として残ります。</li>
+</ul>
+<p>作業のコピーを残すため、停止前にソリューションをエクスポートしてください。
+引き続き開発やテストを行う場合は、管理者に環境のマネージド化や別の環境の提供を依頼してください。</p></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/unmanaged-developer-environments-deprecation-guide.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Apps%20%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/canvasapp/sharepoint-image-mobile-issue/"><span class="related-meta"><time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time><span>· Power Apps</span></span><span class="related-title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</span></a></li><li><a class="related-item" href="/blog/powerapps/helpful-information-for-dataflow-sr/"><span class="related-meta"><time datetime="2025-08-20T09:00:00.000Z">2025-08-20</time><span>· サポートサービスのご利用について</span></span><span class="related-title">Dataflow お問い合わせの際の情報取得手順</span></a></li><li><a class="related-item" href="/blog/powerplatform/connect-private-datasource/"><span class="related-meta"><time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time><span>· Power Automate</span></span><span class="related-title">Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#すべての開発者環境が廃止されるわけではありません-q1">すべての開発者環境が廃止されるわけではありません (Q1)</a></li><li class="depth-2"><a href="#新規作成終了利用停止削除の予定-q2">新規作成終了・利用停止・削除の予定 (Q2)</a></li><li class="depth-2"><a href="#対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</a></li><li class="depth-2"><a href="#アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</a></li><li class="depth-2"><a href="#ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</a></li><li class="depth-2"><a href="#今後の開発学習の選択肢-q6">今後の開発・学習の選択肢 (Q6)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

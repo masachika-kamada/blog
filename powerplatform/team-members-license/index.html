@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法 | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの鈴木です。 本記事では Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法について、主な論点ごとにご説明します。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Dynamics%20365/">Dynamics 365</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2026-05-01T12:00:00.000Z">2026-05-01</time></span></div><meta data-pagefind-meta="date:2026-05-01"><meta data-pagefind-meta="categories:Dynamics 365"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a><a class="tag-chip" href="/blog/tags/Team%20Members/">#Team Members</a><a class="tag-chip" href="/blog/tags/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9/">#ライセンス</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートチームの鈴木です。</p>
+<p>本記事では Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法について、主な論点ごとにご説明します。</p>
+<!-- more -->
+<h3 id="この記事でわかること">この記事でわかること</h3>
+<ul>
+<li>Team Member アプリに追加できるテーブル数の上限（15 個）とその意味</li>
+<li>15 個制限にカウントされるテーブルとされないテーブルの違い</li>
+<li>15 個を超えたテーブルのデータを見るための代替手段</li>
+<li>登録・更新・削除が許可される操作の範囲（数の上限ではなくシナリオで決まる）</li>
+<li>システムダッシュボードと個人ダッシュボードでの動作の違い</li>
+</ul>
+<h2 id="目次">目次</h2>
+<ul>
+<li><a href="#q1">Team Member アプリの 15 テーブル制限について</a></li>
+<li><a href="#q2">15 個制限にカウントされるテーブルの範囲</a></li>
+<li><a href="#q3">15 個を超えたテーブルのデータを参照する方法</a></li>
+<li><a href="#q4">登録・更新・削除が可能なテーブル数の上限について</a></li>
+<li><a href="#summary">まとめ</a></li>
+<li><a href="#notice">注意事項（情報の更新可能性）</a></li>
+</ul>
+<h2 id="q1">Team Member アプリの 15 テーブル制限について</h2>
+<p>【結論】Team Member アプリに追加できるテーブルは最大 15 個までです。
+この制限は「参照のみ」の場合でも同様に適用されます。</p>
+<p>Team Member アプリ（Sales Team Member や Customer Service Team Member）は、Dynamics 365 Team Members ライセンスのユーザー向けに設計された軽量なアプリです。
+アプリの発行元である Dynamics 365 によって「アプリに含めることができるテーブル数は最大 15 個まで」という上限が設定されています。
+この上限を超えてテーブルを追加しようとすると、以下のようなエラーが表示されます。</p>
+<blockquote>
+<p>This operation failed since it exceeded the maximum entity limit of 15 total entities for the app msdyn_TeamMember_Sales set by its owning publisher Dynamics 365.</p>
+</blockquote>
+<p>この制限はシステム側で強制されるため、参照目的であっても回避できません。
+ただし、アプリに直接追加しなくてもデータを参照する方法がありますので、<a href="#q3">15 個を超えたテーブルのデータを参照する方法</a> で詳しくご説明します。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/get-started/team-members-license#customization-restrictions">Dynamics 365 Team Members license - Customization restrictions (Docs)</a></li>
+</ul>
+<h2 id="q2">15 個制限にカウントされるテーブルの範囲</h2>
+<p>【結論】もともとアプリに含まれているテーブル（既定のテーブル）は 15 個にカウントされません。
+15 個制限の対象は「元のアプリに含まれていないテーブルを追加した場合」のみです。</p>
+<p>公式ドキュメントの FAQ には次のように記載されています。</p>
+<blockquote>
+<p>Can I customize these new Team member apps?
+Yes, … However—as mentioned in the licensing guide—you can only have up to 15 entities in the app. These entities can include core Dataverse entities that aren’t part of the original app module, other entities published by Microsoft, or custom entities.</p>
+</blockquote>
+<p>つまり、Sales Team Member アプリに最初から含まれているテーブル（取引先企業、連絡先、潜在顧客、営業案件、活動など）は 15 個のカウントに含まれません。
+15 個制限に含まれるのは以下のテーブルです。</p>
+<ol>
+<li>元のアプリに含まれていない Dataverse の標準テーブル</li>
+<li>Microsoft が発行したその他のテーブル</li>
+<li>カスタムテーブル（自分で作成したテーブル）</li>
+</ol>
+<p>【ポイント】</p>
+<ol>
+<li>最初からアプリに入っているテーブルは制限の対象外</li>
+<li>あとから追加したテーブルだけが 15 個にカウントされる</li>
+<li>標準テーブルでもカスタムテーブルでも追加したら同じようにカウントされる</li>
+</ol>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/get-started/team-members-license#can-i-customize-these-new-team-member-apps">Dynamics 365 Team Members license - Can I customize these new Team member apps? (Docs)</a></li>
+</ul>
+<h2 id="q3">15 個を超えたテーブルのデータを参照する方法</h2>
+<p>【結論】サブグリッド、ダッシュボード、ルックアップの 3 つの方法を使えば、15 個の枠を消費せずに追加テーブルのデータを見ることができます。</p>
+<p>公式ドキュメントには次のように記載されています。</p>
+<blockquote>
+<p>The Team Member app can only include up to 15 entities, but you can access additional entities through subgrids, dashboards, or lookups.</p>
+</blockquote>
+<p>それぞれの方法について詳しく説明します。</p>
+<h3 id="サブグリッド">サブグリッド</h3>
+<p>すでにアプリに含まれているテーブル（たとえば取引先企業や連絡先）のフォーム上に、別のテーブルのデータを一覧として埋め込む方法です。
+アプリにテーブルを直接追加する必要がないため、15 個の枠を使いません。</p>
+<h3 id="ルックアップ">ルックアップ</h3>
+<p>ルックアップ（参照）フィールドを通じて関連するテーブルのデータを参照する方法です。
+こちらも 15 個の枠を使いません。</p>
+<h3 id="ダッシュボード">ダッシュボード</h3>
+<p>ダッシュボードについては、種類によって動作が異なります。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>種類</th>
+<th>15 個の枠を使うか</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>個人用ダッシュボード</strong></td>
+<td>使わない</td>
+<td>ユーザーが自分で作成するダッシュボード。アプリに登録されていないテーブルのデータも表示できます</td>
+</tr>
+<tr>
+<td><strong>システムダッシュボード</strong></td>
+<td>使う</td>
+<td>管理者がアプリデザイナーから追加するダッシュボード。追加時に使用するテーブルが自動的にアプリに追加され、15 個の枠を消費します</td>
+</tr>
+</tbody>
+</table></div>
+<p>【補足】公式 FAQ で「ダッシュボード経由でアクセスできる」と書かれているのは、主に<strong>個人用ダッシュボード</strong>のことを指しています。
+システムダッシュボードをアプリに追加すると、そのダッシュボードが使っているテーブルが自動的にアプリに追加されるため、15 個の枠を消費してしまいます。</p>
+<h3 id="アプリにテーブルを追加する必要がある場合">アプリにテーブルを追加する必要がある場合</h3>
+<p>以下の操作を行いたい場合は、テーブルをアプリに追加する必要があります（15 個の枠を消費します）。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>アプリへの追加</th>
+<th>15 個の枠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>サイトマップにテーブルの一覧ページを表示したい</td>
+<td>必要</td>
+<td>消費する</td>
+</tr>
+<tr>
+<td>アプリ内で表示するフォームを選びたい</td>
+<td>必要</td>
+<td>消費する</td>
+</tr>
+<tr>
+<td>サブグリッドでデータを表示したい</td>
+<td>不要</td>
+<td>消費しない</td>
+</tr>
+<tr>
+<td>個人用ダッシュボードでデータを表示したい</td>
+<td>不要</td>
+<td>消費しない</td>
+</tr>
+<tr>
+<td>ルックアップで関連データを見たい</td>
+<td>不要</td>
+<td>消費しない</td>
+</tr>
+</tbody>
+</table></div>
+<p>【よくある誤解】</p>
+<ul>
+<li>誤解: システムダッシュボードを使えば 15 個制限を回避できる。
+<ul>
+<li>→ 正しくは: システムダッシュボードは追加時に使用テーブルが自動追加されるため、15 個の枠を消費します。回避したい場合は個人用ダッシュボードをご利用ください。</li>
+</ul>
+</li>
+</ul>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/get-started/team-members-license#can-i-read-entities-that-arent-shipped-with-the-team-member-apps-when-the-use-rights-state-that-team-members-should-be-able-to-read-all-of-dynamics-365-data">Dynamics 365 Team Members license - Can I read entities that aren’t shipped with the Team Member apps when the use rights state that Team Members should be able to read all of Dynamics 365 data? (Docs)</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-edit-app-components#add-a-component">モデル駆動型アプリのコンポーネントの追加または編集 (Docs)</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/model-driven-apps/understand-dashboards-dashboard-components-formxml">ダッシュボード、ダッシュボード コンポーネント、および FormXML について (Docs)</a></li>
+</ul>
+<h2 id="q4">登録・更新・削除が可能なテーブル数の上限について</h2>
+<p>【結論】登録・更新・削除ができるテーブルの「数の上限」は定められていません。
+ただし、登録・更新・削除が許可される操作は、ライセンスガイドでシナリオごとに決められています。</p>
+<p>「15 個制限」はアプリに追加できるテーブル数の上限であり、登録・更新・削除の操作だけに適用される制限ではありません。
+Team Members ライセンスでどの操作ができるかは、「〇個まで」という数ではなく、「どの機能・どのテーブルに対して何ができるか」がシナリオとして列挙されています。</p>
+<h3 id="sales-team-member-の場合の主な操作範囲">Sales Team Member の場合の主な操作範囲</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>テーブル</th>
+<th>できる操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>連絡先 (Contact)</td>
+<td>作成・更新・削除</td>
+</tr>
+<tr>
+<td>メモ (Note)</td>
+<td>作成・更新・削除</td>
+</tr>
+<tr>
+<td>活動 (タスク、メール、電話、予定)</td>
+<td>作成・更新・削除</td>
+</tr>
+<tr>
+<td>取引先企業 (Account)</td>
+<td><strong>参照のみ</strong></td>
+</tr>
+<tr>
+<td>潜在顧客 (Lead)・営業案件 (Opportunity)</td>
+<td>参照のみ</td>
+</tr>
+</tbody>
+</table></div>
+<p>公式ドキュメントでは以下のように記載されています。</p>
+<blockquote>
+<p>Customer management: work with contacts or <strong>see</strong> accounts.</p>
+</blockquote>
+<p>「work with contacts」は作成・更新・削除を含む操作が可能であることを意味し、「see accounts」は参照のみであることを意味しています。</p>
+<h3 id="システムによる強制について">システムによる強制について</h3>
+<p>公式 FAQ には次のように記載されています。</p>
+<blockquote>
+<p>The license enforcement is focused on providing the Team Member experience and aligning usage to the Team Member apps. Specific privileges, such as updating an account or editing a case within the app module, aren’t part of license enforcement.</p>
+</blockquote>
+<p>つまり、登録・更新・削除の制限は<strong>システムレベルでは強制されません</strong>。
+技術的にはできてしまう操作でも、ライセンスガイドの使用権を超える操作はライセンス違反となります。</p>
+<p>【ポイント】</p>
+<ol>
+<li>「何個まで」という数の上限はない</li>
+<li>「何ができるか」がシナリオとして決められている</li>
+<li>制限はシステムで自動的にブロックされるものではなく、ライセンス契約上のルール</li>
+</ol>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/sales/sales-team-member#features-available-in-the-sales-team-member-app">Sales Team Member アプリで使用できる機能 (Docs)</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/get-started/team-members-license#does-the-team-member-license-enforcement-restrict-create-update-delete-operations-and-other-operations-as-specified-in-the-licensing-guide">Dynamics 365 Team Members license - Does the Team Member license enforcement restrict create, update, delete operations and other operations as specified in the licensing guide? (Docs)</a></li>
+</ul>
+<h2 id="summary">まとめ</h2>
+<ul>
+<li>Team Member アプリに追加できるテーブルは最大 15 個まで。この制限は参照目的でも適用されるが、もともとアプリに含まれているテーブルはカウントされない</li>
+<li>15 個を超えるテーブルのデータを見たい場合は、サブグリッド・個人用ダッシュボード・ルックアップを活用する</li>
+<li>登録・更新・削除は「テーブル数の上限」ではなく「ライセンスガイドに記載されたシナリオの範囲内」で許可される</li>
+</ul>
+<h2 id="notice">注意事項（情報の更新可能性）</h2>
+<p>本記事の内容は執筆日時点の公開情報に基づいております。
+ライセンスの使用権や制限事項は、ライセンスガイドの更新に伴い変更される可能性がございます。
+最新の使用権については、<a href="https://go.microsoft.com/fwlink/?LinkId=866544&#x26;clcid=0x409">Dynamics 365 ライセンス ガイド (PDF / 英語)</a> をご確認くださいますようお願い申し上げます。
+日本語版は、<a href="https://go.microsoft.com/fwlink/?LinkId=866544&#x26;clcid=0x411">Dynamics 365 ライセンス ガイド (PDF / 日本語)</a> です。</p></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/team-members-license.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dynamics%20365%20Team%20Members%20%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E5%88%B6%E9%99%90%E3%81%A8%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/dynamics365-troubleshooting-info-collection/"><span class="related-meta"><time datetime="2026-01-06T09:00:00.000Z">2026-01-06</time><span>· Dynamics 365</span></span><span class="related-title">Dynamics 365 トラブルシューティングのための情報収集ガイド</span></a></li><li><a class="related-item" href="/blog/dataverse/email-mailbox-approve-test-enable-automation/"><span class="related-meta"><time datetime="2023-08-02T00:00:00.000Z">2023-08-02</time><span>· Dynamics 365</span></span><span class="related-title">メールボックスの承認・テストと有効化の自動化について</span></a></li><li><a class="related-item" href="/blog/powerplatform/for-early-resolution-of-issues/"><span class="related-meta"><time datetime="2022-11-28T09:00:00.000Z">2022-11-28</time><span>· Dynamics 365</span></span><span class="related-title">Dynamics 365 Customer Engagement サポートチームより問題の早期解決に向けたお客様へのお願い</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-3"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-3"><a href="#サブグリッド">サブグリッド</a></li><li class="depth-3"><a href="#ルックアップ">ルックアップ</a></li><li class="depth-3"><a href="#ダッシュボード">ダッシュボード</a></li><li class="depth-3"><a href="#アプリにテーブルを追加する必要がある場合">アプリにテーブルを追加する必要がある場合</a></li><li class="depth-3"><a href="#sales-team-member-の場合の主な操作範囲">Sales Team Member の場合の主な操作範囲</a></li><li class="depth-3"><a href="#システムによる強制について">システムによる強制について</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>環境のテナント移行について | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポート チームの島です。 本記事では、Power Platform の Dataverse あり環境を他のテナントに移行するプロセスについてご案内します。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">環境のテナント移行について</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2022-12-28T17:30:00.000Z">2022-12-29</time></span></div><meta data-pagefind-meta="date:2022-12-29"><meta data-pagefind-meta="categories:Power Platform Admin Center, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/">#テナント移行</a><a class="tag-chip" href="/blog/tags/Environment/">#Environment</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポート チームの島です。
+本記事では、Power Platform の Dataverse あり環境を他のテナントに移行するプロセスについてご案内します。</p>
+<!-- more -->
+<h2 id="概要">概要</h2>
+<p>Power Platform では、複数テナントの統合や企業組織の変更などに対応するため、環境のテナント移行をサポートしています。
+テナント移行は運用影響の大きい処理であり、また <strong>リハーサル日程も含めた形で事前に移行スケジュールを計画いただく</strong> ことを弊社として強く推奨しております。
+そのため計画段階でお役に立てるよう、移行全体の流れやよくいただくご質問についてご案内します。</p>
+<p>なお記事の前提として、以下の点についてご留意ください。</p>
+<ul>
+<li>本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。
+特にテナント移行は環境のダウンタイムを伴う運用影響の大きい処理ですので、確実に移行を完遂するため、記載内容についてはお手元でのご検証や弊社への問合せなどでもご確認ください。</li>
+<li>最新情報につきましては、以下の公開情報もご参照ください。
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/move-environment-tenant">テナントからテナントへの移行</a></li>
+<li>テナント移行は Dataverse あり環境が対象です。Dataverse なしの環境についてはテナント移行の実施できませんので、Dataverse なしの環境に含まれるキャンバス アプリや Power Automate などの移行方法につきましては、各製品の公開情報をご参照ください。</li>
+</ul>
+<ol>
+<li><a href="#anchor-whole-process">移行の流れ</a></li>
+<li><a href="#anchor-QA">よくいただくご質問</a></li>
+</ol>
+<p><a id="anchor-whole-process"></a></p>
+<h2 id="1-移行の流れ">1. 移行の流れ</h2>
+<p>テナント移行は以下の流れで実施します。</p>
+<ol>
+<li>(お客様) 移行対象の本番環境を直近でコピーした環境について、リハーサル移行用のお問合せを起票いただきます。</li>
+<li>(お客様) テナント移行の事前準備を進めていただきます。</li>
+<li>(お客様) ユーザー マッピング ファイルをご提供いただきます。</li>
+<li>(弊社) ユーザー マッピング ファイルの検証を実施します。</li>
+<li>(弊社) 日程調整の上、テナント移行を実施します。</li>
+<li>(お客様・弊社) 1 ～ 5 のプロセスにて、リハーサル後の移行環境の動作に問題がなかった場合には、本番環境に対して 1 ～ 5 のプロセスを実施します。</li>
+</ol>
+<h3 id="1-1-お問合せの起票について">1-1. お問合せの起票について</h3>
+<p>本番環境をコピーしたリハーサル環境をご用意いただいた上で、移行対象の環境ごとに、テナント移行を希望いただいている旨をご連絡ください。
+お問合せ起票時に、以下の情報をお寄せください。</p>
+<ul>
+<li>移行対象環境の環境 URL</li>
+<li>移行先のテナント ID ※<a href="https://learn.microsoft.com/ja-jp/sharepoint/find-your-office-365-tenant-id">ご確認方法</a></li>
+<li>移行先テナントで環境にセキュリティ グループを割り当てる場合、セキュリティ グループの Microsoft Entra ID (旧 Azure Active Directory) の Object ID</li>
+<li>移行実施をご希望の日時</li>
+</ul>
+<p>なお、移行日時をご指定いただく場合には、実施の 1 週間前までにお問合せにて日時をお知らせください。</p>
+<h3 id="1-2-テナント移行の事前準備について">1-2. テナント移行の事前準備について</h3>
+<p>以下の項目について対応を実施してください。</p>
+<h4 id="1-2-1-移行先テナントのライセンスについて">1-2-1. 移行先テナントのライセンスについて</h4>
+<p>移行先テナントで、事前にユーザーに環境の利用権を有する Power Platform ライセンスを割り当ててください。
+またテナント単位のライセンスや Power Apps per app ライセンスをお使いの場合など、ユーザーに割り当てるライセンスがない場合にはお問合せにて個別にご相談ください。</p>
+<h4 id="1-2-2-移行先テナントの容量について">1-2-2. 移行先テナントの容量について</h4>
+<p>移行先テナントにて、移行対象の環境と同等以上の Power Platform テナントの空き容量を確保してください。
+もしやむを得ず空き容量の確保が難しい場合には、お問合せにて個別にご相談ください。</p>
+<p><a id="anchor-unsupported-components"></a></p>
+<h4 id="1-2-3-事前準備が必要なコンポーネントについて">1-2-3. 事前準備が必要なコンポーネントについて</h4>
+<p>テナント移行にあたって事前準備を実施いただく必要のあるコンポーネントがあります。
+各コンポーネントについて、環境上での利用有無をご確認いただき、利用いただいている場合には事前準備を実施してください。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/move-environment-tenant?tabs=image#confirm-if-any-of-the-solutions-below-are-installed-in-the-environments-to-be-migrated-as-these-may-require-additional-steps-either-from-you-or-support">ご参考 : 対象コンポーネントについて</a></li>
+</ul>
+<p>なお上記のコンポーネントの中には、キャンバス アプリや Power Automate など、<strong>事前に対応しなかった場合は移行されず、失われる機能</strong> が複数あります。
+そのため対象機能については、移行後に正しく動作するかをリハーサルにて必ずご確認ください。</p>
+<h4 id="1-2-4-ユーザー-systemuser-テーブルのプラグインについて">1-2-4. ユーザー (SystemUser) テーブルのプラグインについて</h4>
+<p>ユーザー (SystemUser) テーブルに対してプラグインを実装いただいている場合、当該プラグインが動作することでユーザー マッピング時に想定しない処理が発生する可能性があります。
+そのため、移行前にユーザー テーブルのプラグインを無効化してください。</p>
+<h3 id="1-3-ユーザー-マッピング-ファイルのご提供について">1-3. ユーザー マッピング ファイルのご提供について</h3>
+<p>ユーザー マッピング ファイルは、テナント移行において移行元テナントのユーザーと移行先テナントのユーザーを紐づける定義であり、以下のフォーマットで記述された CSV ファイルです (UPN はユーザー プリンシパル名の略です)。
+「<em>移行元テナントのユーザーの UPN,移行先テナントのユーザーの UPN</em>」</p>
+<p>例えば contoso.com テナントから fabrikam.com テナントへ移行を行い、ユーザー XXX および YYY の 2 名のマッピングを行う場合、ユーザー マッピング ファイルは以下のように記述されます。
+<em><code>XXX@contoso.com,XXX@fabrikam.com</code></em>
+<em><code>YYY@contoso.com,YYY@fabrikam.com</code></em></p>
+<p>そのため、以下の手順に従ってユーザー マッピング ファイルを作成し、お問合せ内でご提供ください。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/move-environment-tenant?tabs=image#steps-to-create-the-mapping-file">ご参考 : マッピング ファイルを作成するステップ</a></li>
+</ul>
+<p>なお、ユーザー マッピング ファイルの内容に起因してテナント移行が失敗する事例が多くあります。
+そのため、<strong>リハーサル移行であっても極力本番移行と同一のユーザー マッピング ファイル</strong> をご提供ください。
+本番移行まで期間が空くなどにより同一ファイルのご提供が難しい場合には、観点を分けての複数回のリハーサル実施も承っております。</p>
+<h3 id="1-4-ユーザー-マッピング-ファイルの検証について">1-4. ユーザー マッピング ファイルの検証について</h3>
+<p>ユーザー マッピング ファイルをご提供いただいた後、弊社にてファイルの内容をもとに、ユーザーの存在有無やライセンス状況の確認を行います。
+問題があった場合にはお問合せ内でその旨をご連絡します。
+問題がない場合には、調整させていただいた日時をもとに、テナント移行の実施を手配します。</p>
+<h3 id="1-5-テナント移行の実施について">1-5. テナント移行の実施について</h3>
+<p>いただいた情報をもとに、弊社データセンター部門にてテナント移行を実施します。
+テナント移行の実施中は環境にアクセスできなくなりますのでご注意ください。
+移行完了後、技術サポートから窓口営業時間内に移行結果をご連絡します。</p>
+<h3 id="1-6-本番移行の実施について">1-6. 本番移行の実施について</h3>
+<p>弊社では、本番環境をテナント移行する場合、移行が適切に行えることを確認するために必ずテスト環境での事前リハーサルをお願いしております。
+必ず 1 ～ 5 の手順にてリハーサル結果が問題ないことを確認の上で、本番環境の移行をご依頼ください。
+特に <a href="#anchor-unsupported-components">1-2-3</a> の通り、移行にあたって追加対応が必要なコンポーネントにつきましては、必ずリハーサル後に動作をご確認ください。</p>
+<p>本番移行にあたっては、リハーサルを実施した際のお問合せ番号を併記の上、改めてお問合せを起票いただけますと幸いです。</p>
+<p><a id="anchor-QA"></a></p>
+<h2 id="2-よくいただくご質問">2. よくいただくご質問</h2>
+<h3 id="2-1-テナント移行前後で変更される環境情報はあるか">2-1. テナント移行前後で変更される環境情報はあるか</h3>
+<p>以下の項目については変更や影響がありますので、ご留意ください。</p>
+<ul>
+<li><a href="#anchor-unsupported-components">事前準備が必要なコンポーネント</a>には移行されないものがあります。</li>
+<li>ユーザー マッピングに伴い、UPN や氏名などのユーザー情報が新テナントの Microsoft Entra ID の内容に置き換わります。</li>
+</ul>
+<p>以下の項目は変化しません。</p>
+<ul>
+<li>環境の URL ※環境を別リージョンに移行する場合を除く</li>
+<li>環境の組織 ID</li>
+<li>モデル駆動型アプリの内容や構成</li>
+<li>関連付けやレコードの所有権情報、セキュリティ ロール情報などを含む Dataverse のすべてのデータ</li>
+</ul>
+<h3 id="2-2-移行の所要時間はどの程度か">2-2. 移行の所要時間はどの程度か</h3>
+<p>移行の所要時間は、クラウド リソースの利用状況やネットワーク状況に依存します。
+そのため移行時間を事前にお見積りすることはできませんが、通常では数時間程度の所要時間をいただいております。
+詳細な移行時間につきましては、リハーサル移行の実績を目安としていただけますと幸いです。</p>
+<h3 id="2-3-夜間や休日の移行を希望するがmicrosoft-側でどのような支援体制が可能か">2-3. 夜間や休日の移行を希望するが、Microsoft 側でどのような支援体制が可能か</h3>
+<p>弊社技術サポートでは、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/support-overview#what-hours-are-considered-local-business-hours-for-support">技術サポートの営業時間</a>内でのご支援を承っております。
+そのため夜間や休日に移行を実施する場合には、営業時間内での技術サポートからの完了報告ができませんので、技術サポートからは翌営業日の営業時間に実施結果をご報告します。
+恐れ入りますが、サポート契約上の制限事項として、ご理解をお願いします。</p>
+<p>夜間や休日帯の移行に際し、弊社からのご連絡前に結果を確認されたい場合には、移行が完了したと考えられる時間帯以降に、環境がアクセス可能であることや環境の管理モードが無効となっていることをご確認ください。</p>
+<h3 id="2-4-移行が失敗した場合の対応について">2-4. 移行が失敗した場合の対応について</h3>
+<p>移行が万が一失敗した場合には、以下の対応を行います。</p>
+<ul>
+<li>
+<p>テナントの移行処理自体が失敗した場合
+弊社側で、自動で処理のロールバックを行います。</p>
+</li>
+<li>
+<p>ユーザー マッピングが一部ユーザーのライセンス不足などにより失敗した場合
+テナント移行の自動ロールバックは行いません。そのため環境の移行自体は完了し、ユーザー マッピングのみが完了していない状態となります。
+この場合には、失敗した原因ごとに、ライセンス付与やユーザー マッピング ファイルの修正など、発生事象に応じたご対応をお願いします。</p>
+</li>
+</ul>
+<p>また、特に本番環境の移行が万が一失敗し、これにより広範な業務停止などの重大な影響が発生した場合には、緊急度重大のお問合せを起票いただくことで、事象回避を目的とした 24 時間体制でご支援できる場合があります。</p>
+<h3 id="2-5-ユーザー-マッピング後のユーザー情報はどのように更新されるか">2-5. ユーザー マッピング後のユーザー情報はどのように更新されるか</h3>
+<p>ユーザー マッピング処理では、環境のユーザー情報のうち、UPN など Microsoft Entra ID との連携に直接関わる部分の書き換えを行います。
+これにより、移行完了後のユーザーは新テナントの Microsoft Entra ID と同期されるようになります。
+したがって、その後は通常のユーザー同期機構により、ユーザー情報 (氏名や状態など) の書き換えが追加で行われます。</p>
+<p>そのため移行後のユーザー状況が意図したものとなっていない場合、ユーザー同期機構の正常な動きに事象が起因する可能性がございますので、一度 Power Platform 管理センターからユーザーを再度追加するなどし、同期内容をご検証いただけますと幸いです。
+よくいただくご質問として、Office 365 ライセンスのみをお持ちのユーザーについて、ユーザー マッピング後に一時的に状態が無効となるケースがあります。
+これは当該ユーザーがライセンス要件上、環境に自動で追加されないためです。
+本挙動は通常環境にユーザーを追加いただく際にも発生する正常なものであり、ユーザーの環境利用には影響しません。</p>
+<ul>
+<li>ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/create-users#categories-of-users-not-added-automatically-in-dataverse">Dataverse に自動的に追加されないユーザーのカテゴリ</a></li>
+</ul>
+<h2 id="最後に">最後に</h2>
+<p>本記事がテナント移行をご検討いただいている皆様のお役に立てましたら幸いです。
+ご不明な点などがありましたら、弊社サポート一同でお待ちしておりますので、ぜひお気軽にお問合せください。</p></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/environment-tenant-to-tenant-migration.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E7%92%B0%E5%A2%83%E3%81%AE%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T01:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-expired-subscription-lifecycle/"><span class="related-meta"><time datetime="2026-04-16T12:00:00.000Z">2026-04-16</time><span>· Power Platform Admin Center</span></span><span class="related-title">サブスクリプション期限切れ時の Power Platform 環境の無効化・削除フロー</span></a></li><li><a class="related-item" href="/blog/dataverse/user-settings-change-by-admin/"><span class="related-meta"><time datetime="2023-08-23T12:00:00.000Z">2023-08-23</time><span>· Power Platform Admin Center</span></span><span class="related-title">ユーザーの個人設定を管理者が変更する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#1-移行の流れ">1. 移行の流れ</a></li><li class="depth-3"><a href="#1-1-お問合せの起票について">1-1. お問合せの起票について</a></li><li class="depth-3"><a href="#1-2-テナント移行の事前準備について">1-2. テナント移行の事前準備について</a></li><li class="depth-3"><a href="#1-3-ユーザー-マッピング-ファイルのご提供について">1-3. ユーザー マッピング ファイルのご提供について</a></li><li class="depth-3"><a href="#1-4-ユーザー-マッピング-ファイルの検証について">1-4. ユーザー マッピング ファイルの検証について</a></li><li class="depth-3"><a href="#1-5-テナント移行の実施について">1-5. テナント移行の実施について</a></li><li class="depth-3"><a href="#1-6-本番移行の実施について">1-6. 本番移行の実施について</a></li><li class="depth-2"><a href="#2-よくいただくご質問">2. よくいただくご質問</a></li><li class="depth-3"><a href="#2-1-テナント移行前後で変更される環境情報はあるか">2-1. テナント移行前後で変更される環境情報はあるか</a></li><li class="depth-3"><a href="#2-2-移行の所要時間はどの程度か">2-2. 移行の所要時間はどの程度か</a></li><li class="depth-3"><a href="#2-3-夜間や休日の移行を希望するがmicrosoft-側でどのような支援体制が可能か">2-3. 夜間や休日の移行を希望するが、Microsoft 側でどのような支援体制が可能か</a></li><li class="depth-3"><a href="#2-4-移行が失敗した場合の対応について">2-4. 移行が失敗した場合の対応について</a></li><li class="depth-3"><a href="#2-5-ユーザー-マッピング後のユーザー情報はどのように更新されるか">2-5. ユーザー マッピング後のユーザー情報はどのように更新されるか</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

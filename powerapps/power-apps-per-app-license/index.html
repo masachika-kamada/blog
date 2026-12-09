@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>アプリごとの Power Apps プラン (per app plan) ライセンスについて | Japan Dynamics CRM &amp; Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートの山田です。 今回は、アプリごとの Power Apps プラン (per app plan) ライセンスについて、下記項目の順にご説明いたします。 1. 前提 2. アプリごとの Power Apps プランライセンスとは 3. ライセンスに含まれる Power Au…"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=optional"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.MzUDkFF8.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Dynamics CRM &amp; Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">20</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">23</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore><a href="/blog/">トップ</a><span>/</span><a href="/blog/categories/Power%20Apps/">Power Apps</a></nav><header class="article-header"><h1 class="article-title" data-pagefind-meta="title">アプリごとの Power Apps プラン (per app plan) ライセンスについて</h1><div class="article-dates" data-pagefind-ignore><span>公開: <time datetime="2022-11-18T12:00:00.000Z">2022-11-18</time></span></div><meta data-pagefind-meta="date:2022-11-18"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/License/">#License</a></div></header><div class="disclaimer-box" data-pagefind-ignore>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</div><div class="prose"><p>こんにちは、Power Platform サポートの山田です。<br>
+今回は、アプリごとの Power Apps プラン (per app plan) ライセンスについて、下記項目の順にご説明いたします。</p>
+<ol>
+<li>前提</li>
+<li>アプリごとの Power Apps プランライセンスとは</li>
+<li>ライセンスに含まれる Power Automate の使用権</li>
+<li>ライセンス割り当て方法</li>
+<li>ライセンス割り当て可能なユーザー</li>
+<li>ライセンスを割り当て解除するには</li>
+<li>レポート機能について</li>
+<li>従量課金プランについて<br>
+<br><br></li>
+</ol>
+<!-- more --> 
+<h2 id="1-前提">1. 前提</h2>
+<p>キャンバス アプリについては、アプリを実行する際に、実行するユーザーに有効なライセンスが必要となります。
+<br><br>
+そのため、有償版のライセンスがないユーザーでも、有償機能を含むアプリの作成は可能でございます。<br>
+有償機能を含むアプリを実行する場合、実行する際に、対象ユーザーに有償版のライセンスの付与が必要となります。
+<br><br>
+必要なライセンスは、アプリのライセンスの種類で確認が可能でございます。
+<br><br>
+※下記いずれかの場合、アプリのライセンス種類が「プレミアム」になります。</p>
+<ul>
+<li>アプリ内で有償機能を利用している</li>
+<li>アプリからフローを呼び出している場合、フロー内で有償機能を利用している</li>
+</ul>
+<p>その場合には、アプリを実行するユーザー全員に Power Apps の有償ライセンスが必要となります。
+<br><br>
+アプリのライセンス種類の確認方法については、下記公開情報をご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/license-designation#check-app-license-designation-from-app-settings">アプリのライセンス指定の確認方法 </a><br>
+<br><br></p>
+<h2 id="2-アプリごとの-power-apps-プランライセンスとは">2. アプリごとの Power Apps プランライセンスとは</h2>
+<p>Power Apps の全ての機能を利用可能でございます。<br>
+1 ライセンスで 1 ユーザーが 1 アプリを利用可能でございます。
+<br><br>
+実行したいアプリが複数ある場合には、実行したいアプリ数分のライセンスが必要となります。<br>
+1 つのアプリを複数ユーザーが実行したい場合、実行するユーザー数分のライセンスが必要となります。
+<br><br>
+詳細については下記公開情報、ライセンスガイドをご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/about-powerapps-perapp">アプリごとの Power Apps プランについて</a><br>
+<a href="https://aka.ms/pplicjp">Power Platform ライセンス ガイド </a><br>
+※PDF ファイルがダウンロードされます。
+<br><br></p>
+<p>　</p>
+<h2 id="3-アプリごとの-power-apps-プランライセンスに含まれる-power-automate-の使用権">3. アプリごとの Power Apps プランライセンスに含まれる Power Automate の使用権</h2>
+<p>アプリのコンテキスト内であればプレミアムコネクタを含むフローの利用が可能でございます。
+<br><br>
+アプリのコンテキスト内とは、下記トリガーのフローを指します。</p>
+<ol>
+<li>Power Apps トリガーのフロー</li>
+<li>Power Apps (V2) トリガーのフロー</li>
+<li>スケジュールトリガーでアプリ内のデータソースを操作するためのフロー</li>
+<li>自動トリガーでアプリ内のデータソースを操作するためのフロー</li>
+<li>手動トリガーでアプリ内のデータソースを操作するためのフロー</li>
+</ol>
+<p>ただし、アプリごとの Power Apps プランライセンスのみ付与の場合、現状の動作制限として、上記 3, 4, 5 のフローかつプレミアム コネクタを含むフローを作成することはできません。<br>
+フローが作成可能な Power Apps の試用版ライセンスを取得する必要がございます。<br>
+<br><br></p>
+<h2 id="4アプリごとの-power-apps-プランライセンス割り当て方法--">4.アプリごとの Power Apps プランライセンス割り当て方法  　</h2>
+<p>環境にライセンス割り当て　→　アプリに割り当て　→　ユーザーにアプリ共有　というイメージとなります。</p>
+<ol>
+<li>Power Platform管理センターから、該当の環境に対してパスを割り当てます。    リソース > 容量 > アドオン > パス割り当て対象の環境のペンマーク > アプリのパス  <img src="/blog/powerapps/power-apps-per-app-license/assign-to-envs.png" alt="" loading="lazy"></li>
+<li>Power Apps ポータルサイトにて対象アプリの「アプリ パスごとの自動割り当て」(または「アプリごとのライセンス」) を「オン」に変更します。<br>
+　1 で対象環境にパスの割り当てがされていない場合、その環境下でアプリに対して「アプリ パスごとの自動割り当て」が設定出来ません。<br>
+　パスの設定が per app プランでアプリを共有するための前提の設定となります。</li>
+</ol>
+<p>　アプリ > 対象アプリを選択 > 設定 > 「アプリパスごとの自動割り当て」(または「アプリごとのライセンス」)<br>
+　<img src="/blog/powerapps/power-apps-per-app-license/assign-to-apps.png" alt="" loading="lazy"><br>
+　<img src="/blog/powerapps/power-apps-per-app-license/assign-to-apps2.png" alt="" loading="lazy"></p>
+<p>　※環境にアプリごとの Power Apps プランライセンスのパスを割り当てている場合、2020 年 10 月 1 日以降に作成したアプリについては、自動にオンとなります。<br>
+　※アプリの設定は、対象アプリにおける下記のユーザーの場合に、設定可能でございます。<br>
+　・作成者<br>
+　・共同所有者</p>
+<ol start="3">
+<li>「アプリ パスごとの自動割り当て」(または「アプリごとのライセンス」) を有効化後、<br>
+対象のユーザーに対してアプリを共有することで、 共有されたユーザーに対して Power Apps per app plan が自動的に有効となります。<br>
+アプリ共有方法は下記公開情報をご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/share-app">キャンバス アプリを組織と共有する</a><br>
+<br><br>
+　　</li>
+</ol>
+<h2 id="5-アプリごとの-power-apps-プランライセンス割り当て可能なユーザー">5. アプリごとの Power Apps プランライセンス割り当て可能なユーザー</h2>
+<p>下記より設定いただけます。<br>
+Power Platform 管理センター > 設定 > アドオン容量の割り当て<br>
+<img src="/blog/powerapps/power-apps-per-app-license/who-can-assign.png" alt="" loading="lazy">
+<br><br>
+「任意の環境管理者」の場合、対象環境において「システム管理者 (System Administrator)」のセキュリティロールが
+割り当てられているユーザーが割り当てが可能でございます。
+<br><br>
+「特定の管理者のみ」の場合、下記 3 種の管理者ユーザーが割り当て可能でございます。</p>
+<ul>
+<li>グローバル管理者</li>
+<li>Dynamics 365 管理者</li>
+<li>Power Platform 管理者</li>
+</ul>
+<p>詳細については下記公開情報をご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-add-on?WT.mc_id=ppac_inproduct_settings#control-who-can-allocate-add-on-capacity">アドオン容量を割り当てることができるコントロール</a><br>
+<br><br></p>
+<h2 id="6-アプリごとの-power-apps-プランライセンス割り当て解除するには">6. アプリごとの Power Apps プランライセンス割り当て解除するには</h2>
+<p>下記いずれかをご実行ください。</p>
+<ul>
+<li>アプリの共有を停止</li>
+<li>環境に割り当てるパスを解除 (0 にする)</li>
+</ul>
+<p><br><br></p>
+<h2 id="7-レポート機能について">7. レポート機能について</h2>
+<p>各種管理センターなどからユーザーに対してアプリごとの Power Apps プランライセンスが割り当てられたことを確認できる機能として、現段階ではプレビュー版となりますが、レポート機能 (プレビュー版) について以下にご案内いたします。</p>
+<p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/view-license-consumption-issues">Power Appsのライセンス使用量を表示する (プレビュー)</a></p>
+<p>プレビュー機能の詳細や使用条件については、下記の公開情報をご参照ください。
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/what-are-preview-features-how-do-i-enable-them">プレビュー機能とは何ですか、また、有効にするにはどうすればよいですか?</a></p>
+<p>アプリごとの Power Apps プランライセンスの使用レポート機能は現在開発中となっております。<br>
+下記公開情報にて最新情報を記載しておりますので、ご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/about-powerapps-perapp#when-will-i-be-able-to-see-the-list-of-users-who-are-using-the-power-apps-per-app-license">アプリ ライセンスごとの Power Apps を使用しているユーザー リストを見ることができますか?</a><br>
+<br>
+レポート機能がプレビュー状態のため、現状ではライセンスを消費する制御も一部未実装となっております。</p>
+<ol>
+<li>環境にライセンスを割り当てる</li>
+<li>該当のアプリの設定で「アプリごとのライセンス」をオンにする</li>
+<li>アプリをユーザーに共有する</li>
+</ol>
+<p>上記の 1, 2, 3 を満たす場合、環境に割り当てられたパスの数に関わらず、<br>
+アプリが共有されたユーザーは Power Apps per app plan の範囲内でアプリの利用が可能となります。<br>
+※環境に割り当てられたパスの数が3つだとしても、4 人以上のユーザーへの共有、アプリの実行が可能でございます。<br>
+<br>
+実際に環境内でアプリの利用が可能な状態のユーザーの数と、<br>
+割り当てられたアプリのパスの数に差異が生じてしまう場面もあるかと存じますが、<br>
+環境に割り当てられたパスの数と、実際に Power Apps per app plan の利用権でアプリを利用しているユーザーの数を<br>
+お守りいただくようにお客様にはご案内を差し上げている状況でございます。
+<br></p>
+<p>また、今後、数の整合性を取るためのチェック機能が実装される可能性もございますため、<br>
+環境に割り当てられたパスの数と実際に利用するユーザーの数が乖離しないようご運用をいただけますと幸いでございます。<br>
+<br>
+想定される数のパスをご購入いただき、運用をいただけておりましたら、<br>
+弊社としてはライセンス要件上問題ないと考えております。
+<br>
+製品としての制御もございませんので、問題なくご利用いただけますためご安心いただけますと幸いでございます。
+<br><br></p>
+<h2 id="8-従量課金プランについて">8. 従量課金プランについて</h2>
+<p>従量課金のプランがございます。
+詳細については下記公開情報をご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-overview">従量課金制プランの概要</a></p></div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerapps/power-apps-per-app-license.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%82%A2%E3%83%97%E3%83%AA%E3%81%94%E3%81%A8%E3%81%AE%20Power%20Apps%20%E3%83%97%E3%83%A9%E3%83%B3%20(per%20app%20plan)%20%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerapps/About-Trial-License/"><span class="related-meta"><time datetime="2022-05-06T12:00:00.000Z">2022-05-06</time><span>· Power Apps</span></span><span class="related-title">Power Apps 試用版ライセンスについて</span></a></li><li><a class="related-item" href="/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/"><span class="related-meta"><time datetime="2026-10-31T15:00:00.000Z">2026-11-01</time><span>· Power Apps</span></span><span class="related-title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</span></a></li><li><a class="related-item" href="/blog/canvasapp/sharepoint-image-mobile-issue/"><span class="related-meta"><time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time><span>· Power Apps</span></span><span class="related-title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-前提">1. 前提</a></li><li class="depth-2"><a href="#2-アプリごとの-power-apps-プランライセンスとは">2. アプリごとの Power Apps プランライセンスとは</a></li><li class="depth-2"><a href="#3-アプリごとの-power-apps-プランライセンスに含まれる-power-automate-の使用権">3. アプリごとの Power Apps プランライセンスに含まれる Power Automate の使用権</a></li><li class="depth-2"><a href="#4アプリごとの-power-apps-プランライセンス割り当て方法--">4.アプリごとの Power Apps プランライセンス割り当て方法  　</a></li><li class="depth-2"><a href="#5-アプリごとの-power-apps-プランライセンス割り当て可能なユーザー">5. アプリごとの Power Apps プランライセンス割り当て可能なユーザー</a></li><li class="depth-2"><a href="#6-アプリごとの-power-apps-プランライセンス割り当て解除するには">6. アプリごとの Power Apps プランライセンス割り当て解除するには</a></li><li class="depth-2"><a href="#7-レポート機能について">7. レポート機能について</a></li><li class="depth-2"><a href="#8-従量課金プランについて">8. 従量課金プランについて</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>
