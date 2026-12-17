@@ -46,6 +46,27 @@
 
 Pull Request が `master` にマージされると、GitHub Actions でビルドされサイトに自動で公開されます。
 
+## 資料採取ガイドを追加・更新する
+
+サポートへお問い合わせいただく際に採取してもらう資料の手順は、ブログ記事とは別に、`/collect/` で公開します。日付やカテゴリは使わず、「最終更新」を鮮度の目安にします。
+
+1. `articles/collect/<製品フォルダー>/<トピック>.md` に Markdown ファイルを置きます。フォルダー名とファイル名は kebab-case にします (例: `articles/collect/power-automate/collect-flow-run-history.md`)。
+   - 製品フォルダーは、[`blog.config.mjs`](blog.config.mjs) の `collect.products` に表示名を登録します。登録しなくても公開できますが、フォルダー名がそのまま表示されます。
+   - 画像は、ブログ記事と同じく、記事と同じ名前のフォルダーに置いて相対パスで参照します。
+2. ファイルの先頭 (front matter) は次の形で書きます。`description` と `updated` は必須です。手順を直したら `updated` も更新してください。
+
+   ```markdown
+   ---
+   title: 手順のタイトル
+   description: 何を採取する手順か (一覧や検索結果に表示されます)
+   updated: 2026-12-18
+   symptoms:
+     - 症状 1 (任意。一覧での絞り込みと検索に使われます)
+   ---
+   ```
+
+3. Pull Request では、ファイル名の kebab-case のみがチェックされます (`date`、`tags`、`categories` は不要です)。
+
 ## ローカルでプレビューする
 
 Node.js (v24 推奨。CI でも v24 を使用) が必要です。Docker は不要です。

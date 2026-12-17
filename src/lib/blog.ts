@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '../../blog.config.mjs';
 
 export type ArticleEntry = CollectionEntry<'articles'>;
+export type CollectEntry = CollectionEntry<'collect'>;
 
 export { siteConfig };
 export const SITE_URL = siteConfig.siteUrl;
@@ -17,6 +18,7 @@ export const PORTAL_CONFIG = siteConfig.portal;
 export const SEARCH_PLACEHOLDER = siteConfig.searchPlaceholder;
 export const POSTS_PER_PAGE = siteConfig.postsPerPage;
 export const ROOT_CATEGORY_ORDER: string[][] = siteConfig.categoryOrder;
+export const COLLECT_CONFIG = siteConfig.collect;
 
 export function url(path = ''): string {
   const base = (import.meta.env.BASE_URL || '/blog').replace(/\/$/, '');
@@ -35,6 +37,77 @@ export function categoryUrl(segments: string[]): string {
 
 export function tagUrl(tag: string): string {
   return url(`tags/${encodeURIComponent(tag)}/`);
+}
+
+export function collectUrl(...segments: string[]): string {
+  return url(['collect', ...segments].join('/') + '/');
+}
+
+export interface CollectProduct {
+  slug: string;
+  label: string;
+  description?: string;
+  entries: CollectEntry[];
+}
+
+export function getCollectProductSlug(entry: CollectEntry): string {
+  return entry.id.split('/')[0];
+}
+
+/**
+ * Load all collection guides, newest `updated` first.
+ * Entries must live at articles/collect/<product>/<topic>.md so the URL stays /collect/<product>/<topic>/.
+ */
+export async function getAllCollectEntries(): Promise<CollectEntry[]> {
+  const entries = await getCollection('collect');
+  for (const entry of entries) {
+    if (entry.id.split('/').length !== 2) {
+      throw new Error(
+        `articles/collect/${entry.id}.md は articles/collect/<製品スラッグ>/<トピック>.md の形式で配置してください。`
+      );
+    }
+  }
+  return entries.sort((a, b) => {
+    const diff = b.data.updated.getTime() - a.data.updated.getTime();
+    if (diff !== 0) return diff;
+    return a.id.localeCompare(b.id);
+  });
+}
+
+/**
+ * Group entries by product folder. Configured products come first in config order,
+ * unknown folders follow alphabetically using the folder name as the label.
+ */
+export function groupCollectByProduct(entries: CollectEntry[]): CollectProduct[] {
+  const bySlug = new Map<string, CollectEntry[]>();
+  for (const entry of entries) {
+    const slug = getCollectProductSlug(entry);
+    if (!bySlug.has(slug)) bySlug.set(slug, []);
+    bySlug.get(slug)!.push(entry);
+  }
+
+  const configured = COLLECT_CONFIG.products as Array<{
+    slug: string;
+    label: string;
+    description?: string;
+  }>;
+  const result: CollectProduct[] = [];
+  for (const product of configured) {
+    const items = bySlug.get(product.slug);
+    if (items) {
+      result.push({ ...product, entries: items });
+      bySlug.delete(product.slug);
+    }
+  }
+  for (const slug of Array.from(bySlug.keys()).sort()) {
+    result.push({ slug, label: slug, entries: bySlug.get(slug)! });
+  }
+  return result;
+}
+
+export function getCollectProductLabel(slug: string): string {
+  const configured = COLLECT_CONFIG.products as Array<{ slug: string; label: string }>;
+  return configured.find((p) => p.slug === slug)?.label ?? slug;
 }
 
 export function formatDate(date: Date): string {

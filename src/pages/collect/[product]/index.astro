@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CollectItem from '../../../components/CollectItem.astro';
+import {
+  COLLECT_CONFIG,
+  collectUrl,
+  getAllCollectEntries,
+  groupCollectByProduct,
+  type CollectProduct,
+} from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const entries = await getAllCollectEntries();
+  return groupCollectByProduct(entries).map((product) => ({
+    params: { product: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: CollectProduct;
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout
+  title={`${product.label} の資料採取`}
+  description={product.description || `${product.label} の資料採取手順の一覧です。`}
+>
+  <section class="intro-band" data-pagefind-ignore>
+    <div class="container narrow">
+      <p class="back-link">
+        <a href={collectUrl()}>{COLLECT_CONFIG.title}</a>
+      </p>
+      <h1 class="intro-title">{product.label}</h1>
+      {product.description && <p class="intro-subtitle">{product.description}</p>}
+    </div>
+  </section>
+
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <div class="feed-list">
+      {product.entries.map((entry) => <CollectItem entry={entry} showProduct={false} />)}
+    </div>
+  </main>
+</BaseLayout>

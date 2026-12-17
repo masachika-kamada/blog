@@ -2,6 +2,9 @@
 import {
   buildCategoryTree,
   categoryUrl,
+  COLLECT_CONFIG,
+  collectUrl,
+  getAllCollectEntries,
   getAllPosts,
   PORTAL_CONFIG,
   SITE_HEADER_TITLE,
@@ -11,6 +14,8 @@ import {
 
 const allPosts = await getAllPosts();
 const categories = buildCategoryTree(allPosts);
+const hasCollect = (await getAllCollectEntries()).length > 0;
+const isCollectPage = Astro.url.pathname.startsWith(collectUrl());
 ---
 
 <header class="site-header" data-pagefind-ignore>
@@ -63,6 +68,18 @@ const categories = buildCategoryTree(allPosts);
           </div>
         </div>
       </div>
+
+      {
+        hasCollect && (
+          <a
+            class="header-nav-link"
+            href={collectUrl()}
+            aria-current={isCollectPage ? 'page' : undefined}
+          >
+            {COLLECT_CONFIG.headerLabel}
+          </a>
+        )
+      }
     </div>
 
     <div class="header-right">

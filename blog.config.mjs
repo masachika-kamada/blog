@@ -37,6 +37,31 @@ export const siteConfig = {
   /** 1 ページあたりの表示記事数 */
   postsPerPage: 12,
 
+  /**
+   * 資料採取ガイド（/collect/）の設定
+   * 記事は articles/collect/<製品スラッグ>/<トピック>.md に置く（日付やカテゴリは不要）
+   */
+  collect: {
+    title: '資料採取ガイド',
+    headerLabel: '資料採取',
+    subtitle:
+      'サポートへお問い合わせいただく際に、あらかじめ資料 (ログ) を採取していただくと、調査を迅速に開始できます。本ページでは、製品ごとの資料の採取手順を紹介しています。',
+    /** 表示順を兼ねる。ここに無いフォルダーも、スラッグ名のまま末尾に表示される */
+    products: [
+      {
+        slug: 'common',
+        label: '共通',
+        description: 'ブラウザーのログなど、製品を問わず使う採取手順',
+      },
+      { slug: 'power-apps', label: 'Power Apps' },
+      { slug: 'power-automate', label: 'Power Automate' },
+      { slug: 'dataverse', label: 'Dataverse' },
+      { slug: 'copilot-studio', label: 'Microsoft Copilot Studio' },
+      { slug: 'power-pages', label: 'Power Pages' },
+      { slug: 'dynamics-365', label: 'Dynamics 365' },
+    ],
+  },
+
   /** チームごとのキーカラー設定（ライト／ダーク） */
   theme: {
     light: {

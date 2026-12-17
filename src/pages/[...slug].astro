@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import ArticleEnhancements from '../components/ArticleEnhancements.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   articleUrl,
@@ -211,90 +212,5 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
     </div>
   </main>
 
-  <script is:inline>
-    (function () {
-      // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
-      const linkSvg =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
-      const checkSvg =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
-
-      document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach((heading) => {
-        const a = document.createElement('a');
-        a.className = 'heading-anchor';
-        a.href = `#${heading.id}`;
-        a.setAttribute('aria-label', 'このセクションへのリンクをコピー');
-        a.title = 'このセクションへのリンクをコピー';
-        a.innerHTML = linkSvg;
-        a.addEventListener('click', () => {
-          const shareUrl = `${window.location.origin}${window.location.pathname}#${heading.id}`;
-          navigator.clipboard?.writeText(shareUrl).then(() => {
-            a.innerHTML = checkSvg;
-            a.classList.add('copied');
-            setTimeout(() => {
-              a.innerHTML = linkSvg;
-              a.classList.remove('copied');
-            }, 1500);
-          }).catch(() => {});
-        });
-        heading.prepend(a);
-      });
-
-      // Add Copy buttons to code blocks
-      document.querySelectorAll('.prose pre').forEach((pre) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'code-copy-btn';
-        btn.textContent = 'コピー';
-        btn.addEventListener('click', async () => {
-          const code = pre.querySelector('code')?.innerText || pre.innerText;
-          try {
-            await navigator.clipboard.writeText(code);
-            btn.textContent = 'コピー済み ✓';
-            setTimeout(() => (btn.textContent = 'コピー'), 1800);
-          } catch {
-            btn.textContent = '失敗';
-          }
-        });
-        pre.appendChild(btn);
-      });
-
-      // Highlight active TOC heading while scrolling
-      const tocPanel = document.querySelector('.toc-panel');
-      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
-      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
-        const headingEls = tocLinks
-          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
-          .filter(Boolean);
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                let activeLink = null;
-                tocLinks.forEach((a) => {
-                  const isActive = a.getAttribute('href') === `#${entry.target.id}`;
-                  a.classList.toggle('active', isActive);
-                  if (isActive) activeLink = a;
-                });
-                if (tocPanel && activeLink && tocPanel.scrollHeight > tocPanel.clientHeight) {
-                  const panelRect = tocPanel.getBoundingClientRect();
-                  const linkRect = activeLink.getBoundingClientRect();
-                  if (linkRect.top < panelRect.top + 16 || linkRect.bottom > panelRect.bottom - 16) {
-                    tocPanel.scrollTo({
-                      top: activeLink.offsetTop - tocPanel.clientHeight / 2,
-                      behavior: 'smooth',
-                    });
-                  }
-                }
-                break;
-              }
-            }
-          },
-          { rootMargin: '-80px 0px -70% 0px' }
-        );
-        headingEls.forEach((el) => observer.observe(el));
-      }
-    })();
-  </script>
+  <ArticleEnhancements />
 </BaseLayout>

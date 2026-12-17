@@ -1,0 +1,179 @@
+---
+import { render } from 'astro:content';
+import ArticleEnhancements from '../../../components/ArticleEnhancements.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  COLLECT_CONFIG,
+  collectUrl,
+  DISCLAIMER,
+  formatDate,
+  getAllCollectEntries,
+  getCollectProductLabel,
+  getCollectProductSlug,
+  GITHUB_BRANCH,
+  GITHUB_REPO_URL,
+  SITE_URL,
+  type CollectEntry,
+} from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const entries = await getAllCollectEntries();
+  return entries.map((entry) => {
+    const [product, topic] = entry.id.split('/');
+    return {
+      params: { product, topic },
+      props: {
+        entry,
+        relatedEntries: entries
+          .filter((e) => e.id !== entry.id && e.id.startsWith(`${product}/`))
+          .slice(0, 5),
+      },
+    };
+  });
+}
+
+interface Props {
+  entry: CollectEntry;
+  relatedEntries: CollectEntry[];
+}
+
+const { entry, relatedEntries } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const productSlug = getCollectProductSlug(entry);
+const productLabel = getCollectProductLabel(productSlug);
+const h2Count = headings.filter((h) => h.depth === 2).length;
+const tocMaxDepth = h2Count >= 3 ? 2 : 3;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= tocMaxDepth);
+const showToc = entry.data.toc !== false && tocHeadings.length > 0;
+
+const pageUrl = `${SITE_URL.replace(/\/$/, '')}${collectUrl(entry.id)}`;
+const sourcePath = `articles/collect/${entry.id}.md`;
+const githubEditUrl = `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/${sourcePath}`;
+const issueBody = [
+  '<!-- 手順の誤りや、採取できなかった場合などのご意見を、この下にご記入ください。 -->',
+  '<!-- この Issue は公開されます。テナント名やメール アドレスなどの個人情報・機密情報は記載しないでください。個別の技術的なお問い合わせは、サポート窓口をご利用ください。 -->',
+  '',
+  '',
+  '',
+  '---',
+  '',
+  `- 対象ページ: [${entry.data.title}](${pageUrl})`,
+  `- ページのソース: [${sourcePath}](${githubEditUrl})`,
+].join('\n');
+const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent(
+  `資料採取ガイドへのフィードバック: ${entry.data.title}`
+)}&body=${encodeURIComponent(issueBody)}`;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} ogType="article">
+  <main class="container article-page page-main">
+    <div class:list={['article-grid', !showToc && 'no-toc']}>
+      <div>
+        <article class="article-shell">
+          <header class="article-header">
+            <p class="back-link">
+              <a href={collectUrl()}>{COLLECT_CONFIG.title}</a>
+              <span aria-hidden="true"> / </span>
+              <a href={collectUrl(productSlug)}>{productLabel}</a>
+            </p>
+
+            <h1 class="article-title">{entry.data.title}</h1>
+
+            <div class="article-dates">
+              <span>
+                最終更新：<time datetime={entry.data.updated.toISOString()}>
+                  {formatDate(entry.data.updated)}
+                </time>
+              </span>
+            </div>
+
+            {
+              entry.data.symptoms.length > 0 && (
+                <ul class="collect-symptoms" aria-label="対象の症状">
+                  {entry.data.symptoms.map((symptom) => (
+                    <li>{symptom}</li>
+                  ))}
+                </ul>
+              )
+            }
+          </header>
+
+          {
+            showToc && (
+              <details class="mobile-toc">
+                <summary class="mobile-toc-summary">
+                  <span>目次</span>
+                  <svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </summary>
+                <ul class="toc-list">
+                  {tocHeadings.map((h) => (
+                    <li class={`depth-${h.depth}`}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )
+          }
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          <div class="disclaimer-box">{DISCLAIMER}</div>
+
+          <div class="article-footer-actions">
+            <a href={githubEditUrl} target="_blank" rel="noopener noreferrer">
+              GitHub でソースを見る ↗
+            </a>
+            <a href={githubIssueUrl} target="_blank" rel="noopener noreferrer">
+              このページについてフィードバックする ↗
+            </a>
+          </div>
+        </article>
+
+        {
+          relatedEntries.length > 0 && (
+            <section class="related-section" aria-label={`${productLabel} のほかの採取手順`}>
+              <h2 class="related-heading">{productLabel} のほかの採取手順</h2>
+              <ul class="related-list">
+                {relatedEntries.map((item) => (
+                  <li>
+                    <a class="related-item" href={collectUrl(item.id)}>
+                      <span class="related-meta">
+                        <time datetime={item.data.updated.toISOString()}>
+                          最終更新：{formatDate(item.data.updated)}
+                        </time>
+                      </span>
+                      <span class="related-title">{item.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+
+      {
+        showToc && (
+          <aside class="toc-panel" aria-label="目次">
+            <h2 class="widget-title">目次</h2>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </main>
+
+  <ArticleEnhancements />
+</BaseLayout>

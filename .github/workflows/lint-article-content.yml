@@ -93,6 +93,11 @@ jobs:
               continue
             fi
 
+            # articles/collect/ (資料採取ガイド) は日付・タグ・カテゴリを持たないため対象外
+            if [[ "$path" == articles/collect/* ]]; then
+              continue
+            fi
+
             if [[ ! -f "$path" ]]; then
               continue
             fi

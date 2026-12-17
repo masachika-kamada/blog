@@ -1,0 +1,57 @@
+---
+import {
+  collectUrl,
+  formatDate,
+  getCollectProductLabel,
+  getCollectProductSlug,
+  type CollectEntry,
+} from '../lib/blog';
+
+interface Props {
+  entry: CollectEntry;
+  showProduct?: boolean;
+}
+
+const { entry, showProduct = true } = Astro.props;
+const productSlug = getCollectProductSlug(entry);
+const productLabel = getCollectProductLabel(productSlug);
+const searchText = [
+  entry.data.title,
+  entry.data.description,
+  productLabel,
+  ...entry.data.symptoms,
+].join(' ');
+---
+
+<article class="post-item" data-collect-item data-search={searchText}>
+  <div class="post-meta">
+    <time class="post-date" datetime={entry.data.updated.toISOString()}>
+      最終更新：{formatDate(entry.data.updated)}
+    </time>
+    {
+      showProduct && (
+        <div class="post-cats">
+          <a class="cat-label" href={collectUrl(productSlug)}>
+            {productLabel}
+          </a>
+        </div>
+      )
+    }
+  </div>
+
+  <h2 class="post-title">
+    <a href={collectUrl(entry.id)}>{entry.data.title}</a>
+  </h2>
+
+  <p class="post-excerpt">{entry.data.description}</p>
+
+  {
+    entry.data.symptoms.length > 0 && (
+      <ul class="collect-symptoms" aria-label="対象の症状">
+        {entry.data.symptoms.map((symptom) => (
+          <li>{symptom}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>

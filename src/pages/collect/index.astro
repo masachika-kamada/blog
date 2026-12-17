@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CollectItem from '../../components/CollectItem.astro';
+import {
+  COLLECT_CONFIG,
+  collectUrl,
+  getAllCollectEntries,
+  groupCollectByProduct,
+} from '../../lib/blog';
+
+const entries = await getAllCollectEntries();
+const products = groupCollectByProduct(entries);
+---
+
+<BaseLayout title={COLLECT_CONFIG.title} description={COLLECT_CONFIG.subtitle}>
+  <section class="intro-band" data-pagefind-ignore>
+    <div class="container narrow">
+      <h1 class="intro-title">{COLLECT_CONFIG.title}</h1>
+      <p class="intro-subtitle">{COLLECT_CONFIG.subtitle}</p>
+      <ol class="collect-steps">
+        <li><strong>探す</strong>製品や症状から、該当する手順を探します。</li>
+        <li><strong>採取する</strong>各ページの手順に従って、資料を採取します。</li>
+        <li><strong>添付する</strong>サポート リクエストの起票時に、採取した資料を添付します。</li>
+      </ol>
+    </div>
+  </section>
+
+  <main class="container narrow page-main" data-pagefind-ignore>
+    {
+      entries.length === 0 ? (
+        <p class="collect-empty">現在、公開中の採取手順はありません。</p>
+      ) : (
+        <>
+          <section aria-labelledby="collect-products-heading">
+            <h2 class="collect-section-title" id="collect-products-heading">
+              製品から探す
+            </h2>
+            <div class="collect-product-grid">
+              {products.map((product) => (
+                <a class="collect-product-card" href={collectUrl(product.slug)}>
+                  <span class="collect-product-name">{product.label}</span>
+                  {product.description && (
+                    <span class="collect-product-desc">{product.description}</span>
+                  )}
+                  <span class="collect-product-count">{product.entries.length} 件</span>
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="collect-all-heading">
+            <h2 class="collect-section-title" id="collect-all-heading">
+              すべての採取手順
+            </h2>
+            <div class="collect-filter">
+              <input
+                id="collect-filter"
+                class="collect-filter-input"
+                type="search"
+                placeholder="キーワードで絞り込み (例: エラー、遅い、HAR)"
+                aria-label="採取手順をキーワードで絞り込み"
+                autocomplete="off"
+              />
+            </div>
+            <div class="feed-list">
+              {entries.map((entry) => <CollectItem entry={entry} />)}
+            </div>
+            <p id="collect-no-match" class="collect-empty" hidden>
+              該当する採取手順が見つかりません。別のキーワードをお試しください。
+            </p>
+          </section>
+        </>
+      )
+    }
+  </main>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('collect-filter');
+      const noMatch = document.getElementById('collect-no-match');
+      if (!input) return;
+
+      const items = Array.from(document.querySelectorAll('[data-collect-item]'));
+      const normalize = (s) => s.normalize('NFKC').toLowerCase();
+      const texts = items.map((el) => normalize(el.dataset.search || ''));
+
+      input.addEventListener('input', () => {
+        const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+        let shown = 0;
+        items.forEach((el, i) => {
+          const match = terms.every((t) => texts[i].includes(t));
+          el.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (noMatch) noMatch.hidden = shown !== 0;
+      });
+    })();
+  </script>
+</BaseLayout>

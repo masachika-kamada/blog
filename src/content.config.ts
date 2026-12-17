@@ -4,7 +4,8 @@ import { z } from 'astro/zod';
 
 const articles = defineCollection({
   loader: glob({
-    pattern: '**/*.md',
+    // articles/collect/ は資料採取ガイド専用のコレクションで読み込む
+    pattern: ['**/*.md', '!collect/**'],
     base: './articles',
     // Preserve exact filename casing & folder path to keep 100% URL compatibility
     generateId: ({ entry }) => entry.replace(/\.md$/i, ''),
@@ -27,4 +28,20 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+// 資料採取ガイド: 日付やカテゴリを持たず、「最終更新日」を鮮度の目安にする
+const collect = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './articles/collect',
+    generateId: ({ entry }) => entry.replace(/\.md$/i, ''),
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    updated: z.coerce.date(),
+    symptoms: z.array(z.string()).optional().default([]),
+    toc: z.boolean().optional().default(true),
+  }),
+});
+
+export const collections = { articles, collect };
