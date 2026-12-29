@@ -1,63 +1,69 @@
 name: monthly-article-review
 
-# 月に 1 回 (毎月最初の営業日)、更新から時間が経った Dataverse 関連の記事を 1 本選び、
-# 担当者を割り当てた確認用の Issue を作成して、Copilot (blog-writer) に渡す。
+# 毎月最初の営業日に、更新から時間が経った Dataverse 関連の記事を AI (Copilot CLI) がレビューし、
+# 現在の公式情報と矛盾する記事だけを Issue にして、担当者を割り当てる。
+# 問題がなかった記事は、確認済みとして記録するだけで、通知は出さない。
 #
 # 必要な設定:
 #   - Variable ARTICLE_REVIEW_OWNERS : 担当者の GitHub ユーザー名をカンマ区切りで指定する (例: user1,user2,user3)
-#   - Secret   ARTICLE_REVIEW_TOKEN  : Issue の作成と Copilot への割り当てに使うトークン (未設定の場合は GITHUB_TOKEN を使うが、Copilot への割り当ては失敗する可能性が高い)
 #   - Variable ARTICLE_REVIEW_MONTHS : 任意。対象とする経過月数 (既定: 12)
+#   - Variable ARTICLE_REVIEW_BATCH  : 任意。1 回にレビューする記事の本数 (既定: 3)
+#   - Secret   COPILOT_GITHUB_TOKEN  : 任意。個人のリポジトリなど、GITHUB_TOKEN で Copilot CLI を使えない場合に、
+#                                      "Copilot Requests" 権限を持つ個人用アクセス トークンを指定する
 
 on:
   schedule:
-    # 毎月 1～5 日の 9:00 (JST) に起動し、最初の営業日に 1 回だけ Issue を作る
+    # 毎月 1～5 日の 9:00 (JST) に起動し、最初の営業日に 1 回だけ実行する
     - cron: "0 0 1-5 * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "true の場合は、Issue を作らずに候補だけを表示する"
+        description: "true の場合は、Issue を作らずに結果だけを表示する (AI のレビューは実行する)"
         type: boolean
         default: true
 
 permissions:
   contents: read
   issues: write
+  copilot-requests: write
 
 jobs:
-  create-review-issue:
+  review:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Select an article and create a review issue
+      - name: Select candidate articles
+        id: select
         uses: actions/github-script@v9
         env:
           OWNERS: ${{ vars.ARTICLE_REVIEW_OWNERS }}
           MONTHS: ${{ vars.ARTICLE_REVIEW_MONTHS || '12' }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          BATCH: ${{ vars.ARTICLE_REVIEW_BATCH || '3' }}
           EVENT: ${{ github.event_name }}
         with:
-          github-token: ${{ secrets.ARTICLE_REVIEW_TOKEN || github.token }}
           script: |
             const fs = require('fs');
             const path = require('path');
             const { owner, repo } = context.repo;
 
-            const LABEL = 'article-review';
             const owners = (process.env.OWNERS || '').split(',').map(s => s.trim()).filter(Boolean);
             const months = Number(process.env.MONTHS) || 12;
-            const dryRun = process.env.DRY_RUN === 'true';
+            const batch = Number(process.env.BATCH) || 3;
+            const isScheduled = process.env.EVENT === 'schedule';
+            core.setOutput('count', '0');
 
             if (owners.length === 0) {
               core.setFailed('Variable ARTICLE_REVIEW_OWNERS が空です。担当者の GitHub ユーザー名をカンマ区切りで設定してください。');
               return;
             }
 
+            const jst = (d) => new Date(d.getTime() + 9 * 60 * 60 * 1000);
             const now = new Date();
             const cutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate()));
-            const today = new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-            const isScheduled = process.env.EVENT === 'schedule';
+            const today = jst(now).toISOString().slice(0, 10);
 
             // 定期実行では、営業日 (土日と祝日を除く) にだけ動く。手動実行は常に動く
             if (isScheduled) {
@@ -83,12 +89,33 @@ jobs:
               }
             }
 
-            // articles/ 配下の Markdown を再帰的に集める
+            // 過去にレビューした記事を集める (要対応: article-review、問題なし: article-review-ok)
+            const listIssues = (label) => github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, labels: label, state: 'all', per_page: 100,
+            });
+            const actionIssues = await listIssues('article-review');
+            const okIssues = await listIssues('article-review-ok');
+            const allIssues = [...actionIssues, ...okIssues];
+
+            // 定期実行では、今月すでにレビュー済みなら何もしない
+            if (isScheduled && allIssues.some(i => jst(new Date(i.created_at)).toISOString().slice(0, 7) === today.slice(0, 7))) {
+              core.info('今月はすでにレビュー済みのため、実行しません。');
+              return;
+            }
+
+            // 開いている Issue がある記事、および経過月数の間に確認済みの記事は、対象から外す
+            const excluded = new Set();
+            for (const issue of allIssues) {
+              const m = (issue.body || '').match(/`(articles\/[^`]+\.md)`/);
+              if (!m) continue;
+              const closedAt = issue.closed_at ? new Date(issue.closed_at) : null;
+              if (issue.state === 'open' || (closedAt && closedAt > cutoff)) excluded.add(m[1]);
+            }
+
             const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
               const p = path.join(dir, e.name);
               return e.isDirectory() ? walk(p) : (p.endsWith('.md') ? [p] : []);
             });
-
             const parseFrontMatter = (text) => {
               const m = text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/);
               if (!m) return null;
@@ -100,7 +127,6 @@ jobs:
               const cat = fm.match(/^categories:\s*\n((?:[ \t]+.*\n?|\n)*)/m);
               return { title: get('title'), date: get('date'), updated: get('updated'), categories: cat ? cat[1] : '' };
             };
-
             const toUtc = (s) => {
               const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
               return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
@@ -115,106 +141,162 @@ jobs:
               if (!isDataverse) continue;
               const lastTouched = toUtc(fm.updated) || toUtc(fm.date);
               if (!lastTouched || lastTouched > cutoff) continue;
-              candidates.push({ path: rel, title: fm.title, lastTouched });
+              candidates.push({ path: rel, title: fm.title, lastTouched: lastTouched.toISOString().slice(0, 10) });
             }
 
-            // 過去に Issue を作った記事は、開いている間、および経過月数の間は対象から外す
-            const issues = await github.paginate(github.rest.issues.listForRepo, {
-              owner, repo, labels: LABEL, state: 'all', per_page: 100,
-            });
-            // 定期実行では、今月すでに Issue を作っていれば何もしない
-            if (isScheduled && issues.some(i => new Date(new Date(i.created_at).getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 7) === today.slice(0, 7))) {
-              core.info('今月はすでに Issue を作成済みのため、実行しません。');
-              return;
-            }
+            const eligible = candidates.filter(c => !excluded.has(c.path));
+            const targets = eligible
+              .sort((a, b) => a.lastTouched.localeCompare(b.lastTouched))
+              .slice(0, batch);
 
-            const excluded = new Set();
-            for (const issue of issues) {
-              const m = (issue.body || '').match(/`(articles\/[^`]+\.md)`/);
-              if (!m) continue;
-              const closedAt = issue.closed_at ? new Date(issue.closed_at) : null;
-              if (issue.state === 'open' || (closedAt && closedAt > cutoff)) excluded.add(m[1]);
-            }
-
-            const targets = candidates
-              .filter(c => !excluded.has(c.path))
-              .sort((a, b) => a.lastTouched - b.lastTouched);
-
-            core.info(`候補: ${candidates.length} 件、対象外 (確認済みまたは確認中): ${candidates.length - targets.length} 件`);
+            core.info(`候補: ${candidates.length} 件、対象外: ${candidates.length - eligible.length} 件、今回のレビュー対象: ${targets.length} 件`);
             if (targets.length === 0) {
-              core.summary.addRaw('対象となる記事はありません。').write();
+              await core.summary.addRaw('対象となる記事はありません。').write();
               return;
             }
 
-            const target = targets[0];
+            const dir = process.env.RUNNER_TEMP;
+            fs.writeFileSync(path.join(dir, 'candidates.json'), JSON.stringify(targets));
+            // 担当者の割り当ての起点にする (要対応の Issue の件数)
+            fs.writeFileSync(path.join(dir, 'assign-base.txt'), String(actionIssues.length));
+            core.setOutput('count', String(targets.length));
 
-            // 過去に作った Issue の件数でラウンドロビンする
-            const assignee = owners[issues.length % owners.length];
+      - name: Install Copilot CLI
+        if: steps.select.outputs.count != '0'
+        run: npm install -g @github/copilot
 
-            const summaryLines = [
-              `対象記事: \`${target.path}\``,
-              `最終更新日: ${target.lastTouched.toISOString().slice(0, 10)}`,
-              `担当者: @${assignee}`,
-            ];
+      - name: Review articles with Copilot CLI
+        if: steps.select.outputs.count != '0'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_PAT: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          # GITHUB_TOKEN で使えない場合 (個人のリポジトリなど) は、個人用アクセス トークンを使う
+          if [ -n "${COPILOT_PAT:-}" ]; then export COPILOT_GITHUB_TOKEN="$COPILOT_PAT"; fi
 
-            if (dryRun) {
-              core.info('dry run のため、Issue は作成しません。');
-              await core.summary.addHeading('dry run の結果').addList(summaryLines).write();
-              return;
-            }
+          mkdir -p "$RUNNER_TEMP/results"
+          mcp='{"mcpServers":{"microsoftdocs":{"type":"http","url":"https://learn.microsoft.com/api/mcp","tools":["*"]}}}'
+          template="$(cat .github/article-review-prompt.md)"
 
-            const body = [
-              '## 対象記事',
-              '',
-              `- \`${target.path}\``,
-              '',
-              '## 依頼内容',
-              '',
-              '`microsoftdocs` MCP サーバーを使用して、最新の Microsoft Learn の公式ドキュメントを参照し、対象記事の内容と照合してください。',
-              '記事の扱い (変更なし・部分更新・書き直し・アーカイブ・削除) を判定し、PR 本文に理由と根拠 URL を書いてください。',
-              '',
-              '## 補足',
-              '',
-              `- 更新する場合は、フロント マターに \`updated: ${today}\` を設定してください。`,
-              '- アーカイブや削除は実行せず、推奨のみ報告してください。',
-              '',
-              '## 担当者',
-              '',
-              `@${assignee} が担当です。Copilot が作成した Draft PR の内容を確認し、記事の扱いを判断してください。`,
-              '',
-              '<!-- この Issue は monthly-article-review ワークフローで自動作成されました -->',
-            ].join('\n');
+          i=0
+          while read -r article; do
+            i=$((i + 1))
+            echo "::group::[$i] $article"
+            prompt="${template//\{\{ARTICLE_PATH\}\}/$article}"
 
-            const { data: created } = await github.rest.issues.create({
-              owner, repo,
-              title: `[記事更新確認] ${target.title} を最新情報に照合し、扱いを判定`,
-              body,
-              labels: [LABEL],
-              assignees: [assignee],
-            });
-            core.info(`Issue を作成しました: ${created.html_url}`);
+            # ファイルの変更とシェルの実行は禁止し、記事の読み取りと Learn の検索だけを許可する
+            raw="$(timeout 900 copilot -p "$prompt" -s --no-ask-user \
+              --additional-mcp-config "$mcp" \
+              --allow-tool='microsoftdocs' --allow-tool='read' \
+              --deny-tool='write' --deny-tool='shell' 2>&1)"
+            status=$?
 
-            try {
-              const { data: assigned } = await github.request('POST /repos/{owner}/{repo}/issues/{issue_number}/assignees', {
-                owner, repo, issue_number: created.number,
-                assignees: ['copilot-swe-agent[bot]'],
-                agent_assignment: {
-                  target_repo: `${owner}/${repo}`,
-                  base_branch: 'master',
-                  custom_instructions: '',
-                  custom_agent: 'blog-writer',
-                  model: '',
-                },
-              });
-              // トークンの権限が足りない場合、API は成功を返しても Copilot が割り当てられないことがある
-              const copilotAssigned = (assigned.assignees || []).some(a => /^copilot/i.test(a.login));
-              if (copilotAssigned) {
-                core.info('Copilot (blog-writer) に割り当てました。');
-              } else {
-                core.warning('Copilot が割り当てられていません。ARTICLE_REVIEW_TOKEN の権限を確認するか、手動で割り当ててください。Issue は作成済みです。');
+            # 出力から JSON オブジェクト部分だけを取り出す
+            json="$(printf '%s' "$raw" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=s.indexOf("{"),b=s.lastIndexOf("}");try{const o=JSON.parse(s.slice(a,b+1));if(!o.verdict)throw 0;console.log(JSON.stringify(o))}catch{process.exit(1)}})')"
+            if [ $status -eq 0 ] && [ -n "$json" ]; then
+              printf '%s' "$json" > "$RUNNER_TEMP/results/$i.json"
+              echo "$json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);console.log(`判定: ${o.verdict} (confidence: ${o.confidence})`)})'
+            else
+              echo "::warning::$article のレビューに失敗しました (exit=$status)。今回は記録せず、次回に再度対象になります。"
+              printf '%s\n' "$raw" | tail -n 20
+            fi
+            echo "::endgroup::"
+          done < <(node -e 'for (const c of JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP + "/candidates.json", "utf8"))) console.log(c.path)')
+
+      - name: Create issues from review results
+        if: steps.select.outputs.count != '0'
+        uses: actions/github-script@v9
+        env:
+          OWNERS: ${{ vars.ARTICLE_REVIEW_OWNERS }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { owner, repo } = context.repo;
+            const dir = process.env.RUNNER_TEMP;
+
+            const owners = process.env.OWNERS.split(',').map(s => s.trim()).filter(Boolean);
+            const dryRun = process.env.DRY_RUN === 'true';
+            const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+            const targets = JSON.parse(fs.readFileSync(path.join(dir, 'candidates.json'), 'utf8'));
+            let assignIndex = Number(fs.readFileSync(path.join(dir, 'assign-base.txt'), 'utf8'));
+
+            const confidenceLabel = { high: '高', medium: '中', low: '低' };
+            const rows = [];
+
+            for (let i = 0; i < targets.length; i++) {
+              const target = targets[i];
+              const file = path.join(dir, 'results', `${i + 1}.json`);
+              if (!fs.existsSync(file)) {
+                rows.push(`| \`${target.path}\` | レビュー失敗 | - | - |`);
+                continue;
               }
-            } catch (e) {
-              core.warning(`Copilot への割り当てに失敗しました。Issue は作成済みです。手動で割り当ててください: ${e.message}`);
+              const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const findings = Array.isArray(r.findings) ? r.findings : [];
+              const needsAction = r.verdict !== '変更なし' && findings.length > 0;
+              const assignee = needsAction ? owners[assignIndex % owners.length] : '';
+              rows.push(`| \`${target.path}\` | ${r.verdict} | ${confidenceLabel[r.confidence] || '-'} | ${assignee ? '@' + assignee : '-'} |`);
+              if (dryRun) continue;
+
+              const list = (items) => (items || []).map(t => `- ${t}`).join('\n');
+              if (!needsAction) {
+                // 問題なしの記録は、通知が出ないように、担当者なしですぐにクローズする
+                const { data: ok } = await github.rest.issues.create({
+                  owner, repo,
+                  title: `[記事確認済み] ${target.title}`,
+                  body: [
+                    '## 対象記事', '', `- \`${target.path}\``, '',
+                    '## 結果', '', `${today} に AI がレビューし、現在の公式情報と矛盾する点は見つかりませんでした。`, '',
+                    r.summary || '',
+                    ...((r.unverified || []).length ? ['', '### 裏付けが取れなかった点', '', list(r.unverified)] : []),
+                    '', '<!-- monthly-article-review ワークフローで自動作成 -->',
+                  ].join('\n'),
+                  labels: ['article-review-ok'],
+                });
+                await github.rest.issues.update({ owner, repo, issue_number: ok.number, state: 'closed', state_reason: 'completed' });
+                core.info(`確認済みとして記録しました: ${target.path} (#${ok.number})`);
+                continue;
+              }
+
+              const findingsText = findings.map((f, n) => [
+                `${n + 1}. ${f.claim}`,
+                `   - 現在の公式情報：${f.issue}`,
+                `   - 根拠：${f.evidence_url}`,
+              ].join('\n')).join('\n');
+
+              const body = [
+                '## 対象記事', '', `- \`${target.path}\``, '',
+                '## AI によるレビュー結果', '',
+                `- 判定：${r.verdict}`,
+                `- 確度：${confidenceLabel[r.confidence] || '-'}`,
+                `- 理由：${r.summary}`, '',
+                '### 古くなっている可能性がある点', '', findingsText,
+                ...((r.notes || []).length ? ['', '### 補足', '', list(r.notes)] : []),
+                ...((r.unverified || []).length ? ['', '### 裏付けが取れなかった点', '', list(r.unverified)] : []),
+                '', '## 担当者', '',
+                `@${assignee} が担当です。内容を確認し、対応が必要な場合は記事を更新する PR を作成してください。`,
+                '',
+                '- AI の指摘は、最新の公式ドキュメントで必ず確認してください。誤りの場合は、この Issue をクローズしてください。',
+                `- 記事を更新する場合は、フロント マターに \`updated: ${today}\` を設定してください。`,
+                '- アーカイブや削除が必要と判断した場合は、この Issue で相談してください。',
+                '', '<!-- monthly-article-review ワークフローで自動作成 -->',
+              ].join('\n');
+
+              const { data: created } = await github.rest.issues.create({
+                owner, repo,
+                title: `[記事更新確認] ${target.title}`,
+                body,
+                labels: ['article-review'],
+                assignees: [assignee],
+              });
+              assignIndex++;
+              core.info(`Issue を作成しました: ${created.html_url} (担当: @${assignee})`);
             }
 
-            await core.summary.addHeading('作成した Issue').addList([...summaryLines, created.html_url]).write();
+            await core.summary
+              .addHeading(dryRun ? 'dry run の結果 (Issue は作成していません)' : 'レビュー結果')
+              .addRaw(['| 記事 | 判定 | 確度 | 担当者 |', '|---|---|---|---|', ...rows].join('\n'))
+              .write();
