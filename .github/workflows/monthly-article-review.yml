@@ -162,7 +162,7 @@ jobs:
             core.info(`Issue を作成しました: ${created.html_url}`);
 
             try {
-              await github.request('POST /repos/{owner}/{repo}/issues/{issue_number}/assignees', {
+              const { data: assigned } = await github.request('POST /repos/{owner}/{repo}/issues/{issue_number}/assignees', {
                 owner, repo, issue_number: created.number,
                 assignees: ['copilot-swe-agent[bot]'],
                 agent_assignment: {
@@ -173,7 +173,13 @@ jobs:
                   model: '',
                 },
               });
-              core.info('Copilot (blog-writer) に割り当てました。');
+              // トークンの権限が足りない場合、API は成功を返しても Copilot が割り当てられないことがある
+              const copilotAssigned = (assigned.assignees || []).some(a => /^copilot/i.test(a.login));
+              if (copilotAssigned) {
+                core.info('Copilot (blog-writer) に割り当てました。');
+              } else {
+                core.warning('Copilot が割り当てられていません。ARTICLE_REVIEW_TOKEN の権限を確認するか、手動で割り当ててください。Issue は作成済みです。');
+              }
             } catch (e) {
               core.warning(`Copilot への割り当てに失敗しました。Issue は作成済みです。手動で割り当ててください: ${e.message}`);
             }
