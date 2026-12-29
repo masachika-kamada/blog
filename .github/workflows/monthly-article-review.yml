@@ -1,6 +1,6 @@
 name: monthly-article-review
 
-# 月に 1 回、更新から時間が経った Dataverse 関連の記事を 1 本選び、
+# 月に 1 回 (毎月最初の営業日)、更新から時間が経った Dataverse 関連の記事を 1 本選び、
 # 担当者を割り当てた確認用の Issue を作成して、Copilot (blog-writer) に渡す。
 #
 # 必要な設定:
@@ -10,7 +10,8 @@ name: monthly-article-review
 
 on:
   schedule:
-    - cron: "0 0 1 * *"
+    # 毎月 1～5 日の 9:00 (JST) に起動し、最初の営業日に 1 回だけ Issue を作る
+    - cron: "0 0 1-5 * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,6 +36,7 @@ jobs:
           OWNERS: ${{ vars.ARTICLE_REVIEW_OWNERS }}
           MONTHS: ${{ vars.ARTICLE_REVIEW_MONTHS || '12' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          EVENT: ${{ github.event_name }}
         with:
           github-token: ${{ secrets.ARTICLE_REVIEW_TOKEN || github.token }}
           script: |
@@ -55,6 +57,31 @@ jobs:
             const now = new Date();
             const cutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate()));
             const today = new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+            const isScheduled = process.env.EVENT === 'schedule';
+
+            // 定期実行では、営業日 (土日と祝日を除く) にだけ動く。手動実行は常に動く
+            if (isScheduled) {
+              const day = new Date(`${today}T00:00:00Z`).getUTCDay();
+              if (day === 0 || day === 6) {
+                core.info(`${today} は土日のため、実行しません。`);
+                return;
+              }
+              try {
+                const res = await fetch('https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csv = new TextDecoder('shift_jis').decode(await res.arrayBuffer());
+                const holidays = new Set(csv.split(/\r?\n/).map(l => l.split(',')[0]).map(d => {
+                  const m = d.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+                  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
+                }).filter(Boolean));
+                if (holidays.has(today)) {
+                  core.info(`${today} は祝日のため、実行しません。`);
+                  return;
+                }
+              } catch (e) {
+                core.warning(`祝日データを取得できなかったため、祝日の判定を省略します: ${e.message}`);
+              }
+            }
 
             // articles/ 配下の Markdown を再帰的に集める
             const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -95,6 +122,12 @@ jobs:
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, labels: LABEL, state: 'all', per_page: 100,
             });
+            // 定期実行では、今月すでに Issue を作っていれば何もしない
+            if (isScheduled && issues.some(i => new Date(new Date(i.created_at).getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 7) === today.slice(0, 7))) {
+              core.info('今月はすでに Issue を作成済みのため、実行しません。');
+              return;
+            }
+
             const excluded = new Set();
             for (const issue of issues) {
               const m = (issue.body || '').match(/`(articles\/[^`]+\.md)`/);
